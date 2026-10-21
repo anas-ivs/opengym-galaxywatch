@@ -11,7 +11,7 @@ androidx-datastore = "1.2.1"
 androidx-wear-input = "1.2.0"
 kotlinx-serialization = "1.11.0"
 kotlinx-coroutines = "1.10.2"
-okhttp = "5.5.0"
+okhttp = "4.12.0"
 junit = "4.13.2"
 
 [libraries]
