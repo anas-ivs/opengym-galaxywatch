@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">openGym</string>
+    <string name="pair_title">Pair with openGym</string>
+    <string name="pair_server">Server</string>
+    <string name="pair_server_hint">Tap to enter address</string>
+    <string name="pair_code">Pairing code</string>
+    <string name="pair_code_hint">8 characters</string>
+    <string name="pair_action">Pair</string>
+    <string name="pair_help">On your phone or PC: Settings → Pair the mobile app. Codes last 5 minutes.</string>
+    <string name="pair_input_server">Server address</string>
+    <string name="pair_input_code">Pairing code</string>
+    <string name="today_rest">Rest day</string>
+    <string name="today_rest_sub">Nothing planned today</string>
+    <string name="today_plan">Today\'s plan</string>
+    <string name="today_other">Other routines</string>
+    <string name="today_no_routines">No routines yet. Build a plan in openGym first.</string>
+    <string name="exercises_n">%1$d exercises</string>
+    <string name="exercise_1">1 exercise</string>
+    <string name="sync">Sync</string>
+    <string name="sync_never">Not synced yet</string>
+    <string name="sync_running">Syncing…</string>
+    <string name="server">Server</string>
+    <string name="unpair">Disconnect</string>
+    <string name="unpair_sub">Forget this watch\'s pairing</string>
+    <string name="start_soon">Starting a workout arrives in the next build.</string>
+</resources>
