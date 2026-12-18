@@ -1,4 +1,4 @@
-# Tawaf Ultra
+# Wal-Asr (project folder: tawaf-ultra)
 
 Watch face for the Galaxy Watch Ultra (480 × 480, Wear OS). It has a futuristic tool-watch layout
 and a mirrored dial: large, raised Eastern Arabic numerals run counter-clockwise and all hands turn
@@ -25,7 +25,7 @@ bl/bin/python blender/render_mataf.py -- crowd.png crowd    # pilgrims from abov
 
 ## Status
 
-1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v6.** The project name is not chosen yet (TAWAF removed from the dial).
+1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v6.** Name: **WAL-ASR** ("By time", Surah Al-Asr 103:1).
 2. Watch Face Format (WFF) build: not started.
 3. Data app: not started (see the backlog).
 

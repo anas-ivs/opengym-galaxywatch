@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tawaf Ultra – watch face mockup v3</title>
+<title>Wal-Asr – watch face mockup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
 </div>
 
 <div class="panel">
-  <h1>TAWAF ULTRA · v6</h1>
+  <h1>WAL-ASR · v6</h1>
   <div class="seg" id="design"><button data-v="1">Option 1 · Tool</button><button data-v="2">Option 2 · Mataf</button></div>
   <div class="note" style="margin-top:8px">⚙ = planned as a setting in the watch's face editor.</div>
 
@@ -331,6 +331,9 @@ function render() {
   o += `<g clip-path="url(#inner)">`;
   if (V === '2b') o += hizamBand(A);
   if (opt2) o += centre(V, A);
+  // wordmark
+  o += `<text x="2" y="80" font-family="'Chakra Petch'" font-weight="700" font-size="11" letter-spacing="4.5" text-anchor="middle" fill="#6a6f77">WAL-ASR</text>
+        <line x1="-16" y1="87" x2="20" y2="87" stroke="${A}" stroke-width="1.2"/>`;
   // lume lamp, date bubble (or Hajj countdown), month bubble
   const bub = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r + 3}" fill="url(#rimOut)" filter="url(#ds)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#gBubble)"/>`;
   o += `<circle cx="-52" cy="-128" r="15.5" fill="url(#rimOut)" filter="url(#ds)"/><circle cx="-52" cy="-128" r="12" fill="#07080a"/>
