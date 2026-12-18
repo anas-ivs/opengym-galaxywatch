@@ -17,6 +17,16 @@ WFF supports image layers, so the watch can use the same images.
 
 ### Re-rendering the assets
 
+Dial and hands (Blender as a Python module):
+
+```bash
+bl/bin/pip install bpy shapely uharfbuzz fonttools
+bl/bin/python blender/render_dial.py  -- mockup/assets/dial.png <fontdir> blender/numeral_offsets.json 160
+bl/bin/python blender/render_hands.py -- mockup/assets
+```
+`<fontdir>` holds kufi560.ttf / kufi700.ttf (Noto Kufi Arabic instances), ChakraPetch-Bold/SemiBold.ttf (Google Fonts, OFL).
+
+
 ```bash
 python3 -m venv bl && bl/bin/pip install bpy fonttools   # bpy = Blender as a Python module
 # Noto Kufi Arabic (OFL) from github.com/google/fonts, instanced to weight 800 with fontTools
@@ -30,7 +40,7 @@ bl/bin/python blender/render_mataf.py -- crowd.png crowd    # pilgrims from abov
 
 ## Status
 
-1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v13.** MD242-style stacked plates tucking under a raised inner ring; faded Kaaba + orbiting pilgrims background. Every module is self-contained inside a safe circle (nothing clipped by the dial edge). Qibla and prayer times are removed from the dial for now (later, with the data app). Name: **والعصر** (Wal-Asr, "By time", Surah Al-Asr 103:1), shown in Arabic Kufi on the dial.
+1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v14 (Blender rebuild).** The fixed dial is one 3D render (`mockup/assets/dial.png`); hands, needles, pinion are 3D sprites; only live data is drawn on top.
 2. Watch Face Format (WFF) build: not started.
 3. Data app: not started (see the backlog).
 

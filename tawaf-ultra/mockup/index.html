@@ -46,10 +46,12 @@
 </div>
 
 <div class="panel">
-  <h1>والعصر · WAL-ASR · v13</h1>
+  <h1>والعصر · WAL-ASR · v14 (Blender)</h1>
   <div class="seg" id="design"><button data-v="1">Option 1 · Tool</button><button data-v="2">Option 2 · Mataf</button></div>
   <div class="note" style="margin-top:8px">⚙ = planned as a setting in the watch's face editor.</div>
 
+  <div class="row" style="margin-top:10px"><label>Render</label>
+    <select id="engine"><option value="3d">Blender 3D dial</option><option value="vector">Vector (old)</option></select></div>
   <h2>Style ⚙</h2>
   <div class="row"><label>Accent</label><div class="swatches" id="accent"></div></div>
   <div class="row"><label>Numerals</label>
@@ -76,7 +78,7 @@
 
 <script>
 const ACCENTS = { red: '#ec3b2f', orange: '#ff8a1f', cyan: '#2cc6e8', lime: '#a6e22e', gold: '#d8b25a' };
-const S = { crowdmove: true, design: '1', bgart: 'mataf', accent: 'red', numerals: 'eastern', sechand: true, hijri: 'en', bubble: 'date', subdial: 'batt', aod: false, clock: 'demo', speed: 1 };
+const S = { engine: '3d', crowdmove: true, design: '1', bgart: 'mataf', accent: 'red', numerals: 'eastern', sechand: true, hijri: 'en', bubble: 'date', subdial: 'batt', aod: false, clock: 'demo', speed: 1 };
 
 // ---- sample data (on the watch: our own data app) ----
 const PRAYERS = [ ['FAJR', 'F', 5, 58], ['DHUHR', 'D', 13, 12], ['ASR', 'A', 16, 35], ['MAGHRIB', 'M', 19, 13], ['ISHA', 'I', 20, 28] ];
@@ -369,6 +371,7 @@ function render() {
   document.getElementById('bgrow').style.opacity = S.design === '1' ? 1 : .4;
   if (S.aod) return renderAOD(A);
   if (S.design === '2') return renderMataf(A);
+  if (S.engine === '3d') return renderBlender(A);
   document.getElementById('bgrow').style.opacity = 1;
   const opt2 = S.design !== '1', V = S.design;
   const east = S.numerals === 'eastern';
@@ -633,6 +636,64 @@ function renderMataf(A) {
   svg.innerHTML = o;
 }
 
+
+// ---------- Option 1 on the Blender-rendered dial: fixed parts are one 3D image, live data is overlaid ----------
+function renderBlender(A) {
+  let o = defs(A) + `<rect x="-240" y="-240" width="480" height="480" fill="#0b0c0e"/>
+        <rect x="-240" y="-240" width="480" height="480" filter="url(#grain)" opacity=".05"/>`;
+  o += bgArt('1');
+  o += `<image href="assets/dial.png" x="-240" y="-240" width="480" height="480"/>`;
+  const lit = (id, x, y, size, font, anchor, fill = '#eceef0') => `<text id="${id}" x="${x}" y="${y}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" fill="${fill}" text-rendering="geometricPrecision"></text>`;
+  o += `<g transform="scale(.95)">`;
+  // active day: red box + red letter over the printed one
+  const dow0 = -84, dow1 = -18, DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  for (let k = 0; k < 7; k++) {
+    const a = dow0 + 6 + k * ((dow1 - dow0 - 12) / 6), [x, y] = pt(194.5, a);
+    o += `<g class="dowbox" data-k="${k}" opacity="0" transform="translate(${f(x)},${f(y)}) rotate(${f(a)})">
+      <rect x="-8.5" y="-10" width="17" height="20" rx="3" fill="#e9ebed" stroke="${A}" stroke-width="1.8"/>
+      <text y="1" font-family="'Chakra Petch'" font-weight="700" font-size="15" text-anchor="middle" dominant-baseline="central" fill="${A}">${DAYS[k]}</text></g>`;
+  }
+  // bubbles + moon
+  o += `<text id="bDate" x="-104" y="-75" font-family="'Chakra Petch'" font-weight="700" font-size="${S.bubble === 'hajj' ? 17 : 22}" text-anchor="middle" dominant-baseline="central" fill="#f1f2f4"></text>`;
+  if (S.bubble === 'hajj') o += `<text x="-104" y="-61" font-family="'Chakra Petch'" font-weight="700" font-size="7" letter-spacing="1.2" text-anchor="middle" fill="${A}">HAJJ</text>`;
+  o += `<text id="bMonth" x="-150" y="-27" font-family="'Chakra Petch'" font-weight="700" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#f1f2f4"></text>`;
+  o += `<circle cx="-52" cy="-128" r="11.4" fill="#141518"/><path id="moonLit" transform="translate(-52,-128)" d="" fill="#f2f3f0"/>
+        <circle cx="-52" cy="-128" r="11.4" fill="url(#shade)" opacity=".7"/>`;
+  // steps
+  o += lit('vSteps', 86, -141, 26, 'DSEG7', 'end');
+  o += `<g transform="translate(102,-154)" fill="#d6d9dd"><circle cx="0" cy="-9" r="2.8"/><path d="M-1.8,-4.5 L2.2,-4.5 L3.4,4 L6.6,11 L3.9,12.2 L0,5.5 L-3.3,12.2 L-6,11 L-2.2,3.4 Z"/><path d="M2.2,-3.4 L6.6,2.2 L5,3.4 L1.1,-1.1Z"/><path d="M-1.6,-3.6 L-6,1.6 L-4.6,2.8 L-.6,-1Z"/></g>`;
+  // heart-rate band
+  o += `<text x="-12" y="-109" font-family="'Chakra Petch'" font-weight="700" font-size="12" text-anchor="middle" fill="#5d6168">−</text>
+        <g id="bBars" transform="translate(-4,-113)"></g>
+        <text x="44" y="-109" font-family="'Chakra Petch'" font-weight="700" font-size="12" text-anchor="middle" fill="#5d6168">+</text>
+        <text x="112" y="-101" font-family="DSEG7" font-size="23" text-anchor="end" fill="#2a2c31">888</text>${lit('vHR', 112, -101, 23, 'DSEG7', 'end')}
+        <g transform="translate(130,-113)"><path d="M0,8 L-7.5,.8 A4,4 0 0 1 0,-4.4 A4,4 0 0 1 7.5,.8 Z" fill="${A}"/><path d="M-9,1 H-4 L-2,-3 L1,5 L3,0 H9" fill="none" stroke="#17181b" stroke-width="1.3"/></g>`;
+  // Hajj band
+  o += lit('vText', -36, -58, 18, 'DSEG14', 'start');
+  o += `<g transform="translate(152,-65)"><path d="M3,-9 A9.5,9.5 0 1 0 3,9 A7.6,7.6 0 1 1 3,-9 Z" fill="${A}"/><circle cx="6.5" cy="-4" r="1.6" fill="${A}"/></g>`;
+  // notification window
+  o += `<g transform="translate(133,-21)"><path d="M-5.5,3.5 C-5.5,-5.5 5.5,-5.5 5.5,3.5 L7,5.2 H-7 Z" fill="#eceef0"/><path d="M-1.7,6.4 A1.8,1.8 0 0 0 1.7,6.4" fill="#eceef0"/></g>
+        <text x="176" y="-13" font-family="DSEG7" font-size="15" text-anchor="end" fill="#22252a">88</text>${lit('vNotif', 176, -13, 15, 'DSEG7', 'end')}`;
+  // LCD
+  o += `<text id="vAmpm" x="-146" y="15" font-family="'Chakra Petch'" font-weight="700" font-size="13" letter-spacing="1" text-anchor="middle" fill="#1a1b1c"></text>
+        <text id="vLcdSh" x="-38.7" y="72" font-family="DSEG7I" font-size="32" text-anchor="end" fill="#000" opacity=".16" filter="url(#segShadow)"></text>
+        ${lit('vLcd', -40, 70, 32, 'DSEG7I', 'end', '#141516')}`;
+  if (S.hijri === 'ar') o += `<text id="vHijri" x="-96" y="92" font-family="'Noto Kufi Arabic'" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#1a1b1c"></text>`;
+  else o += `<text x="-40" y="98" font-family="DSEG14" font-size="11" text-anchor="end" fill="#a9ada6">~~~~~~~~~~~</text>${lit('vHijri', -40, 98, 11, 'DSEG14', 'end', '#1a1b1c')}`;
+  // goal needle
+  o += `<g id="gNeedle" filter="url(#handSh)"><path d="M${P(146, 0)} L${P(185, -1.3)} L${P(185, 1.3)} Z" fill="${A}"/></g>`;
+  // battery needle + cap
+  o += `<g transform="translate(0,132)"><g id="sNeedle" filter="url(#handSh)"><path d="M-2,10 L-.7,-40 L0,-42 L.7,-40 L2,10 Z" fill="${A}"/></g>
+        <circle r="5.2" fill="url(#metal)" filter="url(#ds)"/><circle r="2" fill="#141518"/></g>`;
+  o += `</g>`;
+  // 3D hands (rendered sprites, pointing to 12, pivot at centre)
+  const sprite = (id, file) => `<g id="${id}" filter="url(#handSh)"><image href="assets/${file}" x="-240" y="-240" width="480" height="480"/></g>`;
+  o += sprite('hh', 'hand_hour.png') + sprite('mh', 'hand_minute.png');
+  if (S.sechand) o += sprite('sh', 'hand_second.png');
+  o += `<image href="assets/pinion.png" x="-240" y="-240" width="480" height="480" filter="url(#ds)"/>`;
+  svg.innerHTML = o;
+}
+
 function renderAOD(A) {
   const east = S.numerals === 'eastern';
   let o = defs(A) + `<rect x="-240" y="-240" width="480" height="480" fill="#000"/>`;
@@ -751,7 +812,7 @@ function tick() {
   const steps = Math.min(99999, 1200 + Math.floor((h * 60 + m) * 4.1));
   const hr = 72 + Math.round(5 * Math.sin(d.getTime() / 5000));
   const batt = 72;
-  kern7($('vSteps'), String(steps), 26);
+  kern7($('vSteps'), String(steps), 26); txt('vNotif', '03');
   txt('vHR', pad(hr, 3));
   const bars = $('bBars');
   if (bars && !bars.dataset.done) {
@@ -806,7 +867,7 @@ function tick() {
   }
 })();
 document.querySelectorAll('#design button').forEach(b => b.onclick = () => { S.design = b.dataset.v; render(); });
-for (const id of ['numerals', 'subdial', 'clock', 'hijri', 'bubble', 'bgart']) { const e = $(id); e.value = S[id]; e.onchange = () => { S[id] = e.value; render(); }; }
+for (const id of ['numerals', 'subdial', 'clock', 'hijri', 'bubble', 'bgart', 'engine']) { const e = $(id); e.value = S[id]; e.onchange = () => { S[id] = e.value; render(); }; }
 for (const id of ['sechand', 'aod', 'crowdmove']) { const e = $(id); e.checked = S[id]; e.onchange = () => { S[id] = e.checked; render(); }; }
 $('speed').oninput = e => { S.speed = +e.target.value; $('speedv').textContent = S.speed + '×'; };
 const q = new URLSearchParams(location.search); for (const [k, v] of q) if (k in S) S[k] = v;
