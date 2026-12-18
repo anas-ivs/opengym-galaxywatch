@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Wal-Asr</string>
+    <string name="direction_label">Hand direction</string>
+    <string name="direction_ccw">Counter-clockwise</string>
+    <string name="direction_cw">Clockwise</string>
+    <string name="hijri_date">Hijri date</string>
+    <string name="next_prayer">Next prayer</string>
+</resources>

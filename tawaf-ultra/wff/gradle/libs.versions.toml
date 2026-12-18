@@ -1,0 +1,6 @@
+[versions]
+# Same AGP as the openGym watch app in ../../watch.
+androidGradlePlugin = "9.1.0"
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }

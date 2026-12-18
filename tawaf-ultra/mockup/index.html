@@ -50,6 +50,7 @@
 // mapped onto the 480 px watch by one transform, so they line up with the base plate exactly.
 const K = 480 / 1932, CX = 966;
 const RED = '#e8332b';
+const EXPORT = new URLSearchParams(location.search).get('export');
 const S = { dir: 'ccw', rings: 60, hijri: 'en', clock: 'demo', speed: 1, ref: 0 };
 const PRAYERS = [['FAJR', 5, 58], ['DHUHR', 13, 12], ['ASR', 15, 35], ['MAGHRIB', 19, 13], ['ISHA', 20, 28]];
 const svg = document.getElementById('face');
@@ -93,9 +94,9 @@ function render() {
   </defs>`;
   o += `<g transform="translate(-240,-240) scale(${K})">`;
   // 1 · base plate
-  o += `<image href="assets/v15/${S.dir === 'ccw' ? 'base_ccw.jpg' : 'base.jpg'}" x="0" y="0" width="1932" height="1932"/>`;
+  if (!EXPORT) o += `<image href="assets/v15/${S.dir === 'ccw' ? 'base_ccw.jpg' : 'base.jpg'}" x="0" y="0" width="1932" height="1932"/>`;
   // 2 · tawaf dot rings (rotate counter-clockwise about the centre)
-  o += `<g id="rings"><g transform="translate(966,966) scale(.37) translate(-966,-966)" filter="url(#ringGlow)"><image href="assets/v15/rings.png" x="0" y="0" width="1932" height="1932"/></g></g>`;
+  if (!EXPORT) o += `<g id="rings"><g transform="translate(966,966) scale(.37) translate(-966,-966)" filter="url(#ringGlow)"><image href="assets/v15/rings.png" x="0" y="0" width="1932" height="1932"/></g></g>`;
   // 3 · live data
   const T = (id, x, y, size, font, anchor, fill, extra = '') => `<text id="${id}" x="${x}" y="${y}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" fill="${fill}" text-rendering="geometricPrecision" ${extra}></text>`;
   // day-of-week letters on the silver arc + active box
@@ -135,12 +136,13 @@ function render() {
     const [x, y] = pt(612, a);
     o += `<text x="${f(x)}" y="${f(y)}" font-family="'Chakra Petch'" font-weight="700" font-size="46" text-anchor="middle" dominant-baseline="central" fill="#1b1c1e" transform="rotate(${a - 90} ${f(x)} ${f(y)})">${v}</text>`;
   });
-  o += `<g id="gNeedle" filter="url(#handSh)"><path d="M${pt(560, 0).map(f).join(',')} L${pt(700, -.55).map(f).join(',')} L${pt(700, .55).map(f).join(',')} Z" fill="${RED}"/></g>`;
+  if (!EXPORT) o += `<g id="gNeedle" filter="url(#handSh)"><path d="M${pt(560, 0).map(f).join(',')} L${pt(700, -.55).map(f).join(',')} L${pt(700, .55).map(f).join(',')} Z" fill="${RED}"/></g>`;
   // battery sub-dial numbers + needle + cap
   [[50, 966, 1368], [25, 1062, 1432], [0, 1040, 1546], [100, 880, 1546], [75, 870, 1432]].forEach(([v, x, y]) =>
     o += `<text x="${x}" y="${y}" font-family="'Chakra Petch'" font-weight="700" font-size="38" text-anchor="middle" dominant-baseline="central" fill="#d9dbde">${v}</text>`);
-  o += `<g transform="translate(966,1470)"><g id="bNeedle" filter="url(#handSh)"><path d="M-7,30 L-2.5,-140 L0,-148 L2.5,-140 L7,30 Z" fill="${RED}"/></g>
+  o += `<g transform="translate(966,1470)"><g id="bNeedle" filter="url(#handSh)" ${EXPORT ? 'display="none"' : ''}><path d="M-7,30 L-2.5,-140 L0,-148 L2.5,-140 L7,30 Z" fill="${RED}"/></g>
         <circle r="18" fill="#c9ccd1" stroke="#2a2c30" stroke-width="3"/><circle r="7" fill="#141518"/></g>`;
+  if (EXPORT) { o += `</g>`; svg.innerHTML = o; return; }
   // 4 · hands (hour → minute → second), pivots at the image centre
   o += `<g id="hh" filter="url(#handSh)"><g transform="translate(966,966) scale(.56) translate(-966,-966)"><image href="assets/v15/hour.png" x="0" y="0" width="1932" height="1932"/></g></g>`;
   o += `<g id="mh" filter="url(#handSh)"><g transform="translate(966,966) scale(.87) translate(-966,-966)"><image href="assets/v15/minute.png" x="0" y="0" width="1932" height="1932"/></g></g>`;
@@ -222,8 +224,8 @@ function tick() {
 for (const id of ['dir', 'rings', 'hijri', 'clock']) { const el = $(id); el.value = S[id]; el.onchange = () => { S[id] = id === 'rings' ? +el.value : el.value; render(); }; }
 $('speed').oninput = e => { S.speed = +e.target.value; $('speedv').textContent = S.speed + '×'; };
 $('ref').oninput = e => { S.ref = +e.target.value; $('refImg').setAttribute('opacity', S.ref / 100); };
-document.fonts && document.fonts.ready.then(render);
-render(); requestAnimationFrame(tick);
+document.fonts && document.fonts.ready.then(() => { render(); if (EXPORT) document.body.dataset.ready = 1; });
+render(); if (!EXPORT) requestAnimationFrame(tick);
 </script>
 </body>
 </html>

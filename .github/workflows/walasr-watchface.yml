@@ -1,0 +1,56 @@
+name: Wal-Asr watch face
+
+on:
+  push:
+    paths:
+      - "tawaf-ultra/wff/**"
+      - ".github/workflows/walasr-watchface.yml"
+  pull_request:
+    paths:
+      - "tawaf-ultra/wff/**"
+      - ".github/workflows/walasr-watchface.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Validate and build watch face APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tawaf-ultra/wff
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerated watchface.xml matches the committed one
+        run: |
+          python3 tools/gen_watchface.py
+          git diff --exit-code -- watchface/src/main/res/raw/watchface.xml
+
+      - name: Validate against Google's WFF schema (v2)
+        run: |
+          pip install xmlschema
+          git clone --depth 1 https://github.com/google/watchface "$RUNNER_TEMP/watchface"
+          python3 tools/validate.py "$RUNNER_TEMP/watchface" 2
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Assemble debug APK
+        run: ./gradlew --no-daemon :watchface:assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wal-asr-watchface-debug
+          path: tawaf-ultra/wff/watchface/build/outputs/apk/debug/watchface-debug.apk
+          if-no-files-found: error
