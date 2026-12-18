@@ -20,7 +20,7 @@ WFF supports image layers, so the watch can use the same images.
 ```bash
 python3 -m venv bl && bl/bin/pip install bpy fonttools   # bpy = Blender as a Python module
 # Noto Kufi Arabic (OFL) from github.com/google/fonts, instanced to weight 800 with fontTools
-bl/bin/python blender/render_numerals.py -- kufi800.ttf numerals.png
+NUM_OFFS=blender/numeral_offsets.json bl/bin/python blender/render_numerals.py -- kufi560.ttf numerals.png  # offsets centre each numeral (blender/numcheck.py)
 bl/bin/python blender/render_mataf.py -- mataf.png          # full scene
 bl/bin/python blender/render_mataf.py -- kaaba.png kaaba    # Kaaba only (shadow catcher)
 bl/bin/python blender/render_mataf.py -- crowd.png crowd    # pilgrims from above (animated layer)
@@ -30,7 +30,7 @@ bl/bin/python blender/render_mataf.py -- crowd.png crowd    # pilgrims from abov
 
 ## Status
 
-1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v7.** Name: **والعصر** (Wal-Asr, "By time", Surah Al-Asr 103:1), shown in Arabic Kufi on the dial.
+1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v8.** Qibla and prayer times are removed from the dial for now (later, with the data app). Name: **والعصر** (Wal-Asr, "By time", Surah Al-Asr 103:1), shown in Arabic Kufi on the dial.
 2. Watch Face Format (WFF) build: not started.
 3. Data app: not started (see the backlog).
 

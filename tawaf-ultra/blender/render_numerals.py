@@ -3,6 +3,8 @@ import bpy, math, sys
 
 FONT = sys.argv[sys.argv.index('--') + 1]
 OUT = sys.argv[sys.argv.index('--') + 2]
+import json, os
+OFFS = json.load(open(os.environ['NUM_OFFS'])) if os.environ.get('NUM_OFFS') else {}
 DIGITS = '٠١٢٣٤٥٦٧٨٩'
 ar = lambda n: ''.join(DIGITS[int(c)] for c in str(n))
 
@@ -75,12 +77,12 @@ emissive_plane('rim', (500, -400, 200), (math.radians(-60), 0, math.radians(45))
 font = bpy.data.fonts.load(FONT)
 for h in range(1, 13):
     a = math.radians(-h * 30)  # mirrored: counter-clockwise
-    r = 225.5
+    r = 225.5 + OFFS.get(str(h), 0)
     x, y = r * math.sin(a), r * math.cos(a)
     major = h % 3 == 0
     cu = bpy.data.curves.new(f'n{h}', 'FONT')
     cu.body = ar(h); cu.font = font
-    cu.size = 57 if major else 49
+    cu.size = 53 if major else 46
     cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
     cu.extrude = 2.2; cu.bevel_depth = 0.7; cu.bevel_resolution = 3
     ob = bpy.data.objects.new(f'n{h}', cu); sc.collection.objects.link(ob)
