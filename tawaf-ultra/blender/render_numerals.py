@@ -82,7 +82,7 @@ for h in range(1, 13):
     major = h % 3 == 0
     cu = bpy.data.curves.new(f'n{h}', 'FONT')
     cu.body = ar(h); cu.font = font
-    cu.size = 53 if major else 46
+    cu.size = 49 if major else 42
     cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
     cu.extrude = 2.2; cu.bevel_depth = 0.7; cu.bevel_resolution = 3
     ob = bpy.data.objects.new(f'n{h}', cu); sc.collection.objects.link(ob)
