@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write  # publish the APK as a pre-release so it has a direct download link
 
 jobs:
   build:
@@ -54,3 +54,14 @@ jobs:
           name: wal-asr-watchface-debug
           path: tawaf-ultra/wff/watchface/build/outputs/apk/debug/watchface-debug.apk
           if-no-files-found: error
+
+      - name: Publish APK as a pre-release (direct download link)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp watchface/build/outputs/apk/debug/watchface-debug.apk Wal-Asr-watchface.apk
+          gh release create "walasr-build-${{ github.run_number }}" Wal-Asr-watchface.apk \
+            --target "${{ github.sha }}" --prerelease \
+            --title "Wal-Asr watch face build ${{ github.run_number }}" \
+            --notes "Debug APK built from ${{ github.sha }}. Install on the watch with ADB (see tawaf-ultra/wff/README.md)."
