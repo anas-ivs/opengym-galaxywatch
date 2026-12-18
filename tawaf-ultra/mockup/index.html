@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tawaf Ultra – watch face mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #111214; color: #d8dade;
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; align-items: flex-start;
+    padding: 32px 16px;
+  }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .watch {
+    width: min(520px, 92vw); aspect-ratio: 1; border-radius: 50%;
+    padding: 18px; background: radial-gradient(circle at 30% 25%, #5a5e66, #1b1d21 70%);
+    box-shadow: 0 20px 60px #000a, inset 0 0 0 2px #2a2d33;
+  }
+  .watch svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+  .caption { font-size: 12px; color: #8b9099; text-align: center; max-width: 520px; }
+  .panel {
+    width: min(360px, 92vw); background: #1a1c20; border: 1px solid #2a2d33; border-radius: 12px; padding: 18px;
+  }
+  .panel h1 { font-size: 16px; margin: 0 0 4px; }
+  .panel h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8b9099; margin: 18px 0 8px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0; }
+  .row label { flex: 1; }
+  select, input[type=range] { width: 170px; background: #24272c; color: inherit; border: 1px solid #353941; border-radius: 6px; padding: 4px 6px; }
+  .swatches { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; width: 170px; }
+  .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .sw.on { border-color: #fff; }
+  pre { background: #0d0e10; border: 1px solid #2a2d33; border-radius: 8px; padding: 10px; font-size: 11px; overflow: auto; max-height: 240px; }
+  .note { font-size: 12px; color: #8b9099; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="watch"><svg id="face" viewBox="-240 -240 480 480" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="caption">Galaxy Watch Ultra screen: 480 × 480 px. The outer ring turns <b>counter-clockwise, once a minute</b>, like tawaf.
+    Each turn passes the start marker at 12 and counts one round. The sub-dial counts rounds 1–7.</div>
+</div>
+
+<div class="panel">
+  <h1>Tawaf Ultra · mockup</h1>
+  <div class="note">Settings marked ⚙ are planned as user options in the watch's face editor. The others are preview-only.</div>
+
+  <h2>Style ⚙</h2>
+  <div class="row"><label>Dial layout</label>
+    <select id="layout"><option value="tool">Tool (full data)</option><option value="hybrid">Hybrid</option><option value="classic">Classic (Tawaf)</option></select></div>
+  <div class="row"><label>Numerals</label>
+    <select id="numerals"><option value="eastern">Eastern Arabic ١٢</option><option value="western">Western 12</option><option value="index">Indices only</option></select></div>
+  <div class="row"><label>Inner frame</label>
+    <select id="frame"><option value="octagon">Octagon</option><option value="star">8-point star</option><option value="round">Round</option></select></div>
+  <div class="row"><label>Second hand</label>
+    <select id="seconds"><option value="sweep">Sweep</option><option value="tick">Tick</option><option value="off">Off</option></select></div>
+
+  <h2>Colours ⚙</h2>
+  <div class="row"><label>Metal</label><div class="swatches" id="metal"></div></div>
+  <div class="row"><label>Accent</label><div class="swatches" id="accent"></div></div>
+  <div class="row"><label>Dial</label><div class="swatches" id="dial"></div></div>
+
+  <h2>Tawaf ⚙</h2>
+  <div class="row"><label>Rotating outer ring</label><input type="checkbox" id="ring" checked></div>
+  <div class="row"><label>Round counter (7)</label><input type="checkbox" id="rounds" checked></div>
+  <div class="row"><label>Hijri date</label>
+    <select id="hijri"><option value="ar">Arabic</option><option value="en">English</option><option value="off">Off</option></select></div>
+
+  <h2>Data ⚙</h2>
+  <div class="row"><label>Steps</label><input type="checkbox" id="steps" checked></div>
+  <div class="row"><label>Heart rate</label><input type="checkbox" id="hr" checked></div>
+  <div class="row"><label>Battery</label><input type="checkbox" id="batt" checked></div>
+
+  <h2>Preview only</h2>
+  <div class="row"><label>Always-on display</label><input type="checkbox" id="aod"></div>
+  <div class="row"><label>Clock</label>
+    <select id="clock"><option value="live">Live time</option><option value="demo">10:08 (catalogue pose)</option></select></div>
+  <div class="row"><label>Speed <span id="speedv">1×</span></label><input type="range" id="speed" min="1" max="60" value="1"></div>
+
+  <h2>Current settings</h2>
+  <pre id="json"></pre>
+</div>
+
+<script>
+// ---------- palettes ----------
+const METALS = {
+  silver:   { name: 'Silver',   hi: '#f4f6f8', mid: '#c3c8cf', lo: '#6d727a' },
+  gold:     { name: 'Gold',     hi: '#fbe7b0', mid: '#d4ad5a', lo: '#7d5f22' },
+  rose:     { name: 'Rose',     hi: '#f8d9cf', mid: '#cf9584', lo: '#7a4c40' },
+  gunmetal: { name: 'Gunmetal', hi: '#a9aeb6', mid: '#6b7079', lo: '#2f3238' },
+};
+const ACCENTS = {
+  red: '#e0322f', emerald: '#1fae6b', gold: '#d9b04c', ice: '#5cc8f0', white: '#f2f2f2',
+};
+const DIALS = {
+  black: { name: 'Black', c1: '#1a1b1e', c2: '#050506' },
+  green: { name: 'Haram green', c1: '#0f2a20', c2: '#04100b' },
+  navy:  { name: 'Night navy',  c1: '#121a2b', c2: '#04070d' },
+  stone: { name: 'Kiswah',      c1: '#222222', c2: '#0a0a0a' },
+};
+
+const S = {
+  layout: 'tool', numerals: 'eastern', frame: 'octagon', seconds: 'sweep',
+  metal: 'silver', accent: 'red', dial: 'black',
+  ring: true, rounds: true, hijri: 'ar', steps: true, hr: true, batt: true,
+  aod: false, clock: 'live', speed: 1,
+};
+
+// ---------- helpers ----------
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const toAr = n => String(n).replace(/\d/g, d => AR_DIGITS[d]);
+const rad = d => (d * Math.PI) / 180;
+const pt = (r, deg) => [r * Math.sin(rad(deg)), -r * Math.cos(rad(deg))];
+const f = n => n.toFixed(2);
+const poly = pts => pts.map(p => p.map(f).join(',')).join(' ');
+function arc(r, a0, a1) {
+  const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1);
+  const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  const sweep = a1 > a0 ? 1 : 0;
+  return `M${f(x0)},${f(y0)} A${r},${r} 0 ${large} ${sweep} ${f(x1)},${f(y1)}`;
+}
+
+function hijriText(d, lang) {
+  if (lang === 'ar') {
+    const p = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(d);
+    const g = t => (p.find(x => x.type === t) || {}).value || '';
+    return `${g('day')} ${g('month')} ${g('year')}`;
+  }
+  const p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'short', year: 'numeric' }).formatToParts(d);
+  const g = t => (p.find(x => x.type === t) || {}).value || '';
+  return `${g('day')} ${g('month')} ${g('year')} AH`.toUpperCase();
+}
+
+function frameShape(type, r, stroke, fill, sw) {
+  if (type === 'round') return `<circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  if (type === 'octagon') {
+    const pts = []; for (let i = 0; i < 8; i++) pts.push(pt(r, 22.5 + i * 45));
+    return `<polygon points="${poly(pts)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  }
+  // 8-point star (two overlapping squares)
+  const pts = [];
+  for (let i = 0; i < 16; i++) pts.push(pt(i % 2 ? r * 0.86 : r, i * 22.5));
+  return `<polygon points="${poly(pts)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+}
+
+// ---------- static render (re-run when settings change) ----------
+const svg = document.getElementById('face');
+
+function render() {
+  const M = METALS[S.metal], A = ACCENTS[S.accent], D = DIALS[S.dial], aod = S.aod;
+  const metal = aod ? 'none' : 'url(#gMetal)';
+  const line = aod ? '#9a9ea6' : M.mid;
+  const lume = aod ? '#6a6e75' : '#e9efe6';
+  const L = S.layout;
+  let o = '';
+
+  o += `<defs>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${M.hi}"/><stop offset=".45" stop-color="${M.mid}"/>
+      <stop offset=".55" stop-color="${M.lo}"/><stop offset="1" stop-color="${M.hi}"/></linearGradient>
+    <radialGradient id="dialg" cx="0" cy="0" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${D.c1}"/><stop offset="1" stop-color="${D.c2}"/></radialGradient>
+    <linearGradient id="ringg" x1="0" y1="-1" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2d32"/><stop offset="1" stop-color="#0f1012"/></linearGradient>
+    <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".7"/></filter>
+  </defs>`;
+
+  // background
+  o += `<rect x="-240" y="-240" width="480" height="480" fill="${aod ? '#000' : 'url(#dialg)'}"/>`;
+
+  // rotating outer ring (tawaf ring)
+  o += `<g id="tawafring" opacity="${S.ring ? 1 : 0.35}">`;
+  if (!aod) o += `<path d="M0,-238 A238,238 0 1 1 -0.01,-238 Z M0,-214 A214,214 0 1 0 0.01,-214 Z" fill="url(#ringg)" fill-rule="evenodd"/>`;
+  for (let i = 0; i < 60; i++) {
+    const big = i % 5 === 0;
+    const [x0, y0] = pt(big ? 222 : 228, i * 6), [x1, y1] = pt(236, i * 6);
+    o += `<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="${aod ? '#444' : '#7d828a'}" stroke-width="${big ? 2.4 : 1.2}"/>`;
+  }
+  // 7 markers: one per round, the first (lead) one in accent
+  for (let k = 0; k < 7; k++) {
+    const a = -k * (360 / 7);
+    const tip = pt(216, a), l = pt(232, a - 2.6), r = pt(232, a + 2.6);
+    o += `<polygon points="${poly([tip, l, r])}" fill="${k === 0 ? A : (aod ? '#555' : M.mid)}"/>`;
+  }
+  o += `</g>`;
+  // ring edge
+  o += `<circle r="213.5" fill="none" stroke="${aod ? '#333' : M.lo}" stroke-width="1"/>`;
+
+  // fixed start marker at 12 (the Black Stone corner, where each round begins)
+  o += `<polygon points="-7,-240 7,-240 0,-226" fill="${aod ? '#888' : M.hi}"/>`;
+
+  // minute track
+  for (let i = 0; i < 60; i++) {
+    if (i % 5 === 0) {
+      const [cx, cy] = pt(203, i * 6);
+      o += `<rect x="-3" y="-7" width="6" height="14" rx="1" fill="${lume}" opacity="${aod ? .6 : .85}" transform="translate(${f(cx)},${f(cy)}) rotate(${i * 6})"/>`;
+    } else {
+      const [x0, y0] = pt(199, i * 6), [x1, y1] = pt(207, i * 6);
+      o += `<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="#8b9099" stroke-width="1.2"/>`;
+    }
+  }
+
+  // numerals
+  for (let h = 1; h <= 12; h++) {
+    const [x, y] = pt(172, h * 30);
+    if (S.numerals === 'index') {
+      o += `<rect x="-4" y="-15" width="8" height="30" rx="2" fill="${metal}" stroke="${aod ? line : 'none'}" transform="translate(${f(x)},${f(y)}) rotate(${h * 30})" filter="${aod ? '' : 'url(#sh)'}"/>`;
+    } else {
+      const txt = S.numerals === 'eastern' ? toAr(h) : String(h);
+      const font = S.numerals === 'eastern' ? "Amiri, 'Noto Naskh Arabic', serif" : "Rajdhani, sans-serif";
+      const size = S.numerals === 'eastern' ? 40 : 34;
+      o += `<text x="${f(x)}" y="${f(y)}" font-family="${font}" font-weight="700" font-size="${size}" text-anchor="middle" dominant-baseline="central"
+              fill="${metal}" stroke="${aod ? line : 'none'}" stroke-width="1" filter="${aod ? '' : 'url(#sh)'}" ${S.numerals === 'eastern' ? 'direction="ltr"' : ''}>${txt}</text>`;
+    }
+  }
+
+  // inner frame
+  o += frameShape(S.frame, 150, aod ? '#3a3d42' : M.lo, 'none', 2);
+  o += frameShape(S.frame, 146, aod ? 'none' : '#00000066', 'none', 4);
+
+  // ---- inner content ----
+  const showBrandTop = L !== 'classic';
+  // brand
+  if (showBrandTop) {
+    o += `<g transform="translate(0,-118)">
+      <path d="M-46,-6 a7,7 0 1 0 6,10 a5.5,5.5 0 1 1 -6,-10z" fill="${A}"/>
+      <text x="6" y="0" font-family="Rajdhani, sans-serif" font-weight="700" font-size="14" letter-spacing="5" text-anchor="middle" dominant-baseline="central" fill="${aod ? '#888' : M.hi}">TAWAF</text>
+    </g>`;
+  } else {
+    o += `<g transform="translate(0,-70)">
+      <path d="M-4,-24 a6,6 0 1 0 5,9 a4.6,4.6 0 1 1 -5,-9z" fill="${A}"/>
+      <text y="0" font-family="Rajdhani, sans-serif" font-weight="700" font-size="20" letter-spacing="8" text-anchor="middle" dominant-baseline="central" fill="${aod ? '#888' : M.hi}">TAWAF</text>
+      <text y="18" font-family="Rajdhani, sans-serif" font-weight="500" font-size="11" letter-spacing="5" text-anchor="middle" dominant-baseline="central" fill="#8b9099">ULTRA</text>
+    </g>`;
+  }
+
+  // hijri
+  if (S.hijri !== 'off') {
+    const isAr = S.hijri === 'ar';
+    if (L === 'classic') {
+      o += `<text id="hijritxt" y="62" font-family="${isAr ? 'Amiri, serif' : 'Rajdhani, sans-serif'}" font-weight="700" font-size="${isAr ? 17 : 13}" letter-spacing="${isAr ? 0 : 2}" text-anchor="middle" dominant-baseline="central" fill="${aod ? '#888' : M.mid}"></text>`;
+    } else {
+      o += `<rect x="-88" y="-102" width="176" height="30" rx="7" fill="${aod ? 'none' : '#0b0c0e'}" stroke="${aod ? '#333' : '#2d3036'}"/>`;
+      o += `<text id="hijritxt" y="-87" font-family="${isAr ? 'Amiri, serif' : 'Rajdhani, sans-serif'}" font-weight="700" font-size="${isAr ? 17 : 14}" letter-spacing="${isAr ? 0 : 1.5}" text-anchor="middle" dominant-baseline="central" fill="${aod ? '#999' : M.hi}"></text>`;
+    }
+  }
+
+  // tool layout: LCD left, data right
+  if (L === 'tool') {
+    o += `<g transform="translate(-122,-24)">
+      <rect width="92" height="46" rx="6" fill="${aod ? 'none' : '#c9cec6'}" stroke="${aod ? '#444' : M.lo}" stroke-width="1.5"/>
+      <text x="7" y="11" font-family="Rajdhani, sans-serif" font-weight="700" font-size="9" fill="#2a2d30" opacity="${aod ? 0 : 1}" id="ampm">AM</text>
+      <text x="46" y="31" font-family="'Share Tech Mono', monospace" font-size="27" text-anchor="middle" dominant-baseline="central" fill="${aod ? '#9a9ea6' : '#141516'}" id="lcd">10:08</text>
+    </g>
+    <text id="gdate" x="-76" y="38" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" text-anchor="middle" fill="${aod ? '#777' : '#aeb2b9'}"></text>`;
+
+    let y = -16;
+    const item = (icon, id, unit) => {
+      const g = `<g transform="translate(40,${y})">${icon}
+        <text id="${id}" x="84" y="0" font-family="'Share Tech Mono', monospace" font-size="19" text-anchor="end" dominant-baseline="central" fill="${aod ? '#9a9ea6' : '#e8eaee'}"></text>
+        ${unit ? `<text x="86" y="2" font-family="Rajdhani, sans-serif" font-size="8" fill="#8b9099" dominant-baseline="central">${unit}</text>` : ''}</g>`;
+      y += 26; return g;
+    };
+    const stepIcon = `<g fill="${aod ? '#777' : A}"><ellipse cx="4" cy="-3" rx="3" ry="4.5"/><ellipse cx="11" cy="3" rx="3" ry="4.5"/></g>`;
+    const hrIcon = `<path d="M8,6 L1,-1 A3.6,3.6 0 0 1 8,-5 A3.6,3.6 0 0 1 15,-1 Z" fill="${aod ? '#777' : A}"/>`;
+    const batIcon = `<g><rect x="1" y="-4.5" width="13" height="9" rx="1.5" fill="none" stroke="${aod ? '#777' : '#aeb2b9'}" stroke-width="1.3"/><rect x="14" y="-2" width="2" height="4" fill="${aod ? '#777' : '#aeb2b9'}"/><rect id="batfill" x="2.5" y="-3" width="8" height="6" fill="${aod ? '#777' : A}"/></g>`;
+    if (S.steps) o += item(stepIcon, 'vsteps', '');
+    if (S.hr) o += item(hrIcon, 'vhr', 'BPM');
+    if (S.batt) o += item(batIcon, 'vbatt', '%');
+  } else if (L === 'hybrid') {
+    // hybrid: small data line under hijri
+    o += `<text id="hyb" y="-52" font-family="'Share Tech Mono', monospace" font-size="13" text-anchor="middle" fill="${aod ? '#888' : '#aeb2b9'}"></text>`;
+  }
+
+  // round counter sub-dial (7 rounds)
+  if (S.rounds && L !== 'classic') {
+    o += `<g transform="translate(0,86)">
+      <circle r="42" fill="${aod ? 'none' : '#0b0c0e'}" stroke="${aod ? '#333' : M.lo}" stroke-width="1.5"/>`;
+    for (let k = 0; k < 7; k++) {
+      const seg = 360 / 7, a0 = -k * seg - 2.5, a1 = -(k + 1) * seg + 2.5; // CCW order
+      o += `<path class="rseg" data-k="${k}" d="${arc(34, a0, a1)}" fill="none" stroke-width="6" stroke-linecap="butt"/>`;
+    }
+    // Kaaba motif
+    o += `<g transform="translate(0,-5)">
+        <rect x="-10" y="-10" width="20" height="20" fill="#050505" stroke="${aod ? '#666' : M.lo}" stroke-width="1"/>
+        <rect x="-10" y="-5" width="20" height="2.6" fill="${aod ? '#777' : '#d9b04c'}"/>
+      </g>
+      <text id="rtext" y="19" font-family="Rajdhani, sans-serif" font-weight="700" font-size="10" letter-spacing="1" text-anchor="middle" fill="${aod ? '#888' : '#aeb2b9'}"></text>
+    </g>`;
+  } else if (S.rounds && L === 'classic') {
+    // classic: 7 dots arc above 6
+    o += `<g transform="translate(0,96)">`;
+    for (let k = 0; k < 7; k++) o += `<circle class="rdot" data-k="${k}" cx="${(3 - k) * -14}" cy="0" r="3.6"/>`;
+    o += `</g>`;
+  }
+
+  // ---- hands ----
+  const baton = (len, w, tail) => `
+    <path d="M${-w / 2},${tail} L${-w / 2},${-len + w / 2} Q0,${-len - 2} ${w / 2},${-len + w / 2} L${w / 2},${tail} Z"
+          fill="${aod ? 'none' : metal}" stroke="${aod ? '#bfc3c9' : M.lo}" stroke-width="${aod ? 1.5 : .8}"/>
+    ${aod ? '' : `<rect x="${-w / 2 + 2.6}" y="${-len + w}" width="${w - 5.2}" height="${len * 0.62}" rx="1.5" fill="${lume}"/>`}`;
+  o += `<g id="hh" filter="${aod ? '' : 'url(#sh)'}">${baton(108, 15, 16)}</g>`;
+  o += `<g id="mh" filter="${aod ? '' : 'url(#sh)'}">${baton(168, 11, 18)}</g>`;
+  if (!aod && S.seconds !== 'off') {
+    o += `<g id="sh2" filter="url(#sh)">
+      <line x1="0" y1="44" x2="0" y2="-196" stroke="${A}" stroke-width="2"/>
+      <path d="M-7,54 a8,8 0 1 0 14,0 a6.4,6.4 0 1 1 -14,0z" fill="${A}"/>
+    </g>`;
+  }
+  o += `<circle r="7" fill="${aod ? '#222' : metal}" stroke="${M.lo}"/><circle r="2.5" fill="${aod ? '#888' : A}"/>`;
+
+  svg.innerHTML = o;
+  document.getElementById('json').textContent = JSON.stringify(
+    Object.fromEntries(Object.entries(S).filter(([k]) => !['aod', 'clock', 'speed'].includes(k))), null, 2);
+}
+
+// ---------- animation ----------
+// virtual clock: speed changes don't make time jump
+let lastReal = Date.now(), virt = Date.now(), lastMode = null;
+function now() {
+  const r = Date.now();
+  if (S.clock !== lastMode) {
+    lastMode = S.clock;
+    if (S.clock === 'demo') { const d = new Date(); d.setHours(10, 8, 0, 0); virt = d.getTime(); }
+    else virt = r;
+  } else virt += (r - lastReal) * S.speed;
+  lastReal = r;
+  return new Date(virt);
+}
+
+function tick() {
+  const d = now();
+  const ms = d.getMilliseconds(), s = d.getSeconds(), m = d.getMinutes(), h = d.getHours();
+  const secF = S.seconds === 'tick' ? s : s + ms / 1000;
+  const set = (id, deg) => { const e = document.getElementById(id); if (e) e.setAttribute('transform', `rotate(${deg.toFixed(3)})`); };
+
+  set('hh', ((h % 12) + m / 60 + s / 3600) * 30);
+  set('mh', (m + s / 60) * 6);
+  set('sh2', secF * 6);
+  // tawaf ring: one full CCW turn per minute
+  set('tawafring', S.ring && !S.aod ? -((s + ms / 1000) / 60) * 360 : 0);
+
+  // round 1..7, advances each minute
+  const round = ((h * 60 + m) % 7) + 1;
+  const A = ACCENTS[S.accent];
+  document.querySelectorAll('.rseg').forEach(e => {
+    const k = +e.dataset.k;
+    e.setAttribute('stroke', k < round ? (S.aod ? '#888' : A) : '#2a2d33');
+  });
+  document.querySelectorAll('.rdot').forEach(e => {
+    const k = +e.dataset.k;
+    e.setAttribute('fill', k < round ? (S.aod ? '#888' : A) : '#2a2d33');
+  });
+  const rt = document.getElementById('rtext');
+  if (rt) rt.textContent = S.numerals === 'eastern' ? `${toAr(round)} / ${toAr(7)}` : `${round} / 7`;
+
+  const hj = document.getElementById("hijritxt");
+  if (hj) hj.textContent = hijriText(d, S.hijri);
+
+  const lcd = document.getElementById('lcd');
+  if (lcd) {
+    const hh12 = ((h + 11) % 12) + 1;
+    lcd.textContent = `${String(hh12).padStart(2, '0')}${S.aod || s % 2 === 0 ? ':' : ' '}${String(m).padStart(2, '0')}`;
+    document.getElementById('ampm').textContent = h < 12 ? 'AM' : 'PM';
+  }
+  const gd = document.getElementById('gdate');
+  if (gd) gd.textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase().replace(',', '');
+
+  // sample data (watch will read live values)
+  const steps = 3457 + Math.floor(((h * 60 + m) % 600) * 4.2);
+  const hr = 72 + Math.round(6 * Math.sin(d.getTime() / 4000));
+  const batt = 86;
+  const put = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  put('vsteps', steps); put('vhr', hr); put('vbatt', batt);
+  const bf = document.getElementById('batfill'); if (bf) bf.setAttribute('width', (10 * batt / 100).toFixed(1));
+  const hyb = document.getElementById('hyb');
+  if (hyb) hyb.textContent = [S.steps ? `${steps} STEPS` : '', S.hr ? `♥ ${hr}` : '', S.batt ? `${batt}%` : ''].filter(Boolean).join('  ·  ');
+
+  requestAnimationFrame(tick);
+}
+
+// ---------- controls ----------
+function swatches(id, map, key, colorOf) {
+  const el = document.getElementById(id);
+  el.innerHTML = '';
+  for (const [k, v] of Object.entries(map)) {
+    const b = document.createElement('div');
+    b.className = 'sw' + (S[key] === k ? ' on' : '');
+    b.title = v.name || k;
+    b.style.background = colorOf(v);
+    b.onclick = () => { S[key] = k; swatches(id, map, key, colorOf); render(); };
+    el.appendChild(b);
+  }
+}
+swatches('metal', METALS, 'metal', v => `linear-gradient(135deg, ${v.hi}, ${v.lo})`);
+swatches('accent', ACCENTS, 'accent', v => v);
+swatches('dial', DIALS, 'dial', v => `radial-gradient(${v.c1}, ${v.c2})`);
+
+for (const id of ['layout', 'numerals', 'frame', 'seconds', 'hijri', 'clock']) {
+  const el = document.getElementById(id);
+  el.value = S[id];
+  el.onchange = () => { S[id] = el.value; render(); };
+}
+for (const id of ['ring', 'rounds', 'steps', 'hr', 'batt', 'aod']) {
+  const el = document.getElementById(id);
+  el.checked = S[id];
+  el.onchange = () => { S[id] = el.checked; render(); };
+}
+const sp = document.getElementById('speed');
+sp.oninput = () => { S.speed = +sp.value; document.getElementById('speedv').textContent = sp.value + '×'; render(); };
+
+// re-render once web fonts arrive
+document.fonts && document.fonts.ready.then(render);
+render();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
