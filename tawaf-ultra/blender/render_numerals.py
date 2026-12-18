@@ -34,16 +34,14 @@ mat = bpy.data.materials.new('steel'); mat.use_nodes = True
 b = mat.node_tree.nodes['Principled BSDF']
 b.inputs['Base Color'].default_value = (0.92, 0.93, 0.95, 1)
 b.inputs['Metallic'].default_value = 1.0
-b.inputs['Roughness'].default_value = 0.16
+b.inputs['Roughness'].default_value = 0.42
 # per-glyph vertical gradient in the tint: polished highlight at top, darker steel lower down
 nt = mat.node_tree
 tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); ramp = nt.nodes.new('ShaderNodeValToRGB')
 nt.links.new(tc.outputs['Generated'], sep.inputs[0]); nt.links.new(sep.outputs['Y'], ramp.inputs[0])
 cr = ramp.color_ramp
-cr.elements[0].position = 0.0; cr.elements[0].color = (0.42, 0.44, 0.47, 1)
-cr.elements[1].position = 1.0; cr.elements[1].color = (1, 1, 1, 1)
-e = cr.elements.new(0.5); e.color = (0.62, 0.64, 0.68, 1)
-e = cr.elements.new(0.56); e.color = (0.95, 0.96, 0.98, 1)
+cr.elements[0].position = 0.0; cr.elements[0].color = (0.30, 0.31, 0.33, 1)
+cr.elements[1].position = 1.0; cr.elements[1].color = (0.62, 0.63, 0.66, 1)
 nt.links.new(ramp.outputs[0], b.inputs['Base Color'])
 
 # reflection studio: striped emissive dome behind the camera gives a chrome look
@@ -69,9 +67,9 @@ def emissive_plane(name, loc, rot, size, strength, stripes=True):
     p.visible_camera = False
     return p
 
-emissive_plane('dome', (0, 0, 900), (0, 0, 0), 2600, 1.6)
-emissive_plane('key', (-500, 500, 300), (math.radians(60), 0, math.radians(-135)), 400, 6, stripes=False)
-emissive_plane('rim', (500, -400, 200), (math.radians(-60), 0, math.radians(45)), 300, 3, stripes=False)
+emissive_plane('dome', (0, 0, 900), (0, 0, 0), 2600, 0.9, stripes=False)
+emissive_plane('key', (-500, 500, 300), (math.radians(60), 0, math.radians(-135)), 400, 3, stripes=False)
+emissive_plane('rim', (500, -400, 200), (math.radians(-60), 0, math.radians(45)), 300, 1.2, stripes=False)
 
 font = bpy.data.fonts.load(FONT)
 for h in range(1, 13):

@@ -7,7 +7,7 @@ counter-clockwise, like tawaf.
 The numerals and the Kaaba scene are **rendered in Blender** (`blender/`) and used as image layers.
 WFF supports image layers, so the watch can use the same images.
 
-- **Option 1 · Tool:** MD242-style tool layout. Blender-rendered 3D steel numerals float on the dial, over a faded render of the mataf scene.
+- **Option 1 · Tool:** MD242-style tactical layout. Satin-gunmetal 3D numerals rendered in Blender. Brushed-silver day arc and goal gauge with a fine knurled texture. One recessed LCD module holding AM/PM, the time and the Hijri date. A moon-phase dial. The background is a faded mataf scene whose pilgrim layer turns slowly counter-clockwise (one turn every 2 minutes).
 - **Option 2 · Mataf:** the rendered Kaaba scene (Kaaba, Hijr Ismail, Maqam Ibrahim, rings of pilgrims at night) fills the dial. Hijri date, qibla, next prayer, steps and heart rate, time and days to Hajj float over it on dark glass panels.
 
 ### Re-rendering the assets
@@ -16,14 +16,16 @@ WFF supports image layers, so the watch can use the same images.
 python3 -m venv bl && bl/bin/pip install bpy fonttools   # bpy = Blender as a Python module
 # Noto Kufi Arabic (OFL) from github.com/google/fonts, instanced to weight 800 with fontTools
 bl/bin/python blender/render_numerals.py -- kufi800.ttf numerals.png
-bl/bin/python blender/render_mataf.py -- mataf.png
+bl/bin/python blender/render_mataf.py -- mataf.png          # full scene
+bl/bin/python blender/render_mataf.py -- kaaba.png kaaba    # Kaaba only (shadow catcher)
+bl/bin/python blender/render_mataf.py -- crowd.png crowd    # pilgrims from above (animated layer)
 ```
 
 `mockup/assets/mataf_hero.png` and `mataf_bg.png` are `mataf.png` with a radial fade (the bg version is also darkened and blurred).
 
 ## Status
 
-1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v5.**
+1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v6.** The project name is not chosen yet (TAWAF removed from the dial).
 2. Watch Face Format (WFF) build: not started.
 3. Data app: not started (see the backlog).
 
@@ -39,6 +41,8 @@ Gregorian only, and it has no location, compass or sunrise/sunset source. These 
 - [ ] **Hajj countdown:** days to 9 Dhul Hijjah (Day of Arafah), or a date the user sets. Refreshes once a day.
 - [ ] WFF watch face: user settings for accent, numerals, sub-dial, Hijri language, date bubble and design option.
 - [ ] Always-on mode for both options.
+- [ ] Moon phase: WFF has moon-phase data sources (`MOON_PHASE_*`).
+- [ ] Pilgrim rotation in WFF: the crowd image rotated by a time expression inside a squashed group. Not verified yet.
 
 ## Fonts
 

@@ -3,6 +3,7 @@ import bpy, math, random, sys
 from mathutils import Vector
 
 OUT = sys.argv[sys.argv.index('--') + 1]
+MODE = sys.argv[sys.argv.index('--') + 2] if len(sys.argv) > sys.argv.index('--') + 2 else 'full'
 random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -47,6 +48,8 @@ def box(name, size, loc, m, rot=0):
 # floor
 bpy.ops.mesh.primitive_circle_add(radius=400, vertices=128, fill_type='NGON', location=(0, 0, 0))
 bpy.context.object.data.materials.append(M_FLOOR)
+if MODE == 'kaaba': bpy.context.object.is_shadow_catcher = True; sc.render.film_transparent = True
+if MODE == 'crowd': bpy.context.object.hide_render = True; sc.render.film_transparent = True
 
 # the Kaaba: 11 x 12 x 13 m, turned so a corner faces the camera
 KR = math.radians(-58)
@@ -84,7 +87,7 @@ sc.collection.objects.unlink(body)
 
 # concentric rings, denser near the Kaaba, with gaps like the reference flow
 count = 0
-r = 10.5
+r = 10.5 if MODE != 'kaaba' else 999
 while r < 62:
     density = 1.1 if r < 36 else 0.35 * max(0.1, 1 - (r - 36) / 26)
     n = int(2 * math.pi * r * density)
@@ -99,7 +102,7 @@ while r < 62:
         sc.collection.objects.link(o); count += 1
     r += random.choice([1.7, 1.7, 2.6]) if r < 36 else random.uniform(2.2, 3.6)
 # scattered outer pilgrims
-for _ in range(140):
+for _ in range(140 if MODE != 'kaaba' else 0):
     a = random.uniform(0, 2 * math.pi); rr = random.uniform(55, 95)
     o = bpy.data.objects.new('p', pil_white if random.random() < 0.7 else pil_dark)
     o.location = (rr * math.cos(a), rr * math.sin(a), 0); o.scale = (.62, .62, .62); sc.collection.objects.link(o); count += 1
@@ -116,6 +119,9 @@ light('AREA', (60, 70, 45), 5000, (0.65, 0.75, 1.0), 25)
 sp = bpy.data.lights.new('spot', 'SPOT'); sp.energy = 900000; sp.spot_size = math.radians(48); sp.spot_blend = 0.9; sp.shadow_soft_size = 8
 so = bpy.data.objects.new('spot', sp); so.location = (0, 0, 120); sc.collection.objects.link(so)
 
+if MODE == 'crowd':
+    for o in list(sc.objects):
+        if o.type == 'MESH' and o.data not in (pil_white, pil_dark): o.hide_render = True
 # camera
 cd = bpy.data.cameras.new('cam'); cd.lens = 50; cd.clip_end = 1000
 cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam
@@ -123,6 +129,16 @@ elev = math.radians(30); dist = 118; az = math.radians(-90)
 cam.location = (dist * math.cos(elev) * math.cos(az), dist * math.cos(elev) * math.sin(az), dist * math.sin(elev))
 d = Vector((0, 0, 2.5)) - cam.location; cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
 
+if MODE == 'crowd':
+    cd.type = 'ORTHO'; cd.ortho_scale = 200
+    M_IHRAM.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3.0
+    M_DARK.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.25, 0.25, 0.27, 1)
+    cam.location = (0, 0, 300); cam.rotation_euler = (0, 0, 0)
+    sc.render.resolution_x = sc.render.resolution_y = 1600
+else:
+    from bpy_extras.object_utils import world_to_camera_view
+    for name, v in [('c', (0, 0, 0)), ('px', (50, 0, 0)), ('nx', (-50, 0, 0)), ('py', (0, 50, 0)), ('ny', (0, -50, 0))]:
+        q = world_to_camera_view(sc, cam, Vector(v)); print('PROJ', name, round(q.x, 4), round(1 - q.y, 4))
 sc.render.filepath = OUT
 bpy.ops.render.render(write_still=True)
 print('done', OUT)
