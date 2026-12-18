@@ -40,9 +40,15 @@ bl/bin/python blender/render_mataf.py -- crowd.png crowd    # pilgrims from abov
 
 ## Status
 
-1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v14 (Blender rebuild).** The fixed dial is one 3D render (`mockup/assets/dial.png`); hands, needles, pinion are 3D sprites; only live data is drawn on top.
+1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v15.** Built from the user-supplied raw layers in `assets-raw/` (2048 px): base plate, tawaf dot rings, hour/minute/second hands, plus the reference composite. The v14 Blender mockup is kept as `mockup/v14.html`.
 2. Watch Face Format (WFF) build: not started.
 3. Data app: not started (see the backlog).
+
+## Layers (v15, for Watch Face Studio)
+
+Bottom to top: `base_plate.jpg` → `tawaf_rings.png` (rotate counter-clockwise about the centre, e.g. `-([SEC]*6)` for one turn a minute) → live complications/text → `hand_hour.png` → `hand_minute.png` → `hand_second.png`.
+Each hand's hub is at the image centre (pivot 50%, 50%). In the mockup the hands are scaled to the reference composite's lengths: hour 56%, minute 87%, second 90%; the rings 37%.
+The base plate's numerals run clockwise, so the hands turn clockwise; only the tawaf rings turn counter-clockwise.
 
 ## Feature backlog
 
