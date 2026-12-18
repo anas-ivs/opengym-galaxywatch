@@ -48,7 +48,7 @@ bl/bin/python blender/render_mataf.py -- crowd.png crowd    # pilgrims from abov
 
 Bottom to top: `base_plate.jpg` → `tawaf_rings.png` (rotate counter-clockwise about the centre, e.g. `-([SEC]*6)` for one turn a minute) → live complications/text → `hand_hour.png` → `hand_minute.png` → `hand_second.png`.
 Each hand's hub is at the image centre (pivot 50%, 50%). In the mockup the hands are scaled to the reference composite's lengths: hour 56%, minute 87%, second 90%; the rings 37%.
-The base plate's numerals run clockwise, so the hands turn clockwise; only the tawaf rings turn counter-clockwise.
+Two bases: `base_plate_ccw.jpg` (mirrored numerals, default) is used with counter-clockwise hands; `base_plate.jpg` (standard numerals) with clockwise hands. The tawaf rings always turn counter-clockwise. In WFF this becomes a user setting that swaps the base image and the sign of the hand rotation.
 
 ## Feature backlog
 

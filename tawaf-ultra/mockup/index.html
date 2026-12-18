@@ -30,13 +30,13 @@
 <body>
 <div class="stage">
   <div class="watch"><svg id="face" viewBox="-240 -240 480 480" xmlns="http://www.w3.org/2000/svg"></svg></div>
-  <div class="caption">Layers, bottom → top: base plate · tawaf dot rings (counter-clockwise, 1 turn/min) · live data · hour → minute → second hand.</div>
+  <div class="caption">Layers, bottom → top: base plate · tawaf dot rings (always counter-clockwise) · live data · hour → minute → second hand. Counter-clockwise hands use the mirrored base; clockwise uses the standard base.</div>
 </div>
 <div class="panel">
   <h1>والعصر · WAL-ASR · v15</h1>
   <div class="note">Built from the raw layers in <code>tawaf-ultra/assets-raw/</code>. Older mockup: <a href="v14.html" style="color:#9ab">v14.html</a>.</div>
   <h2>Motion</h2>
-  <div class="row"><label>Hands</label><select id="dir"><option value="cw">Clockwise (matches base numerals)</option><option value="ccw">Counter-clockwise</option></select></div>
+  <div class="row"><label>Hands</label><select id="dir"><option value="ccw">Counter-clockwise (mirrored numerals)</option><option value="cw">Clockwise (standard numerals)</option></select></div>
   <div class="row"><label>Tawaf rings</label><select id="rings"><option value="60">1 turn / minute</option><option value="600">1 turn / 10 min</option><option value="0">Still</option></select></div>
   <div class="row"><label>Hijri</label><select id="hijri"><option value="en">English</option><option value="ar">Arabic</option></select></div>
   <h2>Preview only</h2>
@@ -50,7 +50,7 @@
 // mapped onto the 480 px watch by one transform, so they line up with the base plate exactly.
 const K = 480 / 1932, CX = 966;
 const RED = '#e8332b';
-const S = { dir: 'cw', rings: 60, hijri: 'en', clock: 'demo', speed: 1, ref: 0 };
+const S = { dir: 'ccw', rings: 60, hijri: 'en', clock: 'demo', speed: 1, ref: 0 };
 const PRAYERS = [['FAJR', 5, 58], ['DHUHR', 13, 12], ['ASR', 15, 35], ['MAGHRIB', 19, 13], ['ISHA', 20, 28]];
 const svg = document.getElementById('face');
 const f = n => (+n).toFixed(2);
@@ -93,7 +93,7 @@ function render() {
   </defs>`;
   o += `<g transform="translate(-240,-240) scale(${K})">`;
   // 1 · base plate
-  o += `<image href="assets/v15/base.jpg" x="0" y="0" width="1932" height="1932"/>`;
+  o += `<image href="assets/v15/${S.dir === 'ccw' ? 'base_ccw.jpg' : 'base.jpg'}" x="0" y="0" width="1932" height="1932"/>`;
   // 2 · tawaf dot rings (rotate counter-clockwise about the centre)
   o += `<g id="rings"><g transform="translate(966,966) scale(.37) translate(-966,-966)" filter="url(#ringGlow)"><image href="assets/v15/rings.png" x="0" y="0" width="1932" height="1932"/></g></g>`;
   // 3 · live data
