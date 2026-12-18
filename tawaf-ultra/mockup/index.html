@@ -46,7 +46,7 @@
 </div>
 
 <div class="panel">
-  <h1>والعصر · WAL-ASR · v11</h1>
+  <h1>والعصر · WAL-ASR · v12</h1>
   <div class="seg" id="design"><button data-v="1">Option 1 · Tool</button><button data-v="2">Option 2 · Mataf</button></div>
   <div class="note" style="margin-top:8px">⚙ = planned as a setting in the watch's face editor.</div>
 
@@ -55,7 +55,7 @@
   <div class="row"><label>Numerals</label>
     <select id="numerals"><option value="eastern">Eastern Arabic ١٢</option><option value="western">Western 12</option></select></div>
   <div class="row" id="bgrow"><label>Background (Option 1)</label>
-    <select id="bgart"><option value="etched">Etched tawaf rings</option><option value="mataf">Mataf scene (faded)</option><option value="pattern">Geometric pattern</option><option value="off">Off</option></select></div>
+    <select id="bgart"><option value="mataf">Kaaba + orbiting pilgrims (faded)</option><option value="etched">Etched tawaf rings</option><option value="pattern">Geometric pattern</option><option value="off">Off</option></select></div>
   <div class="row"><label>Pilgrim motion (CCW)</label><input type="checkbox" id="crowdmove" checked></div>
   <div class="row"><label>Centre second hand</label><input type="checkbox" id="sechand" checked></div>
 
@@ -76,7 +76,7 @@
 
 <script>
 const ACCENTS = { red: '#ec3b2f', orange: '#ff8a1f', cyan: '#2cc6e8', lime: '#a6e22e', gold: '#d8b25a' };
-const S = { crowdmove: true, design: '1', bgart: 'etched', accent: 'red', numerals: 'eastern', sechand: true, hijri: 'en', bubble: 'date', subdial: 'batt', aod: false, clock: 'demo', speed: 1 };
+const S = { crowdmove: true, design: '1', bgart: 'mataf', accent: 'red', numerals: 'eastern', sechand: true, hijri: 'en', bubble: 'date', subdial: 'batt', aod: false, clock: 'demo', speed: 1 };
 
 // ---- sample data (on the watch: our own data app) ----
 const PRAYERS = [ ['FAJR', 'F', 5, 58], ['DHUHR', 'D', 13, 12], ['ASR', 'A', 16, 35], ['MAGHRIB', 'M', 19, 13], ['ISHA', 'I', 20, 28] ];
@@ -140,7 +140,7 @@ function defs(A) {
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge></filter>
   <filter id="segShadow" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation=".35"/></filter>
   <filter id="bgBlur"><feGaussianBlur stdDeviation=".9"/></filter>
-  <radialGradient id="bgFadeG" cx="0" cy="40" r="235" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bgFadeG" cx="0" cy="40" r="210" gradientUnits="userSpaceOnUse"><stop offset=".15" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <mask id="bgFade" maskUnits="userSpaceOnUse" x="-240" y="-240" width="480" height="480"><rect x="-240" y="-240" width="480" height="480" fill="url(#bgFadeG)"/></mask>
   <radialGradient id="screwG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d9dce0"/><stop offset=".55" stop-color="#6b7078"/><stop offset="1" stop-color="#25272b"/></radialGradient>
   <radialGradient id="ringG" cx="0" cy="0" r="240" gradientUnits="userSpaceOnUse"><stop offset=".885" stop-color="#26282c"/><stop offset=".93" stop-color="#17181b"/><stop offset=".985" stop-color="#0c0d0f"/><stop offset="1" stop-color="#2c2e33"/></radialGradient>
@@ -158,6 +158,8 @@ function defs(A) {
   <linearGradient id="handFrame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3f4f6"/><stop offset=".45" stop-color="#c2c6cb"/><stop offset=".55" stop-color="#7d828a"/><stop offset="1" stop-color="#d9dce0"/></linearGradient>
   <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a3b41"/><stop offset=".5" stop-color="#162227"/><stop offset="1" stop-color="#0c1316"/></linearGradient>
   <linearGradient id="gunRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b9097"/><stop offset=".3" stop-color="#3c4046"/><stop offset=".7" stop-color="#1c1e21"/><stop offset="1" stop-color="#4c5056"/></linearGradient>
+  <clipPath id="plateClip"><circle r="201"/></clipPath>
+  <filter id="plSh" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="-1.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".75"/><feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity=".8"/></filter>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>`;
 }
@@ -227,7 +229,7 @@ function bgArt(V) {
     return o;
   }
   if (S.bgart === 'pattern') return `<rect x="-240" y="-240" width="480" height="480" fill="url(#kiswah)" opacity=".045"/>`;
-  if (S.bgart === 'mataf') return `<g mask="url(#bgFade)" opacity=".3" filter="url(#bgBlur)">
+  if (S.bgart === 'mataf') return `<g mask="url(#bgFade)" opacity=".2" filter="url(#bgBlur)">
       <g transform="translate(0,55) scale(1,.54)"><g id="crowdRot"><image href="assets/crowd.png" x="-565" y="-565" width="1130" height="1130"/></g></g>
       <image href="assets/kaaba.png" x="-240" y="-215" width="480" height="480"/></g>`;
   const H = 64; // horizon
@@ -336,6 +338,29 @@ function numerals(east) {
   return o;
 }
 
+
+// ---------- MD242-style stacked plates: each layer starts nearer the centre and tucks under the raised inner ring ----------
+function stackedPlates(A) {
+  const plate = (d, extra = '') => `<g filter="url(#plSh)"><path d="${d}" fill="url(#terrace)" stroke="#000" stroke-opacity=".7" stroke-width=".8" ${extra}/></g>`;
+  const pill = (x0, y, h) => `M${x0 + h / 2},${y} H320 V${y + h} H${x0 + h / 2} A${h / 2},${h / 2} 0 0 1 ${x0 + h / 2},${y} Z`;
+  const edge = (x0, y, h) => `<path d="M${x0 + h * .45},${y + .7} H320" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>`;
+  let o = `<g clip-path="url(#plateClip)">`;
+  // 1 · top plate: wraps from the bubbles (left) over the steps (right)
+  o += plate('M-320,-320 H320 V-104 H10 C-24,-104 -36,-76 -52,-52 C-70,-24 -92,-4 -124,-2 H-320 Z');
+  o += `<path d="M10,-103.3 H320 M10,-103.3 C-24,-103.3 -36,-75.3 -52,-51.3 C-70,-23.3 -92,-3.3 -124,-1.3 H-320" fill="none" stroke="#fff" stroke-opacity=".10"/>`;
+  // 2 · heart-rate band
+  o += plate(pill(-30, -132, 38)) + edge(-30, -132, 38);
+  // 3 · text band
+  o += plate(pill(-62, -88, 46)) + edge(-62, -88, 46);
+  // 4 · hub plate around the pinion, running out to the bell on the right
+  o += plate('M0,-46 A46,46 0 1 0 44,13 H320 V-38 H40 A46,46 0 0 0 0,-46 Z') + edge(36, -38, 34);
+  o += `</g>`;
+  // raised inner ring the plates tuck under
+  o += `<path d="M0,-204.5 A204.5,204.5 0 1 1 -.01,-204.5 Z M0,-198.5 A198.5,198.5 0 1 0 .01,-198.5 Z" fill="url(#gunmetal)" fill-rule="evenodd" filter="url(#ds)"/>
+        <circle r="204" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".6"/><circle r="198.6" fill="none" stroke="#000" stroke-width="1"/>`;
+  return o;
+}
+
 function render() {
   const A = ACCENTS[S.accent];
   document.querySelectorAll('#design button').forEach(b => b.classList.toggle('on', b.dataset.v === S.design));
@@ -364,6 +389,7 @@ function render() {
 
   // ===== inner dial scaled to fit inside the wider bezel =====
   o += `<g transform="scale(.95)">`;
+  o += stackedPlates(A);
 
   // day-of-week arc
   const dow0 = -84, dow1 = -18;
@@ -378,13 +404,13 @@ function render() {
       <rect class="dowbox" data-k="${k}" x="-8" y="-9.5" width="16" height="19" rx="3" fill="#fff" fill-opacity=".35" stroke="${A}" stroke-width="1.8" opacity="0"/>
       <text class="dow" data-k="${k}" y="1" font-family="'Chakra Petch'" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2b2d31">${DAYS[k]}</text></g>`;
   }
-  // minute track
+  // minute track on the raised inner ring
   for (let i = 0; i < 60; i++) {
     const a = i * 6, n = ((a + 180) % 360) - 180;
     if (n > dow0 - 3 && n < dow1 + 3) continue;
     if (n > 6 && n < 46) continue; // keep the steps readout clear
     const big = i % 5 === 0;
-    o += line(big ? 199 : 203, 209, a, big ? '#cfd2d6' : '#4a4e55', big ? 2.4 : 1);
+    o += line(big ? 203.5 : 205.5, 209.5, a, big ? '#cfd2d6' : '#5a5e65', big ? 2.2 : .9);
   }
 
   o += `<g clip-path="url(#inner)">`;
@@ -402,7 +428,7 @@ function render() {
      <ellipse cx="${cx - r * .25}" cy="${cy - r * .5}" rx="${r * .55}" ry="${r * .28}" fill="#fff" opacity=".07"/>`;
   const socket = (x, y) => `<circle cx="${x}" cy="${y}" r="6.4" fill="#040405"/><circle cx="${x}" cy="${y}" r="5.4" fill="none" stroke="url(#rimOut)" stroke-width="1.2"/>
      <circle cx="${x}" cy="${y}" r="3.6" fill="#0e0f11"/><circle cx="${x - 1.1}" cy="${y - 1.3}" r="1" fill="#fff" opacity=".18"/>`;
-  o += socket(-66, -96) + socket(-112, -30);
+  o += socket(-76, -106) + socket(-112, -30);
   o += `<circle cx="-52" cy="-128" r="18" fill="#050506" filter="url(#ds)"/><circle cx="-52" cy="-128" r="16.5" fill="url(#gunRim)"/><path d="M-66,-136 A16,16 0 0 1 -44,-142" fill="none" stroke="#e9ecef" stroke-width="1" opacity=".85"/><circle cx="-52" cy="-128" r="12.6" fill="#000"/><circle cx="-52" cy="-128" r="12" fill="#07080a"/>
         <circle cx="-52" cy="-128" r="11" fill="#1d1f23"/><path id="moonLit" transform="translate(-52,-128)" d="" fill="#f4f5f2"/>
         <circle cx="-52" cy="-128" r="11" fill="url(#shade)" opacity=".6"/>`;
@@ -425,18 +451,15 @@ function render() {
   const litTxt = (id, x, y, size, font, anchor) => `<text id="${id}" x="${x}" y="${y}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" fill="#eceef0" text-rendering="geometricPrecision"></text>`;
   // groove arc behind the steps, like the reference's raised plate edge
   // terraces: lowest first so each upper plate casts its shadow onto the one below
-  o += terrace(22, 186, -40, 34);
-  o += `<g transform="translate(166,-24)"><path d="M-6,4 C-6,-6 6,-6 6,4 L7.5,5.8 H-7.5 Z" fill="#eceef0"/><path d="M-1.8,7 A1.9,1.9 0 0 0 1.8,7" fill="#eceef0"/><circle cx="6" cy="-5" r="2.6" fill="#eceef0" stroke="#17181b" stroke-width="1"/></g>`;
-  o += terrace(-60, 174, -90, 44);
-  o += ghostTxt(-40, -60, '~~~~~~~~~', 18, 'DSEG14', 'start') + litTxt('vText', -40, -60, 18, 'DSEG14', 'start');
-  o += `<g transform="translate(146,-68)"><path d="M3,-9 A9.5,9.5 0 1 0 3,9 A7.6,7.6 0 1 1 3,-9 Z" fill="${A}"/><circle cx="6.5" cy="-4" r="1.6" fill="${A}"/></g>`;
+  o += `<g transform="translate(172,-21)"><path d="M-6,4 C-6,-6 6,-6 6,4 L7.5,5.8 H-7.5 Z" fill="#eceef0"/><path d="M-1.8,7 A1.9,1.9 0 0 0 1.8,7" fill="#eceef0"/><circle cx="6" cy="-5" r="2.6" fill="#eceef0" stroke="#17181b" stroke-width="1"/></g>`;
+  o += ghostTxt(-36, -58, '~~~~~~~~~', 18, 'DSEG14', 'start') + litTxt('vText', -36, -58, 18, 'DSEG14', 'start');
+  o += `<g transform="translate(152,-65)"><path d="M3,-9 A9.5,9.5 0 1 0 3,9 A7.6,7.6 0 1 1 3,-9 Z" fill="${A}"/><circle cx="6.5" cy="-4" r="1.6" fill="${A}"/></g>`;
   o += `<g id="vTextDots"></g>`;
-  o += terrace(-44, 146, -132, 36);
-  o += `<text x="-30" y="-110" font-family="'Chakra Petch'" font-weight="700" font-size="12" text-anchor="middle" fill="#5d6168">−</text>
-        <g id="bBars" transform="translate(-20,-114)"></g>
-        <text x="34" y="-110" font-family="'Chakra Petch'" font-weight="700" font-size="12" text-anchor="middle" fill="#5d6168">+</text>`;
-  o += ghostTxt(106, -102, '888', 23, 'DSEG7', 'end') + litTxt('vHR', 106, -102, 23, 'DSEG7', 'end');
-  o += `<g transform="translate(124,-114)"><path d="M0,8 L-7.5,.8 A4,4 0 0 1 0,-4.4 A4,4 0 0 1 7.5,.8 Z" fill="${A}"/><path d="M-9,1 H-4 L-2,-3 L1,5 L3,0 H9" fill="none" stroke="#17181b" stroke-width="1.3"/></g>`;
+  o += `<text x="-12" y="-109" font-family="'Chakra Petch'" font-weight="700" font-size="12" text-anchor="middle" fill="#5d6168">−</text>
+        <g id="bBars" transform="translate(-4,-113)"></g>
+        <text x="44" y="-109" font-family="'Chakra Petch'" font-weight="700" font-size="12" text-anchor="middle" fill="#5d6168">+</text>`;
+  o += ghostTxt(112, -101, '888', 23, 'DSEG7', 'end') + litTxt('vHR', 112, -101, 23, 'DSEG7', 'end');
+  o += `<g transform="translate(130,-113)"><path d="M0,8 L-7.5,.8 A4,4 0 0 1 0,-4.4 A4,4 0 0 1 7.5,.8 Z" fill="${A}"/><path d="M-9,1 H-4 L-2,-3 L1,5 L3,0 H9" fill="none" stroke="#17181b" stroke-width="1.3"/></g>`;
   // steps straight on the plate
   o += ghostTxt(86, -141, '88888', 26, 'DSEG7', 'end', '#1d1f22') + litTxt('vSteps', 86, -141, 26, 'DSEG7', 'end');
   o += `<g transform="translate(102,-154)" fill="#d6d9dd"><circle cx="0" cy="-9" r="2.8"/><path d="M-1.8,-4.5 L2.2,-4.5 L3.4,4 L6.6,11 L3.9,12.2 L0,5.5 L-3.3,12.2 L-6,11 L-2.2,3.4 Z"/><path d="M2.2,-3.4 L6.6,2.2 L5,3.4 L1.1,-1.1Z"/><path d="M-1.6,-3.6 L-6,1.6 L-4.6,2.8 L-.6,-1Z"/></g>`;
@@ -473,7 +496,7 @@ function render() {
     }
   }
   o += `<path d="${band(170, 184, g1 + 2, g1 + 8.6)}" fill="url(#hatch)"/>`;
-  { const [x, y] = pt(135, 120); o += `<text x="${f(x)}" y="${f(y)}" font-family="'Chakra Petch'" font-weight="700" font-size="8.5" letter-spacing="2" text-anchor="middle" dominant-baseline="central" fill="#7d828a" transform="rotate(${120 - 90} ${f(x)} ${f(y)})">GOAL</text>`; }
+  { const [x, y] = pt(135, 110); o += `<text x="${f(x)}" y="${f(y)}" font-family="'Chakra Petch'" font-weight="700" font-size="8.5" letter-spacing="2" text-anchor="middle" dominant-baseline="central" fill="#7d828a" transform="rotate(${110 - 90} ${f(x)} ${f(y)})">GOAL</text>`; }
   o += `<g id="gNeedle"><path d="M${P(146, 0)} L${P(185, -1.3)} L${P(185, 1.3)} Z" fill="${A}"/><path d="M${P(146, 0)} L${P(185, 0)}" stroke="#000" stroke-opacity=".3" stroke-width=".5"/></g>`;
 
   // bottom sub-dial
@@ -716,7 +739,7 @@ function tick() {
   if (bars && !bars.dataset.done) {
     let b = '';
     for (let i = 0; i < 3; i++) {
-      const on = i < Math.ceil(batt / 34), x0 = i * 15;
+      const on = i < Math.ceil(batt / 34), x0 = i * 13;
       b += `<path d="M${x0},8 L${x0 + 7},-8 L${x0 + 17},-8 L${x0 + 10},8 Z" fill="${on ? '#3fe07a' : '#3a3d42'}" ${on ? 'filter="url(#glow)"' : ''}/>`;
     }
     bars.innerHTML = b; bars.dataset.done = 1;
