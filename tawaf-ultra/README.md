@@ -1,11 +1,12 @@
 # Tawaf Ultra
 
-Watch face for the Galaxy Watch Ultra (480 × 480, Wear OS). It combines a Tawaf-style
-Islamic dial with a modern tool-watch layout.
+Watch face for the Galaxy Watch Ultra (480 × 480, Wear OS). It has a futuristic tool-watch
+layout and a mirrored dial: Eastern Arabic numerals run counter-clockwise and all hands
+turn counter-clockwise, like tawaf.
 
-- The outer ring turns **counter-clockwise, one turn per minute**, like circling the Kaaba.
-- The sub-dial counts **rounds 1–7** and moves on one round each minute.
-- Shows the Hijri date (Umm al-Qura), steps, heart rate and battery.
+- Digital time, week and day of year, day-of-week arc, date and month.
+- Steps, heart rate, battery gauge, a text complication and a step-goal sub-dial.
+- Fonts: DSEG7/DSEG14 (OFL-1.1, see `mockup/fonts/DSEG-LICENSE.txt`), Chakra Petch and Noto Kufi Arabic (Google Fonts, OFL).
 
 ## Status
 
