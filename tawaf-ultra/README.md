@@ -4,17 +4,26 @@ Watch face for the Galaxy Watch Ultra (480 × 480, Wear OS). It has a futuristic
 and a mirrored dial: large, raised Eastern Arabic numerals run counter-clockwise and all hands turn
 counter-clockwise, like tawaf.
 
-The numerals float on the dial (no bezel ring). Background art: faint outlines of Masjid al-Haram,
-the Kaaba and Masjid an-Nabawi, a geometric pattern, or off.
+The numerals and the Kaaba scene are **rendered in Blender** (`blender/`) and used as image layers.
+WFF supports image layers, so the watch can use the same images.
 
-- **1 · Tool:** the tool layout with a step-goal or seconds sub-dial.
-- **2A · Mataf:** the Kaaba seen from above, with the Hijr Ismail curve and rings of worshippers. 24-hour prayer sub-dial.
-- **2B · Hizam:** a gold kiswah-belt band across the dial (abstract ornament, no text). Kaaba icon in the prayer sub-dial.
-- **2C · 7 Circuits:** 7 rings around the Kaaba fill counter-clockwise with step-goal progress (round 1–7). Prayer sub-dial.
+- **Option 1 · Tool:** MD242-style tool layout. Blender-rendered 3D steel numerals float on the dial, over a faded render of the mataf scene.
+- **Option 2 · Mataf:** the rendered Kaaba scene (Kaaba, Hijr Ismail, Maqam Ibrahim, rings of pilgrims at night) fills the dial. Hijri date, qibla, next prayer, steps and heart rate, time and days to Hajj float over it on dark glass panels.
+
+### Re-rendering the assets
+
+```bash
+python3 -m venv bl && bl/bin/pip install bpy fonttools   # bpy = Blender as a Python module
+# Noto Kufi Arabic (OFL) from github.com/google/fonts, instanced to weight 800 with fontTools
+bl/bin/python blender/render_numerals.py -- kufi800.ttf numerals.png
+bl/bin/python blender/render_mataf.py -- mataf.png
+```
+
+`mockup/assets/mataf_hero.png` and `mataf_bg.png` are `mataf.png` with a radial fade (the bg version is also darkened and blurred).
 
 ## Status
 
-1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v4.**
+1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v5.**
 2. Watch Face Format (WFF) build: not started.
 3. Data app: not started (see the backlog).
 

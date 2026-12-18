@@ -47,15 +47,15 @@
 
 <div class="panel">
   <h1>TAWAF ULTRA · v3</h1>
-  <div class="seg" id="design"><button data-v="1">1 · Tool</button><button data-v="2a">2A · Mataf</button><button data-v="2b">2B · Hizam</button><button data-v="2c">2C · 7 Circuits</button></div>
+  <div class="seg" id="design"><button data-v="1">Option 1 · Tool</button><button data-v="2">Option 2 · Mataf</button></div>
   <div class="note" style="margin-top:8px">⚙ = planned as a setting in the watch's face editor.</div>
 
   <h2>Style ⚙</h2>
   <div class="row"><label>Accent</label><div class="swatches" id="accent"></div></div>
   <div class="row"><label>Numerals</label>
     <select id="numerals"><option value="eastern">Eastern Arabic ١٢</option><option value="western">Western 12</option></select></div>
-  <div class="row"><label>Background art</label>
-    <select id="bgart"><option value="mosques">Haram &amp; Nabawi outlines</option><option value="pattern">Geometric pattern</option><option value="off">Off</option></select></div>
+  <div class="row" id="bgrow"><label>Background (Option 1)</label>
+    <select id="bgart"><option value="mataf">Mataf scene (faded)</option><option value="pattern">Geometric pattern</option><option value="off">Off</option></select></div>
   <div class="row"><label>Centre second hand</label><input type="checkbox" id="sechand" checked></div>
 
   <h2>Data ⚙</h2>
@@ -75,7 +75,7 @@
 
 <script>
 const ACCENTS = { red: '#ec3b2f', orange: '#ff8a1f', cyan: '#2cc6e8', lime: '#a6e22e', gold: '#d8b25a' };
-const S = { design: '1', bgart: 'mosques', accent: 'red', numerals: 'eastern', sechand: true, hijri: 'en', bubble: 'date', subdial: 'goal', aod: false, clock: 'demo', speed: 1 };
+const S = { design: '1', bgart: 'mataf', accent: 'red', numerals: 'eastern', sechand: true, hijri: 'en', bubble: 'date', subdial: 'goal', aod: false, clock: 'demo', speed: 1 };
 
 // ---- sample data (on the watch: our own data app) ----
 const PRAYERS = [ ['FAJR', 'F', 5, 58], ['DHUHR', 'D', 13, 12], ['ASR', 'A', 16, 35], ['MAGHRIB', 'M', 19, 13], ['ISHA', 'I', 20, 28] ];
@@ -161,6 +161,7 @@ function minaret(x, base, h, w = 8) {
 function bgArt(V) {
   if (S.bgart === 'off') return '';
   if (S.bgart === 'pattern') return `<rect x="-240" y="-240" width="480" height="480" fill="url(#kiswah)" opacity=".045"/>`;
+  if (S.bgart === 'mataf') return `<image href="assets/mataf_bg.png" x="-240" y="-215" width="480" height="480" opacity=".85"/>`;
   const H = 64; // horizon
   let o = `<g mask="url(#fade)"><g fill="none" stroke="#fff" stroke-width="1" opacity=".13" stroke-linejoin="round">`;
   o += `<path d="M-240,${H} H240"/><path d="M-240,${H + 6} H240" opacity=".5"/>`;
@@ -256,11 +257,25 @@ function centre(V, A) {
   return o;
 }
 
+function numerals(east) {
+  // Eastern numerals: Blender-rendered steel layer (assets/numerals_eastern.png); Western: vector fallback
+  if (east) return `<image href="assets/numerals_eastern.png" x="-240" y="-240" width="480" height="480" filter="url(#float)"/>`;
+  let o = '';
+  for (let h = 1; h <= 12; h++) {
+    const [x, y] = pt(h % 3 ? 214 : 213, -h * 30);
+    o += num3d(x, y, String(h), h % 3 ? 26 : 32, false);
+  }
+  return o;
+}
+
 function render() {
   const A = ACCENTS[S.accent];
   document.querySelectorAll('#design button').forEach(b => b.classList.toggle('on', b.dataset.v === S.design));
   document.getElementById('subrow').style.opacity = S.design === '1' ? 1 : .4;
+  document.getElementById('bgrow').style.opacity = S.design === '1' ? 1 : .4;
   if (S.aod) return renderAOD(A);
+  if (S.design === '2') return renderMataf(A);
+  document.getElementById('bgrow').style.opacity = 1;
   const opt2 = S.design !== '1', V = S.design;
   const east = S.numerals === 'eastern';
   let o = defs(A) + `<rect x="-240" y="-240" width="480" height="480" fill="url(#bg)"/>`;
@@ -270,12 +285,7 @@ function render() {
   o += `<circle r="239" fill="none" stroke="#2a2c30"/>`;
   for (let i = 0; i < 60; i++) if (i % 5) o += line(233, 238.5, -i * 6, '#4a4e55', 1);
   o += `<polygon points="${P(239.5, -3.6)} ${P(239.5, 3.6)} ${P(230, 0)}" fill="${A}"/>`;
-  for (let h = 1; h <= 12; h++) {
-    const a = -h * 30; // mirrored: numbers run counter-clockwise
-    const major = h % 3 === 0;
-    const [x, y] = pt(major ? 213 : 214, a);
-    o += num3d(x, y + (east ? 2 : 0), east ? toAr(h) : String(h), major ? (east ? 34 : 32) : (east ? 28 : 26), east);
-  }
+  o += numerals(east);
 
   // ===== inner dial scaled to fit inside the wider bezel =====
   o += `<g transform="scale(.9)">`;
@@ -425,6 +435,63 @@ function render() {
   svg.innerHTML = o;
 }
 
+
+// ---------- Option 2 · Mataf: rendered Kaaba scene as the hero, data floating over it ----------
+function glass(x, y, w, h, r = 10) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#050506" fill-opacity=".62" stroke="#fff" stroke-opacity=".10"/>
+          <rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h * .45}" rx="${r - 1}" fill="#fff" fill-opacity=".03"/>`;
+}
+function renderMataf(A) {
+  const east = S.numerals === 'eastern';
+  let o = defs(A) + `<rect x="-240" y="-240" width="480" height="480" fill="#000"/>`;
+  o += `<image href="assets/mataf_hero.png" x="-250" y="-155" width="500" height="500"/>`;
+  // darken top so the date reads, and the rim so numerals float
+  o += `<radialGradient id="rimFade" cx="0" cy="0" r="240" gradientUnits="userSpaceOnUse"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+        <rect x="-240" y="-240" width="480" height="480" fill="url(#rimFade)"/>`;
+  for (let i = 0; i < 60; i++) if (i % 5) o += line(233, 238.5, -i * 6, '#3d4046', 1);
+  o += `<polygon points="${P(239.5, -3.6)} ${P(239.5, 3.6)} ${P(230, 0)}" fill="${A}"/>`;
+  o += numerals(east);
+
+  // top: Hijri (large) + Gregorian line
+  const hj = S.hijri === 'ar'
+    ? `<text id="vHijri" y="-142" font-family="'Noto Kufi Arabic'" font-weight="700" font-size="19" text-anchor="middle" dominant-baseline="central" fill="#f2f2f0"></text>`
+    : `<text id="vHijriEn" y="-142" font-family="'Chakra Petch'" font-weight="700" font-size="17" letter-spacing="2.5" text-anchor="middle" dominant-baseline="central" fill="#f2f2f0"></text>`;
+  o += hj + `<text id="vGreg" y="-118" font-family="'Chakra Petch'" font-weight="600" font-size="11" letter-spacing="3" text-anchor="middle" fill="#8e939b"></text>`;
+  o += `<g transform="translate(-40,-98)"><g transform="rotate(${QIBLA_DEG})"><path d="M0,-6.5 L2.6,2.5 L0,1 L-2.6,2.5 Z" fill="${A}"/></g></g>
+        <text x="-30" y="-94.5" font-family="'Chakra Petch'" font-weight="700" font-size="10" letter-spacing="1.5" fill="#8e939b">QIBLA <tspan fill="#f2f2f0">${QIBLA_DEG}°</tspan></text>`;
+
+  // left: next prayer
+  o += glass(-182, -82, 118, 62);
+  o += `<text id="pName" x="-170" y="-64" font-family="'Chakra Petch'" font-weight="700" font-size="10" letter-spacing="2" fill="${A}"></text>
+        <path transform="translate(-80,-68)" d="M2,-6 A6.5,6.5 0 1 0 2,6 A5.2,5.2 0 1 1 2,-6 Z" fill="${A}"/>
+        ${seg(-74, -32, '', '88:88', 22, '#f2f2f0', 'DSEG7', 'end', 'vPrayT')}`;
+  o += `<text id="vPrayL" x="-123" y="-8" font-family="'Chakra Petch'" font-weight="600" font-size="10" letter-spacing="1" text-anchor="middle" fill="#8e939b"></text>`;
+
+  // right: steps + heart rate
+  o += glass(64, -82, 118, 62);
+  o += seg(150, -50, '', '88888', 19, '#f2f2f0', 'DSEG7', 'end', 'vSteps');
+  o += `<g transform="translate(166,-60)" fill="#8e939b"><circle cx="0" cy="-6" r="2.2"/><path d="M-1.3,-3 L1.7,-3 L2.5,3.5 L5,8.5 L3,9.3 L0,4.3 L-2.5,9.3 L-4.6,8.5 L-1.7,2.5 Z"/></g>`;
+  o += seg(150, -27, '', '888', 16, '#f2f2f0', 'DSEG7', 'end', 'vHR');
+  o += `<path transform="translate(166,-35)" d="M0,6 L-5.5,.6 A3,3 0 0 1 0,-3.4 A3,3 0 0 1 5.5,.6 Z" fill="${A}"/>`;
+
+  // lower corners: digital time and days to Hajj
+  o += glass(-170, 40, 80, 44, 9) + `<text x="-130" y="53" font-family="'Chakra Petch'" font-weight="700" font-size="7.5" letter-spacing="2" text-anchor="middle" fill="#8e939b">TIME</text>
+        <text id="vLcd" x="-98" y="77" font-family="DSEG7I" font-size="19" text-anchor="end" fill="#f2f2f0"></text>`;
+  o += glass(90, 40, 80, 44, 9) + `<text x="130" y="53" font-family="'Chakra Petch'" font-weight="700" font-size="7.5" letter-spacing="2" text-anchor="middle" fill="${A}">TO HAJJ</text>
+        <text id="vHajj" x="150" y="77" font-family="DSEG7" font-size="19" text-anchor="end" fill="#f2f2f0"></text>
+        <text x="153" y="77" font-family="'Chakra Petch'" font-weight="700" font-size="10" fill="#8e939b">D</text>`;
+  // hands (counter-clockwise), slimmer so the Kaaba stays visible
+  const hand = (id, len, w, tail) => `<g id="${id}" filter="url(#ds)">
+      <path d="M0,${tail} L${-w / 2},${tail - 6} L${-w / 2 + 1},${-len * .72} L0,${-len} L${w / 2 - 1},${-len * .72} L${w / 2},${tail - 6} Z" fill="url(#handG)"/>
+      <path d="M0,-8 L${-w / 2 + 3},-16 L${-w / 2 + 3.2},${-len * .70} L0,${-len + 9} L${w / 2 - 3.2},${-len * .70} L${w / 2 - 3},-16 Z" fill="#0d0e10" fill-opacity=".55"/>
+      <path d="M0,${-len * .70 + 4} L${-w / 2 + 4.2},${-len * .64} L${-w / 2 + 4.2},${-len * .42} L${w / 2 - 4.2},${-len * .42} L${w / 2 - 4.2},${-len * .64} Z" fill="#e9f2ea"/>
+    </g>`;
+  o += hand('hh', 104, 16, 18) + hand('mh', 166, 12, 22);
+  if (S.sechand) o += `<g id="sh" filter="url(#ds)"><rect x="-.8" y="-186" width="1.6" height="232" fill="#eef0f2"/><rect x="-.8" y="-186" width="1.6" height="16" fill="${A}"/><circle cy="40" r="4" fill="none" stroke="#eef0f2" stroke-width="1.4"/></g>`;
+  o += `<circle r="6" fill="url(#metal)" filter="url(#ds)"/><circle r="2" fill="${A}"/>`;
+  svg.innerHTML = o;
+}
+
 function renderAOD(A) {
   const east = S.numerals === 'eastern';
   let o = defs(A) + `<rect x="-240" y="-240" width="480" height="480" fill="#000"/>`;
@@ -500,6 +567,10 @@ function tick() {
   if (S.hijri === 'ar') txt('vHijri', hijriAr(d));
   else { const H = hijri(d); txt('vHijri', `${H.day} ${HMONTHS[H.month - 1]} ${H.year}`.replace(/ /g, '!')); }
 
+  if ($('vHijriEn')) { const H = hijri(d); txt('vHijriEn', `${H.day} ${HMONTHS[H.month - 1]} ${H.year}`); }
+  txt('vGreg', d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase().replace(',', ''));
+  txt('vHajj', hajjDays);
+  if (false) { const e = $('hajjArc'); if (e) { const fr = 1 - Math.min(1, hajjDays / 354); e.setAttribute('d', fr > 0 ? band(196, 202, 210 - 60 * fr, 210) : ''); } }
   const dw = d.getDay();
   document.querySelectorAll('.dowbox').forEach(e => e.setAttribute('opacity', +e.dataset.k === dw ? 1 : 0));
   document.querySelectorAll('.dow').forEach(e => { const k = +e.dataset.k; e.setAttribute('fill', k === dw ? A : (k === 0 ? '#8a3a35' : '#8e939b')); });
@@ -554,7 +625,9 @@ function tick() {
     const [x0, y0] = pt(41, a0), [x1, y1] = pt(41, a1);
     const arcEl = $('pArc');
     if (arcEl) arcEl.setAttribute('d', `M${f(x0)},${f(y0)} A41,41 0 ${span > 180 ? 1 : 0} 0 ${f(x1)},${f(y1)}`);
-    txt('pName', pr[0]);
+    txt('pName', S.design === '2' ? 'NEXT · ' + pr[0] : pr[0]);
+    txt('vPrayT', `${p2(pr[2])}:${p2(pr[3])}`);
+    txt('vPrayL', `in ${lh}h ${p2(lm)}m`);
   } else {
     rot('sNeedle', S.subdial === 'seconds' ? -sf * 6 : -Math.min(1, steps / 10000) * 360);
   }
