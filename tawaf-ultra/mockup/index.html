@@ -46,7 +46,7 @@
 </div>
 
 <div class="panel">
-  <h1>WAL-ASR · v6</h1>
+  <h1>والعصر · WAL-ASR · v7</h1>
   <div class="seg" id="design"><button data-v="1">Option 1 · Tool</button><button data-v="2">Option 2 · Mataf</button></div>
   <div class="note" style="margin-top:8px">⚙ = planned as a setting in the watch's face editor.</div>
 
@@ -55,7 +55,7 @@
   <div class="row"><label>Numerals</label>
     <select id="numerals"><option value="eastern">Eastern Arabic ١٢</option><option value="western">Western 12</option></select></div>
   <div class="row" id="bgrow"><label>Background (Option 1)</label>
-    <select id="bgart"><option value="mataf">Mataf scene (faded)</option><option value="pattern">Geometric pattern</option><option value="off">Off</option></select></div>
+    <select id="bgart"><option value="etched">Etched tawaf rings</option><option value="mataf">Mataf scene (faded)</option><option value="pattern">Geometric pattern</option><option value="off">Off</option></select></div>
   <div class="row"><label>Pilgrim motion (CCW)</label><input type="checkbox" id="crowdmove" checked></div>
   <div class="row"><label>Centre second hand</label><input type="checkbox" id="sechand" checked></div>
 
@@ -76,7 +76,7 @@
 
 <script>
 const ACCENTS = { red: '#ec3b2f', orange: '#ff8a1f', cyan: '#2cc6e8', lime: '#a6e22e', gold: '#d8b25a' };
-const S = { crowdmove: true, design: '1', bgart: 'mataf', accent: 'red', numerals: 'eastern', sechand: true, hijri: 'en', bubble: 'date', subdial: 'batt', aod: false, clock: 'demo', speed: 1 };
+const S = { crowdmove: true, design: '1', bgart: 'etched', accent: 'red', numerals: 'eastern', sechand: true, hijri: 'en', bubble: 'date', subdial: 'batt', aod: false, clock: 'demo', speed: 1 };
 
 // ---- sample data (on the watch: our own data app) ----
 const PRAYERS = [ ['FAJR', 'F', 5, 58], ['DHUHR', 'D', 13, 12], ['ASR', 'A', 16, 35], ['MAGHRIB', 'M', 19, 13], ['ISHA', 'I', 20, 28] ];
@@ -111,7 +111,7 @@ function defs(A) {
   <radialGradient id="lumeDot" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#dfe3e0"/><stop offset="1" stop-color="#8d928e"/></radialGradient>
   <linearGradient id="lcd" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#e3e6e1"/><stop offset=".55" stop-color="#c3c7c1"/><stop offset="1" stop-color="#9ea39c"/></linearGradient>
   <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".3" stop-color="#000" stop-opacity="0"/></linearGradient>
-  <linearGradient id="handG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5f6f8"/><stop offset=".5" stop-color="#bfc3c9"/><stop offset=".5" stop-color="#7c8189"/><stop offset="1" stop-color="#d9dce0"/></linearGradient>
+  <linearGradient id="handG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b4b8be"/><stop offset=".48" stop-color="#7a7f87"/><stop offset=".52" stop-color="#3c4046"/><stop offset="1" stop-color="#8a8f96"/></linearGradient>
   <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc93"/><stop offset=".5" stop-color="#c79a3c"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
   <linearGradient id="kFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26272a"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
   <linearGradient id="kSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0c0d"/><stop offset="1" stop-color="#030303"/></linearGradient>
@@ -138,19 +138,35 @@ function defs(A) {
     <feFlood flood-color="#000" flood-opacity=".6"/><feComposite in2="off" operator="in"/>
     <feComposite in2="SourceAlpha" operator="in" result="sh"/>
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge></filter>
-  <filter id="segShadow" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation=".7"/></filter>
+  <filter id="segShadow" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation=".35"/></filter>
   <filter id="bgBlur"><feGaussianBlur stdDeviation=".9"/></filter>
   <radialGradient id="bgFadeG" cx="0" cy="40" r="235" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <mask id="bgFade" maskUnits="userSpaceOnUse" x="-240" y="-240" width="480" height="480"><rect x="-240" y="-240" width="480" height="480" fill="url(#bgFadeG)"/></mask>
+  <radialGradient id="screwG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d9dce0"/><stop offset=".55" stop-color="#6b7078"/><stop offset="1" stop-color="#25272b"/></radialGradient>
+  <radialGradient id="ringG" cx="0" cy="0" r="240" gradientUnits="userSpaceOnUse"><stop offset=".885" stop-color="#26282c"/><stop offset=".93" stop-color="#17181b"/><stop offset=".985" stop-color="#0c0d0f"/><stop offset="1" stop-color="#2c2e33"/></radialGradient>
+  <linearGradient id="ringSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+  <radialGradient id="concave" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#202226"/><stop offset=".75" stop-color="#0d0e10"/><stop offset="1" stop-color="#030304"/></radialGradient>
+  <radialGradient id="plateG" cx="0" cy="-60" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1b1c1f"/><stop offset=".7" stop-color="#0e0f11"/><stop offset="1" stop-color="#08080a"/></radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .7" numOctaves="2" seed="8"/><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="nsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".8" dy="1.4" stdDeviation=".9" flood-color="#000" flood-opacity=".9"/></filter>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>`;
 }
 
+// recessed LCD window with a thick machined bezel
 const win = (x, y, w, h, r = 7) =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#panel)" stroke="url(#rimIn)" stroke-width="1.6"/>
+  `<rect x="${x - 4}" y="${y - 4}" width="${w + 8}" height="${h + 8}" rx="${r + 4}" fill="#050506" filter="url(#ds)"/>
+   <rect x="${x - 2.4}" y="${y - 2.4}" width="${w + 4.8}" height="${h + 4.8}" rx="${r + 2.4}" fill="none" stroke="url(#gunmetal)" stroke-width="2.6"/>
+   <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#panel)" filter="url(#inset)"/>
    <rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" rx="${r - 1}" fill="url(#shade)"/>`;
+// recessed screw head
+const screw = (x, y, r = 3, rot = 35) =>
+  `<g transform="translate(${f(x)},${f(y)})"><circle r="${r + 1}" fill="#040405"/><circle r="${r}" fill="url(#screwG)"/>
+   <path d="M${-r * .72},0 H${r * .72}" transform="rotate(${rot})" stroke="#141518" stroke-width="${(r * .34).toFixed(2)}" stroke-linecap="round"/>
+   <circle r="${r}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".5"/></g>`;
 const seg = (x, y, val, ghost, size, fill, font = 'DSEG7', anchor = 'end', id = '') =>
-  `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" fill="#fff" opacity=".07">${ghost}</text>
+  `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" fill="#fff" opacity="${font === 'DSEG14' ? .04 : .055}">${ghost}</text>
    <text ${id ? `id="${id}"` : ''} x="${x}" y="${y}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" fill="${fill}">${val}</text>`;
 
 // raised 3D numeral: extruded side layers + chrome face + hairline highlight
@@ -176,6 +192,31 @@ function minaret(x, base, h, w = 8) {
 }
 function bgArt(V) {
   if (S.bgart === 'off') return '';
+  if (S.bgart === 'etched') {
+    const A = ACCENTS[S.accent];
+    // engraved concentric tawaf rings around the pinion; the dotted rings turn slowly counter-clockwise
+    const groove = r => `<circle r="${r}" fill="none" stroke="#000" stroke-width="1.3" opacity=".85"/><circle r="${r + .9}" fill="none" stroke="#2e3035" stroke-width=".6"/>`;
+    let o = groove(30) + groove(150);
+    o += `<g id="crowdRot">`;
+    for (let k = 0; k < 9; k++) {
+      const r = 40 + k * 12.5, n = Math.round(2 * Math.PI * r / 5.2);
+      for (let i = 0; i < n; i++) {
+        if ((i * 7 + k * 3) % 11 === 0) continue;
+        const a = i * 360 / n + k * 2.3, [x, y] = pt(r + ((i * 13) % 3 - 1) * .5, a);
+        o += `<circle cx="${f(x)}" cy="${f(y)}" r=".95" fill="#000" opacity=".9"/><circle cx="${f(x + .35)}" cy="${f(y + .55)}" r=".7" fill="#34373c" opacity=".8"/>`;
+      }
+    }
+    for (let k = 0; k < 7; k++) {
+      const a = k * 360 / 7, [x, y] = pt(144, a);
+      o += `<path d="M2.4,-3.4 L-2,0 L2.4,3.4" fill="none" stroke="${k ? '#3a3d42' : A}" stroke-width="1.3" transform="translate(${f(x)},${f(y)}) rotate(${f(a)})"/>`;
+    }
+    o += `</g>`;
+    // engraved Kaaba seen from above, framing the pinion
+    o += `<g transform="rotate(-8)" fill="none"><rect x="-17" y="-17" width="34" height="34" stroke="#000" stroke-width="1.6"/><rect x="-16.2" y="-16.2" width="34" height="34" stroke="#34373c" stroke-width=".6"/>
+          <rect x="-12.5" y="-12.5" width="25" height="25" stroke="#8a6a2a" stroke-width="1.1" opacity=".7"/>
+          <path d="M-14,-22 A26,26 0 0 1 14,-22" stroke="#000" stroke-width="1.6"/><path d="M-14,-21.2 A26,26 0 0 1 14,-21.2" stroke="#34373c" stroke-width=".6"/></g>`;
+    return o;
+  }
   if (S.bgart === 'pattern') return `<rect x="-240" y="-240" width="480" height="480" fill="url(#kiswah)" opacity=".045"/>`;
   if (S.bgart === 'mataf') return `<g mask="url(#bgFade)" opacity=".3" filter="url(#bgBlur)">
       <g transform="translate(0,55) scale(1,.54)"><g id="crowdRot"><image href="assets/crowd.png" x="-565" y="-565" width="1130" height="1130"/></g></g>
@@ -277,11 +318,11 @@ function centre(V, A) {
 
 function numerals(east) {
   // Eastern numerals: Blender-rendered steel layer (assets/numerals_eastern.png); Western: vector fallback
-  if (east) return `<image href="assets/numerals_eastern.png" x="-240" y="-240" width="480" height="480" filter="url(#float)"/>`;
+  if (east) return `<image href="assets/numerals_eastern.png" x="-240" y="-240" width="480" height="480" filter="url(#nsh)"/>`;
   let o = '';
   for (let h = 1; h <= 12; h++) {
-    const [x, y] = pt(h % 3 ? 214 : 213, -h * 30);
-    o += num3d(x, y, String(h), h % 3 ? 26 : 32, false);
+    const [x, y] = pt(225, -h * 30);
+    o += num3d(x, y, String(h), h % 3 ? 15 : 17, false);
   }
   return o;
 }
@@ -296,23 +337,31 @@ function render() {
   document.getElementById('bgrow').style.opacity = 1;
   const opt2 = S.design !== '1', V = S.design;
   const east = S.numerals === 'eastern';
-  let o = defs(A) + `<rect x="-240" y="-240" width="480" height="480" fill="url(#bg)"/>`;
+  let o = defs(A) + `<rect x="-240" y="-240" width="480" height="480" fill="url(#plateG)"/>
+        <rect x="-240" y="-240" width="480" height="480" filter="url(#grain)" opacity=".07"/>`;
 
-  // ===== background art + big floating mirrored numerals (no bezel ring) =====
+  // ===== etched background + chapter ring with mirrored numerals =====
   o += bgArt(V);
-  o += `<circle r="239" fill="none" stroke="#2a2c30"/>`;
-  for (let i = 0; i < 60; i++) if (i % 5) o += line(233, 238.5, -i * 6, '#4a4e55', 1);
-  o += `<polygon points="${P(239.5, -3.6)} ${P(239.5, 3.6)} ${P(230, 0)}" fill="${A}"/>`;
+  o += `<path d="M0,-240 A240,240 0 1 1 -.01,-240 Z M0,-212 A212,212 0 1 0 .01,-212 Z" fill="url(#ringG)" fill-rule="evenodd"/>
+        <path d="M0,-240 A240,240 0 1 1 -.01,-240 Z M0,-212 A212,212 0 1 0 .01,-212 Z" fill="url(#ringSheen)" fill-rule="evenodd"/>
+        <circle r="212" fill="none" stroke="#000" stroke-width="2.4"/><circle r="213.3" fill="none" stroke="url(#rimOut)" stroke-width=".9"/>
+        <circle r="239.2" fill="none" stroke="#3a3d42" stroke-width="1"/>`;
+  for (let i = 0; i < 60; i++) o += line(i % 5 ? 236.5 : 234.5, 239.5, -i * 6, i % 5 ? '#55595f' : '#9aa0a8', i % 5 ? .8 : 1.4);
+  for (let i = 0; i < 120; i++) if (i % 10) o += line(213.5, i % 2 ? 215.5 : 217, -i * 3, '#3d4046', .6);
+  o += `<polygon points="${P(240, -3)} ${P(240, 3)} ${P(234.5, 0)}" fill="${A}"/>`;
   o += numerals(east);
+  [45, 135, 225, 315].forEach(a => { const [x, y] = pt(226, a); o += screw(x, y, 3.2, a + 20); });
+  [45, 135, 225, 315].forEach(a => { const [x, y] = pt(205.5, a); o += screw(x, y, 2.6, a - 30); });
 
   // ===== inner dial scaled to fit inside the wider bezel =====
-  o += `<g transform="scale(.9)">`;
+  o += `<g transform="scale(.95)">`;
 
   // day-of-week arc
   const dow0 = -84, dow1 = -18;
   o += `<path d="${band(181, 208, dow0, dow1)}" fill="#0a0a0b" stroke="url(#gunmetal)" stroke-width="2.2"/>
         <path d="${band(183, 206, dow0 + .6, dow1 - .6)}" fill="url(#silver)" filter="url(#inset)"/><path d="${band(183, 206, dow0 + .6, dow1 - .6)}" fill="url(#knurl)"/>`;
   const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  { const [x0, y0] = pt(194.5, dow0 + 2.6), [x1, y1] = pt(194.5, dow1 - 2.6); o += screw(x0, y0, 2.4, 10) + screw(x1, y1, 2.4, 70); }
   for (let k = 0; k < 7; k++) {
     const a = dow0 + 6 + k * ((dow1 - dow0 - 12) / 6);
     const [x, y] = pt(194.5, a);
@@ -332,8 +381,8 @@ function render() {
   if (V === '2b') o += hizamBand(A);
   if (opt2) o += centre(V, A);
   // wordmark
-  o += `<text x="24" y="80" font-family="'Chakra Petch'" font-weight="700" font-size="11" letter-spacing="4.5" text-anchor="middle" fill="#6a6f77">WAL-ASR</text>
-        <line x1="6" y1="87" x2="42" y2="87" stroke="${A}" stroke-width="1.2"/>`;
+  o += `<text x="26" y="78" font-family="'Noto Kufi Arabic'" font-weight="600" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#7a7f87">والعصر</text>
+        <line x1="10" y1="92" x2="42" y2="92" stroke="${A}" stroke-width="1.2"/>`;
   // lume lamp, date bubble (or Hajj countdown), month bubble
   const bub = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r + 3}" fill="url(#rimOut)" filter="url(#ds)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#gBubble)"/>`;
   o += `<circle cx="-52" cy="-128" r="15.5" fill="url(#rimOut)" filter="url(#ds)"/><circle cx="-52" cy="-128" r="12" fill="#07080a"/>
@@ -360,22 +409,23 @@ function render() {
   o += `<g id="bBars" transform="translate(-10,-111)"></g>`;
   o += `<text x="56" y="-106" font-family="'Chakra Petch'" font-weight="600" font-size="11" fill="${T.lbl}">+</text>`;
   o += seg(116, -97, '', '888', 22, T.txt, 'DSEG7', 'end', 'vHR');
-  o += `<path transform="translate(132,-111)" d="M0,8 L-7,1 A3.8,3.8 0 0 1 0,-4 A3.8,3.8 0 0 1 7,1 Z" fill="${A}" filter="url(#glow)"/>`;
+  o += `<path transform="translate(132,-111)" d="M0,8 L-7,1 A3.8,3.8 0 0 1 0,-4 A3.8,3.8 0 0 1 7,1 Z" fill="${A}"/>`;
   // text window: next prayer / time left / days to Hajj (rotates)
   o += win(-30, -84, 196, 44, 9);
   o += seg(-18, -53, '', '~~~~~~~~~', 17, T.txt, 'DSEG14', 'start', 'vText');
-  o += `<g transform="translate(152,-62)"><path d="M3,-9 A9.5,9.5 0 1 0 3,9 A7.6,7.6 0 1 1 3,-9 Z" fill="${A}" filter="url(#glow)"/><circle cx="6.5" cy="-4" r="1.6" fill="${A}"/></g>`;
+  o += `<g transform="translate(152,-62)"><path d="M3,-9 A9.5,9.5 0 1 0 3,9 A7.6,7.6 0 1 1 3,-9 Z" fill="${A}"/><circle cx="6.5" cy="-4" r="1.6" fill="${A}"/></g>`;
   o += `<g id="vTextDots" transform="translate(66,-36)"></g>`;
 
-  // qibla badge (fixed bearing from location)
-  o += `<text x="150" y="-29" font-family="'Chakra Petch'" font-weight="700" font-size="9" letter-spacing="1.2" text-anchor="end" fill="${T.lbl}">QIBLA <tspan fill="${T.txt}" font-size="11">${QIBLA_DEG}°</tspan></text>`;
-  o += `<g transform="translate(174,-12)">
-      <circle r="19" fill="url(#rimOut)" filter="url(#ds)"/><circle r="16" fill="url(#gBubble)"/>`;
-  for (let i = 0; i < 12; i++) o += line(12.5, 15, i * 30, i % 3 ? '#4a4e55' : '#9aa0a8', i % 3 ? .8 : 1.3);
-  o += `<text y="-7" font-family="'Chakra Petch'" font-weight="700" font-size="6.5" text-anchor="middle" dominant-baseline="central" fill="${T.lbl}">N</text>
-      <g transform="rotate(${QIBLA_DEG})"><path d="M0,-13 L3.2,-3 L0,-5 L-3.2,-3 Z" fill="${A}" filter="url(#glow)"/><path d="M0,9 L2,-3 L-2,-3 Z" fill="#5d6168"/></g>
-      <rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="#000" stroke="url(#gold)" stroke-width=".9"/>
-    </g>`;
+  // qibla micro-module: recessed plate with readout + compass housing
+  o += win(114, -32, 84, 40, 9);
+  o += `<text x="122" y="-20" font-family="'Chakra Petch'" font-weight="700" font-size="7.5" letter-spacing="1.5" fill="${T.lbl}">QIBLA</text>
+        ${seg(150, 0, String(QIBLA_DEG), '888', 15, T.txt, 'DSEG7', 'end', '')}
+        <circle cx="153" cy="-12" r="1.6" fill="none" stroke="${T.txt}" stroke-width=".9"/>`;
+  o += `<g transform="translate(177,-12)"><circle r="16" fill="url(#rimOut)"/><circle r="13.6" fill="url(#concave)" filter="url(#inset)"/>`;
+  for (let i = 0; i < 12; i++) o += line(10.5, 12.8, i * 30, i % 3 ? '#4a4e55' : '#9aa0a8', i % 3 ? .7 : 1.1);
+  o += `<text y="-6.5" font-family="'Chakra Petch'" font-weight="700" font-size="5.5" text-anchor="middle" dominant-baseline="central" fill="${T.lbl}">N</text>
+      <g transform="rotate(${QIBLA_DEG})"><path d="M0,-11 L2.6,-2 L0,-3.6 L-2.6,-2 Z" fill="${A}"/><path d="M0,8 L1.7,-2 L-1.7,-2 Z" fill="#5d6168"/></g>
+      <circle r="2.6" fill="url(#screwG)"/></g>`;
 
   // LCD module: one recessed backlit glass with AM tab, time and Hijri row (engraved dividers)
   const lcdShape = 'M-212,0 H-150 L-138,15 H-46 L-34,27 V100 L-46,113 H-212 Z';
@@ -385,13 +435,13 @@ function render() {
         <path d="M-212,84 H-34" stroke="#6f746c" stroke-width="1"/><path d="M-212,85.2 H-34" stroke="#eef0ea" stroke-width=".7" opacity=".8"/>
         <path d="M-212,15 H-138" stroke="#6f746c" stroke-width="1"/><path d="M-212,16.2 H-140" stroke="#eef0ea" stroke-width=".7" opacity=".8"/>
         <text id="vAmpm" x="-178" y="12.5" font-family="'Chakra Petch'" font-weight="700" font-size="13" letter-spacing="1" text-anchor="middle" fill="#1a1b1c"></text>
-        <text x="-46" y="73" font-family="DSEG7I" font-size="40" text-anchor="end" fill="#000" opacity=".075">88:88</text>
-        <text id="vLcdSh" x="-44.4" y="75.4" font-family="DSEG7I" font-size="40" text-anchor="end" fill="#000" opacity=".22" filter="url(#segShadow)"></text>
+        <text x="-46" y="73" font-family="DSEG7I" font-size="40" text-anchor="end" fill="#000" opacity=".11">88:88</text>
+        <text id="vLcdSh" x="-44.4" y="75.4" font-family="DSEG7I" font-size="40" text-anchor="end" fill="#000" opacity=".16" filter="url(#segShadow)"></text>
         <text id="vLcd" x="-46" y="73" font-family="DSEG7I" font-size="40" text-anchor="end" fill="#141516"></text>`;
   if (S.hijri === 'ar') {
     o += `<text id="vHijri" x="-122" y="99" font-family="'Noto Kufi Arabic'" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#1a1b1c"></text>`;
   } else {
-    o += `<text x="-48" y="105" font-family="DSEG14" font-size="12.5" text-anchor="end" fill="#000" opacity=".075">~~~~~~~~~~~</text>
+    o += `<text x="-48" y="105" font-family="DSEG14" font-size="12.5" text-anchor="end" fill="#000" opacity=".1">~~~~~~~~~~~</text>
           <text id="vHijri" x="-48" y="105" font-family="DSEG14" font-size="12.5" text-anchor="end" fill="#1a1b1c"></text>`;
   }
   o += `<path d="${lcdShape}" fill="url(#gloss)" pointer-events="none"/>`;
@@ -413,7 +463,9 @@ function render() {
   o += `<g id="gNeedle"><path d="M${P(146, 0)} L${P(185, -1.3)} L${P(185, 1.3)} Z" fill="${A}"/><path d="M${P(146, 0)} L${P(185, 0)}" stroke="#000" stroke-opacity=".3" stroke-width=".5"/></g>`;
 
   // bottom sub-dial
-  o += `<g transform="translate(0,150)"><circle r="50" fill="url(#rimOut)" filter="url(#ds)"/><circle r="46" fill="url(#gBubble)"/><circle r="46" fill="none" stroke="#000" stroke-width="2"/>`;
+  o += `<g transform="translate(0,150)"><circle r="51" fill="#050506" filter="url(#ds)"/><circle r="49.5" fill="url(#rimOut)"/><circle r="46" fill="url(#concave)" filter="url(#inset)"/>
+        <circle r="44.5" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2.5"/>`;
+  [-62, 62].forEach(a => { const [x, y] = pt(47.8, 180 + a); o += screw(x, y, 1.6, a); });
   if (opt2) {
     // prayer ring: 24 h, mirrored (counter-clockwise), midnight at top
     const ang = (h, m) => -((h + m / 60) / 24) * 360;
@@ -428,15 +480,22 @@ function render() {
     if (V === '2b') o += `<g transform="translate(0,-6)"><rect x="-6" y="-6" width="12" height="12" fill="#050505" stroke="#6a6d73" stroke-width=".7"/><rect x="-6" y="-3" width="12" height="2" fill="url(#gold)"/></g>`;
     o += `<text id="pName" y="13" font-family="'Chakra Petch'" font-weight="700" font-size="7.5" letter-spacing="1.2" text-anchor="middle" fill="${A}"></text>`;
   } else {
-    for (let i = 0; i < 60; i++) o += line(i % 5 ? 40 : 36, 44, -i * 6, i % 5 ? '#4a4e55' : '#cfd2d6', i % 5 ? .8 : 1.6);
-    const labels = S.subdial === 'seconds' ? ['60', '15', '30', '45'] : ['100', '25', '50', '75'];
-    [0, -90, 180, 90].forEach((a, i) => {
-      const [x, y] = pt(27, a);
-      o += `<text x="${f(x)}" y="${f(y)}" font-family="'Chakra Petch'" font-weight="600" font-size="9.5" text-anchor="middle" dominant-baseline="central" fill="#aeb2b8">${labels[i]}</text>`;
-    });
-    o += `<text y="14" font-family="'Chakra Petch'" font-weight="700" font-size="7.5" letter-spacing="1.5" text-anchor="middle" fill="${T.lbl}">${S.subdial === 'seconds' ? 'SEC' : 'BATT'}</text>`;
+    if (S.subdial === 'seconds') {
+      for (let i = 0; i < 60; i++) o += line(i % 5 ? 38.5 : 35, 42, -i * 6, i % 5 ? '#4a4e55' : '#cfd2d6', i % 5 ? .7 : 1.5);
+      [['60', 0], ['15', -90], ['30', 180], ['45', 90]].forEach(([l, a]) => { const [x, y] = pt(27, a);
+        o += `<text x="${f(x)}" y="${f(y)}" font-family="'Chakra Petch'" font-weight="600" font-size="9" text-anchor="middle" dominant-baseline="central" fill="#aeb2b8">${l}</text>`; });
+    } else {
+      // 270° battery scale, filling counter-clockwise from bottom-right (0) to bottom-left (100)
+      const ba = v => 135 - 270 * v / 100;
+      o += `<path d="${band(38.5, 42, ba(15), ba(0))}" fill="${A}" opacity=".85"/>`;
+      for (let v = 0; v <= 100; v += 5) o += line(v % 25 ? 38.5 : 35, 42, ba(v), v % 25 ? '#4a4e55' : '#cfd2d6', v % 25 ? .7 : 1.5);
+      [0, 25, 50, 75, 100].forEach(v => { const [x, y] = pt(27, ba(v));
+        o += `<text x="${f(x)}" y="${f(y)}" font-family="'Chakra Petch'" font-weight="600" font-size="8.5" text-anchor="middle" dominant-baseline="central" fill="#aeb2b8">${v}</text>`; });
+    }
+    o += `<text y="${S.subdial === 'seconds' ? 15 : 34}" font-family="'Chakra Petch'" font-weight="700" font-size="7.5" letter-spacing="1.5" text-anchor="middle" fill="${T.lbl}">${S.subdial === 'seconds' ? 'SEC' : 'BATT'}</text>`;
   }
-  o += `<g id="sNeedle"><path d="M-1.6,8 L-0.8,-42 L0.8,-42 L1.6,8 Z" fill="${A}"/><circle r="4.5" fill="${A}"/><circle r="1.8" fill="#111"/></g></g>`;
+  o += `<g id="sNeedle" filter="url(#ds)"><path d="M-2,10 L-.7,-40 L0,-42 L.7,-40 L2,10 Z" fill="${A}"/></g>
+        <circle r="5.2" fill="url(#metal)" filter="url(#ds)"/><circle r="2" fill="#141518"/></g>`;
 
   // app launcher
   o += `<circle cx="-112" cy="140" r="17" fill="url(#rimOut)" filter="url(#ds)"/><circle cx="-112" cy="140" r="14" fill="url(#gBubble)"/>`;
@@ -446,14 +505,15 @@ function render() {
 
   // hands (counter-clockwise)
   const hand = (id, len, w, tail) => `<g id="${id}" filter="url(#ds)">
-      <path d="M0,${tail} L${-w / 2},${tail - 6} L${-w / 2 + 1},${-len * .72} L0,${-len} L${w / 2 - 1},${-len * .72} L${w / 2},${tail - 6} Z" fill="url(#handG)"/>
-      <path d="M0,-6 L${-w / 2 + 3.4},-14 L${-w / 2 + 3.8},${-len * .70} L0,${-len + 10} L${w / 2 - 3.8},${-len * .70} L${w / 2 - 3.4},-14 Z" fill="#14161a"/>
-      <path d="M0,${-len * .70 + 4} L${-w / 2 + 5},${-len * .64} L${-w / 2 + 5},${-len * .40} L${w / 2 - 5},${-len * .40} L${w / 2 - 5},${-len * .64} Z" fill="#e9f2ea"/>
+      <path d="M0,${tail} L${-w / 2},${tail - 6} L${-w / 2 + 1},${-len * .72} L0,${-len} L${w / 2 - 1},${-len * .72} L${w / 2},${tail - 6} Z" fill="url(#handG)" stroke="#0a0b0d" stroke-width=".8"/>
+      <path d="M0,${-len} L${w / 2 - 1},${-len * .72} L${w / 2},${tail - 6} L0,${tail}" fill="#000" opacity=".22"/>
+      <path d="M0,-6 L${-w / 2 + 3.4},-14 L${-w / 2 + 3.8},${-len * .70} L0,${-len + 10} L${w / 2 - 3.8},${-len * .70} L${w / 2 - 3.4},-14 Z" fill="#0e0f12"/>
+      <path d="M0,${-len * .70 + 4} L${-w / 2 + 5},${-len * .64} L${-w / 2 + 5},${-len * .40} L${w / 2 - 5},${-len * .40} L${w / 2 - 5},${-len * .64} Z" fill="#f2f6ef" stroke="#9aa39a" stroke-width=".4"/>
     </g>`;
   o += hand('hh', 108, 20, 22) + hand('mh', 168, 15, 26);
   if (S.sechand) o += `<g id="sh" filter="url(#ds)"><rect x="-1" y="-188" width="2" height="246" fill="#eef0f2"/><rect x="-1" y="-188" width="2" height="18" fill="${A}"/><rect x="-3.2" y="32" width="6.4" height="26" rx="2" fill="#eef0f2"/></g>`;
   o += opt2 ? `<circle r="6.5" fill="url(#metal)" filter="url(#ds)"/><circle r="2.2" fill="${A}"/>`
-             : `<circle r="10" fill="url(#metal)" filter="url(#ds)"/><circle r="5.5" fill="#1a1c20"/><circle r="2.2" fill="${A}"/>`;
+             : `<circle r="10" fill="url(#gunmetal)" stroke="#0a0b0d" stroke-width=".8" filter="url(#ds)"/><circle r="6.5" fill="url(#metal)"/><circle r="3" fill="#141518"/><circle r="1.6" fill="${A}"/>`;
 
   svg.innerHTML = o;
 }
@@ -606,7 +666,7 @@ function tick() {
   if (false) { const e = $('hajjArc'); if (e) { const fr = 1 - Math.min(1, hajjDays / 354); e.setAttribute('d', fr > 0 ? band(196, 202, 210 - 60 * fr, 210) : ''); } }
   const dw = d.getDay();
   document.querySelectorAll('.dowbox').forEach(e => e.setAttribute('opacity', +e.dataset.k === dw ? 1 : 0));
-  document.querySelectorAll('.dow').forEach(e => { const k = +e.dataset.k; e.setAttribute('fill', k === dw ? A : (k === 0 ? '#9b2a22' : '#2b2d31')); });
+  document.querySelectorAll('.dow').forEach(e => { const k = +e.dataset.k; e.setAttribute('fill', k === dw ? A : (k === 0 ? A : '#2b2d31')); });
 
   // text window rotates every 4 s: next prayer, time left, days to Hajj
   const np = nextPrayer(d), pr = PRAYERS[np.i];
@@ -664,7 +724,7 @@ function tick() {
     txt('vPrayT', `${p2(pr[2])}:${p2(pr[3])}`);
     txt('vPrayL', `in ${lh}h ${p2(lm)}m`);
   } else {
-    rot('sNeedle', S.subdial === 'seconds' ? -sf * 6 : -(batt / 100) * 360);
+    rot('sNeedle', S.subdial === 'seconds' ? -sf * 6 : 135 - 270 * batt / 100);
   }
   requestAnimationFrame(tick);
 }

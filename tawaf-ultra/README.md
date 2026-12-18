@@ -1,4 +1,4 @@
-# Wal-Asr (project folder: tawaf-ultra)
+# والعصر · Wal-Asr (project folder: tawaf-ultra)
 
 Watch face for the Galaxy Watch Ultra (480 × 480, Wear OS). It has a futuristic tool-watch layout
 and a mirrored dial: large, raised Eastern Arabic numerals run counter-clockwise and all hands turn
@@ -7,7 +7,12 @@ counter-clockwise, like tawaf.
 The numerals and the Kaaba scene are **rendered in Blender** (`blender/`) and used as image layers.
 WFF supports image layers, so the watch can use the same images.
 
-- **Option 1 · Tool:** MD242-style tactical layout. Satin-gunmetal 3D numerals rendered in Blender. Brushed-silver day arc and goal gauge with a fine knurled texture. One recessed LCD module holding AM/PM, the time and the Hijri date. A moon-phase dial. The background is a faded mataf scene whose pilgrim layer turns slowly counter-clockwise (one turn every 2 minutes).
+- **Option 1 · Tool (v7, tactical skeuomorphic):**
+  - gunmetal chapter ring with fine ticks and slim brushed-steel Kufi numerals (Blender);
+  - micro-grain dial plate, thick gunmetal bezels and inset shadows on every LCD window, recessed screw heads;
+  - etched tawaf rings around the pinion that turn slowly counter-clockwise, with an engraved Kaaba;
+  - 270° concave battery dial, qibla micro-module, darker contoured hands, one crimson accent throughout.
+- **Option 1 (v6 notes):** MD242-style tactical layout. Satin-gunmetal 3D numerals rendered in Blender. Brushed-silver day arc and goal gauge with a fine knurled texture. One recessed LCD module holding AM/PM, the time and the Hijri date. A moon-phase dial. The background is a faded mataf scene whose pilgrim layer turns slowly counter-clockwise (one turn every 2 minutes).
 - **Option 2 · Mataf:** the rendered Kaaba scene (Kaaba, Hijr Ismail, Maqam Ibrahim, rings of pilgrims at night) fills the dial. Hijri date, qibla, next prayer, steps and heart rate, time and days to Hajj float over it on dark glass panels.
 
 ### Re-rendering the assets
@@ -25,7 +30,7 @@ bl/bin/python blender/render_mataf.py -- crowd.png crowd    # pilgrims from abov
 
 ## Status
 
-1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v6.** Name: **WAL-ASR** ("By time", Surah Al-Asr 103:1).
+1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v7.** Name: **والعصر** (Wal-Asr, "By time", Surah Al-Asr 103:1), shown in Arabic Kufi on the dial.
 2. Watch Face Format (WFF) build: not started.
 3. Data app: not started (see the backlog).
 
