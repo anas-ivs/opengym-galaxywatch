@@ -30,7 +30,7 @@ bl/bin/python blender/render_mataf.py -- crowd.png crowd    # pilgrims from abov
 
 ## Status
 
-1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v8.** Qibla and prayer times are removed from the dial for now (later, with the data app). Name: **والعصر** (Wal-Asr, "By time", Surah Al-Asr 103:1), shown in Arabic Kufi on the dial.
+1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v9.** Qibla and prayer times are removed from the dial for now (later, with the data app). Name: **والعصر** (Wal-Asr, "By time", Surah Al-Asr 103:1), shown in Arabic Kufi on the dial.
 2. Watch Face Format (WFF) build: not started.
 3. Data app: not started (see the backlog).
 

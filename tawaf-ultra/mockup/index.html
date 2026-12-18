@@ -46,7 +46,7 @@
 </div>
 
 <div class="panel">
-  <h1>والعصر · WAL-ASR · v8</h1>
+  <h1>والعصر · WAL-ASR · v9</h1>
   <div class="seg" id="design"><button data-v="1">Option 1 · Tool</button><button data-v="2">Option 2 · Mataf</button></div>
   <div class="note" style="margin-top:8px">⚙ = planned as a setting in the watch's face editor.</div>
 
@@ -151,6 +151,11 @@ function defs(A) {
   <filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .7" numOctaves="2" seed="8"/><feColorMatrix type="saturate" values="0"/></filter>
   <filter id="nsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".8" dy="1.4" stdDeviation=".9" flood-color="#000" flood-opacity=".9"/></filter>
   <filter id="handSh" x="-60%" y="-20%" width="220%" height="140%"><feDropShadow dx=".8" dy="1.2" stdDeviation=".5" flood-color="#000" flood-opacity="1"/><feDropShadow dx="4" dy="7" stdDeviation="4" flood-color="#000" flood-opacity=".75"/></filter>
+  <linearGradient id="terrace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c30"/><stop offset=".12" stop-color="#202226"/><stop offset="1" stop-color="#151619"/></linearGradient>
+  <filter id="tsh" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#000" flood-opacity=".9"/></filter>
+  <radialGradient id="domeG" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#2b2d32"/><stop offset=".6" stop-color="#0c0d0f"/><stop offset="1" stop-color="#030303"/></radialGradient>
+  <linearGradient id="silverRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".35" stop-color="#b9bdc3"/><stop offset=".65" stop-color="#5c6067"/><stop offset="1" stop-color="#cfd2d6"/></linearGradient>
+  <linearGradient id="handFrame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3f4f6"/><stop offset=".45" stop-color="#c2c6cb"/><stop offset=".55" stop-color="#7d828a"/><stop offset="1" stop-color="#d9dce0"/></linearGradient>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>`;
 }
@@ -375,6 +380,7 @@ function render() {
   for (let i = 0; i < 60; i++) {
     const a = i * 6, n = ((a + 180) % 360) - 180;
     if (n > dow0 - 3 && n < dow1 + 3) continue;
+    if (n > 6 && n < 46) continue; // keep the steps readout clear
     const big = i % 5 === 0;
     o += line(big ? 199 : 203, 209, a, big ? '#cfd2d6' : '#4a4e55', big ? 2.4 : 1);
   }
@@ -388,8 +394,13 @@ function render() {
     o += wm(0, 1, '#5d6168') + wm(0, -.9, '#000') + wm(0, 0, '#34373d') + wm(0, .35, '#3e4248', 'opacity=".6"');
     o += `<path d="M14,91.5 H38" stroke="#000" stroke-width="1.6"/><path d="M14,92.3 H38" stroke="${A}" stroke-width=".9"/>`; }
   // lume lamp, date bubble (or Hajj countdown), month bubble
-  const bub = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r + 3}" fill="url(#rimOut)" filter="url(#ds)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#gBubble)"/>`;
-  o += `<circle cx="-52" cy="-128" r="15.5" fill="url(#rimOut)" filter="url(#ds)"/><circle cx="-52" cy="-128" r="12" fill="#07080a"/>
+  const bub = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="#050506" filter="url(#ds)"/><circle cx="${cx}" cy="${cy}" r="${r + 4.6}" fill="url(#silverRim)"/>
+     <circle cx="${cx}" cy="${cy}" r="${r + .6}" fill="#000"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#domeG)"/>
+     <ellipse cx="${cx - r * .25}" cy="${cy - r * .5}" rx="${r * .55}" ry="${r * .28}" fill="#fff" opacity=".07"/>`;
+  const socket = (x, y) => `<circle cx="${x}" cy="${y}" r="6.4" fill="#040405"/><circle cx="${x}" cy="${y}" r="5.4" fill="none" stroke="url(#rimOut)" stroke-width="1.2"/>
+     <circle cx="${x}" cy="${y}" r="3.6" fill="#0e0f11"/><circle cx="${x - 1.1}" cy="${y - 1.3}" r="1" fill="#fff" opacity=".18"/>`;
+  o += socket(-66, -96) + socket(-90, -42);
+  o += `<circle cx="-52" cy="-128" r="18" fill="#050506" filter="url(#ds)"/><circle cx="-52" cy="-128" r="16.5" fill="url(#silverRim)"/><circle cx="-52" cy="-128" r="12.6" fill="#000"/><circle cx="-52" cy="-128" r="12" fill="#07080a"/>
         <circle cx="-52" cy="-128" r="11" fill="#1d1f23"/><path id="moonLit" transform="translate(-52,-128)" d="" fill="#dfe1dc"/>
         <circle cx="-52" cy="-128" r="11" fill="url(#shade)" opacity=".6"/>`;
   o += bub(-104, -76, 23);
@@ -404,21 +415,28 @@ function render() {
   o += bub(-132, -14, 18) + `<text id="bMonth" x="-132" y="-13" font-family="'Chakra Petch'" font-weight="700" font-size="17" text-anchor="middle" dominant-baseline="central" fill="${T.txt}"></text>
         <text x="-106" y="-30" font-family="'Chakra Petch'" font-weight="600" font-size="10" text-anchor="middle" fill="${T.lbl}">M</text>`;
 
-  // steps
-  o += win(-14, -184, 150, 46, 8);
-  o += seg(108, -148, '', '88888', 25, T.txt, 'DSEG7', 'end', 'vSteps');
-  o += `<g transform="translate(124,-163)" fill="${T.lbl}"><circle cx="0" cy="-8" r="2.6"/><path d="M-1.5,-4 L2,-4 L3,4 L6,10 L3.5,11 L0,5 L-3,11 L-5.5,10 L-2,3 Z"/><path d="M2,-3 L6,2 L4.5,3 L1,-1Z"/></g>`;
-  // battery bars + heart rate
-  o += win(-24, -128, 172, 34, 8);
-  o += `<g id="bBars" transform="translate(-10,-111)"></g>`;
-  o += `<text x="56" y="-106" font-family="'Chakra Petch'" font-weight="600" font-size="11" fill="${T.lbl}">+</text>`;
-  o += seg(116, -97, '', '888', 22, T.txt, 'DSEG7', 'end', 'vHR');
-  o += `<path transform="translate(132,-111)" d="M0,8 L-7,1 A3.8,3.8 0 0 1 0,-4 A3.8,3.8 0 0 1 7,1 Z" fill="${A}"/>`;
-  // text window: next prayer / time left / days to Hajj (rotates)
-  o += win(-30, -84, 196, 44, 9);
-  o += seg(-18, -53, '', '~~~~~~~~~', 17, T.txt, 'DSEG14', 'start', 'vText');
-  o += `<g transform="translate(152,-62)"><path d="M3,-9 A9.5,9.5 0 1 0 3,9 A7.6,7.6 0 1 1 3,-9 Z" fill="${A}"/><circle cx="6.5" cy="-4" r="1.6" fill="${A}"/></g>`;
-  o += `<g id="vTextDots" transform="translate(66,-36)"></g>`;
+  // upper-right cluster: steps on the plate, then terraced plates (rounded left ends, dial-curved right ends)
+  const terrace = (x, y, h) => `<g filter="url(#tsh)"><rect x="${x}" y="${y}" width="${260 - x}" height="${h}" rx="${h / 2}" fill="url(#terrace)"/></g>
+     <rect x="${x + h * .3}" y="${y + .6}" width="${260 - x}" height="1" fill="#fff" opacity=".09"/>`;
+  const ghostTxt = (x, y, ghost, size, font, anchor, fill = '#2a2c31') => `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" fill="${fill}" text-rendering="geometricPrecision">${ghost}</text>`;
+  const litTxt = (id, x, y, size, font, anchor) => `<text id="${id}" x="${x}" y="${y}" font-family="${font}" font-size="${size}" text-anchor="${anchor}" fill="#eceef0" text-rendering="geometricPrecision"></text>`;
+  // groove arc behind the steps, like the reference's raised plate edge
+  // terraces: lowest first so each upper plate casts its shadow onto the one below
+  o += terrace(24, -34, 38);
+  o += `<g transform="translate(176,-15)"><path d="M-6,4 C-6,-6 6,-6 6,4 L7.5,5.8 H-7.5 Z" fill="#eceef0"/><path d="M-1.8,7 A1.9,1.9 0 0 0 1.8,7" fill="#eceef0"/><circle cx="6" cy="-5" r="2.6" fill="#eceef0" stroke="#17181b" stroke-width="1"/></g>`;
+  o += terrace(-50, -86, 48);
+  o += ghostTxt(-30, -53, '~~~~~~~~~', 19, 'DSEG14', 'start') + litTxt('vText', -30, -53, 19, 'DSEG14', 'start');
+  o += `<g transform="translate(158,-62)"><path d="M3,-9 A9.5,9.5 0 1 0 3,9 A7.6,7.6 0 1 1 3,-9 Z" fill="${A}"/><circle cx="6.5" cy="-4" r="1.6" fill="${A}"/></g>`;
+  o += `<g id="vTextDots"></g>`;
+  o += terrace(-18, -132, 40);
+  o += `<text x="-4" y="-107" font-family="'Chakra Petch'" font-weight="700" font-size="12" text-anchor="middle" fill="#5d6168">−</text>
+        <g id="bBars" transform="translate(6,-112)"></g>
+        <text x="58" y="-107" font-family="'Chakra Petch'" font-weight="700" font-size="12" text-anchor="middle" fill="#5d6168">+</text>`;
+  o += ghostTxt(118, -99, '888', 25, 'DSEG7', 'end') + litTxt('vHR', 118, -99, 25, 'DSEG7', 'end');
+  o += `<g transform="translate(136,-112)"><path d="M0,8 L-7.5,.8 A4,4 0 0 1 0,-4.4 A4,4 0 0 1 7.5,.8 Z" fill="${A}"/><path d="M-9,1 H-4 L-2,-3 L1,5 L3,0 H9" fill="none" stroke="#17181b" stroke-width="1.3"/></g>`;
+  // steps straight on the plate
+  o += ghostTxt(110, -142, '88888', 28, 'DSEG7', 'end', '#1d1f22') + litTxt('vSteps', 110, -142, 28, 'DSEG7', 'end');
+  o += `<g transform="translate(127,-156)" fill="#d6d9dd"><circle cx="0" cy="-9" r="2.8"/><path d="M-1.8,-4.5 L2.2,-4.5 L3.4,4 L6.6,11 L3.9,12.2 L0,5.5 L-3.3,12.2 L-6,11 L-2.2,3.4 Z"/><path d="M2.2,-3.4 L6.6,2.2 L5,3.4 L1.1,-1.1Z"/><path d="M-1.6,-3.6 L-6,1.6 L-4.6,2.8 L-.6,-1Z"/></g>`;
 
   // LCD module: one recessed backlit glass with AM tab, time and Hijri row (engraved dividers)
   const lcdShape = 'M-212,0 H-150 L-138,15 H-46 L-34,27 V100 L-46,113 H-212 Z';
@@ -497,16 +515,24 @@ function render() {
   o += `</g></g>`; // end clip, end scale
 
   // hands (counter-clockwise)
-  const hand = (id, len, w, tail) => `<g id="${id}" filter="url(#handSh)">
-      <path d="M0,${tail} L${-w / 2},${tail - 6} L${-w / 2 + 1},${-len * .72} L0,${-len} L${w / 2 - 1},${-len * .72} L${w / 2},${tail - 6} Z" fill="url(#handG)" stroke="#050506" stroke-width="1"/>
-      <path d="M0,${-len} L${w / 2 - 1},${-len * .72} L${w / 2},${tail - 6} L0,${tail}" fill="#000" opacity=".22"/>
-      <path d="M0,-6 L${-w / 2 + 3.4},-14 L${-w / 2 + 3.8},${-len * .70} L0,${-len + 10} L${w / 2 - 3.8},${-len * .70} L${w / 2 - 3.4},-14 Z" fill="#0e0f12"/>
-      <path d="M0,${-len * .70 + 4} L${-w / 2 + 5},${-len * .64} L${-w / 2 + 5},${-len * .40} L${w / 2 - 5},${-len * .40} L${w / 2 - 5},${-len * .64} Z" fill="#dfe6dc" stroke="#7d857b" stroke-width=".4"/>
+  const hand = (id, len, w, tail) => {
+    const L = len, hw = w / 2, i0 = 16, i1 = L * .9;
+    const outer = `M${-hw * .55},${tail} L${-hw},${-4} L${-hw * .82},${-L * .78} L0,${-L} L${hw * .82},${-L * .78} L${hw},${-4} L${hw * .55},${tail} Z`;
+    // inner window, split into segments by silver cross-bars
+    const iw = (y) => hw - 3.2 - (Math.max(0, (-y - L * .78)) / (L * .22)) * (hw * .82 - 3.2);
+    const seg = (ya, yb) => `<path d="M${-iw(ya)},${ya} L${-iw(yb)},${yb} L${iw(yb)},${yb} L${iw(ya)},${ya} Z" fill="#132126" fill-opacity=".92"/>
+       <path d="M${-iw(ya) + .8},${ya - 1} L${-iw(yb) + .8},${yb + 1}" stroke="#5f8a8f" stroke-opacity=".35" stroke-width=".8"/>`;
+    const cuts = [-i0, -L * .38, -L * .41, -L * .66, -L * .69, -i1 + 6];
+    return `<g id="${id}" filter="url(#handSh)">
+      <path d="${outer}" fill="url(#handFrame)" stroke="#2a2c30" stroke-width=".7"/>
+      <path d="M0,${-L} L${hw * .82},${-L * .78} L${hw},${-4} L${hw * .55},${tail} L0,${tail}" fill="#000" opacity=".16"/>
+      ${seg(cuts[0], cuts[1])}${seg(cuts[2], cuts[3])}${seg(cuts[4], cuts[5])}
     </g>`;
+  };
   o += hand('hh', 108, 20, 22) + hand('mh', 168, 15, 26);
-  if (S.sechand) o += `<g id="sh" filter="url(#ds)"><rect x="-1" y="-188" width="2" height="246" fill="#eef0f2"/><rect x="-1" y="-188" width="2" height="18" fill="${A}"/><rect x="-3.2" y="32" width="6.4" height="26" rx="2" fill="#eef0f2"/></g>`;
+  if (S.sechand) o += `<g id="sh" filter="url(#handSh)"><path d="M-1.4,50 L-.9,-190 L.9,-190 L1.4,50 Z" fill="url(#handFrame)"/><rect x="-4" y="22" width="8" height="34" rx="4" fill="url(#handFrame)" stroke="#2a2c30" stroke-width=".6"/><rect x="-1.6" y="26" width="3.2" height="26" rx="1.6" fill="#132126"/></g>`;
   o += opt2 ? `<circle r="6.5" fill="url(#metal)" filter="url(#ds)"/><circle r="2.2" fill="${A}"/>`
-             : `<circle r="10" fill="url(#gunmetal)" stroke="#0a0b0d" stroke-width=".8" filter="url(#ds)"/><circle r="6.5" fill="url(#metal)"/><circle r="3" fill="#141518"/><circle r="1.6" fill="${A}"/>`;
+             : `<circle r="13" fill="url(#silverRim)" stroke="#1a1b1e" stroke-width=".8" filter="url(#ds)"/><circle r="9.5" fill="#25272b"/><circle r="7.5" fill="url(#metal)"/><circle r="3.2" fill="#141518"/><circle r="1.5" fill="#9aa0a8"/>`;
 
   svg.innerHTML = o;
 }
@@ -679,9 +705,9 @@ function tick() {
   const bars = $('bBars');
   if (bars && !bars.dataset.done) {
     let b = '';
-    for (let i = 0; i < 5; i++) {
-      const on = i < Math.ceil(batt / 20);
-      b += `<path d="M${i * 12},8 L${i * 12 + 6},-8 L${i * 12 + 13},-8 L${i * 12 + 7},8 Z" fill="${on ? '#38d16a' : '#23262a'}" ${on ? 'filter="url(#glow)"' : ''}/>`;
+    for (let i = 0; i < 3; i++) {
+      const on = i < Math.ceil(batt / 34), x0 = i * 15;
+      b += `<path d="M${x0},8 L${x0 + 7},-8 L${x0 + 17},-8 L${x0 + 10},8 Z" fill="${on ? '#3fe07a' : '#3a3d42'}" ${on ? 'filter="url(#glow)"' : ''}/>`;
     }
     bars.innerHTML = b; bars.dataset.done = 1;
   }
