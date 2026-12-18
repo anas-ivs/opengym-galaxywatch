@@ -4,12 +4,17 @@ Watch face for the Galaxy Watch Ultra (480 × 480, Wear OS). It has a futuristic
 and a mirrored dial: large, raised Eastern Arabic numerals run counter-clockwise and all hands turn
 counter-clockwise, like tawaf.
 
-- **Option 1 · Tool:** the tool layout with a step-goal or seconds sub-dial.
-- **Option 2 · Kaaba:** the same layout with a 3D Kaaba at the centre, mataf rings and a 24-hour prayer sub-dial.
+The numerals float on the dial (no bezel ring). Background art: faint outlines of Masjid al-Haram,
+the Kaaba and Masjid an-Nabawi, a geometric pattern, or off.
+
+- **1 · Tool:** the tool layout with a step-goal or seconds sub-dial.
+- **2A · Mataf:** the Kaaba seen from above, with the Hijr Ismail curve and rings of worshippers. 24-hour prayer sub-dial.
+- **2B · Hizam:** a gold kiswah-belt band across the dial (abstract ornament, no text). Kaaba icon in the prayer sub-dial.
+- **2C · 7 Circuits:** 7 rings around the Kaaba fill counter-clockwise with step-goal progress (round 1–7). Prayer sub-dial.
 
 ## Status
 
-1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v3.**
+1. `mockup/index.html`: interactive HTML mockup for tuning the design (open it in a browser). **Current stage: v4.**
 2. Watch Face Format (WFF) build: not started.
 3. Data app: not started (see the backlog).
 
