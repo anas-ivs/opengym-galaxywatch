@@ -135,11 +135,11 @@ lcd_y = P(1232) - Z(27.5) + Z(17) - lcd_h / 2
 BOLD = [(0, 0), (1, 0), (0, 1), (1, 1)]   # DSEG7 Bold is the heaviest cut; layering adds ~1 px stroke
 for dx, dy in BOLD:
     w(f'<PartText {a(x=lcd_left - lcd_shift - 1 + dx, y=lcd_y + dy, width=lcd_w, height=lcd_h)}><Text {a(align="END")}>'
-      f'<Font {a(family="dseg7", size=lcd_size, color="#C9CCC6")}>88:88</Font></Text></PartText>')
+      f'<Font {a(family="dseg7", size=lcd_size, color="#1E2023")}>88:88</Font></Text></PartText>')
 for dx, dy in BOLD:
     w(f'<DigitalClock {a(x=lcd_left - lcd_shift - 1 + dx, y=lcd_y + dy, width=lcd_w, height=lcd_h)}>'
       f'<TimeText {a(x=0, y=0, width=lcd_w, height=lcd_h, format="hh:mm", hourFormat="12", align="END")}>'
-      f'<Font {a(family="dseg7", size=lcd_size, color="#111214")}/></TimeText></DigitalClock>')
+      f'<Font {a(family="dseg7", size=lcd_size, color="#F4F5F6")}/></TimeText></DigitalClock>')
 
 #    goal needle (step percent over the 96-144 degree scale) and battery needle
 w(rotor('goal_needle', '96 + 0.48 * clamp([STEP_PERCENT], 0, 100)', image('needle_goal')))
@@ -166,7 +166,7 @@ def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_
 
 
 # LCD second row: today's date (DD.MM.YYYY) until a Hijri-date provider is set for this slot
-w(short_text_slot(0, 'hijri_date', lcd_left - lcd_shift, P(1334) - Z(17.5) + 3, lcd_w, Z(19), 'dseg14', 12.5, '#141516', 'END',
+w(short_text_slot(0, 'hijri_date', lcd_left - lcd_shift, P(1334) - Z(17.5) + 3, lcd_w, Z(19), 'dseg14', 12.5, '#C9CCD1', 'END',
                   empty_template='%s.%s.%s', empty_params=('[DAY_Z]', '[MONTH_Z]', '[YEAR]')))
 # Red window: next prayer from our data app later; until then (empty slot) it shows heart rate
 pw, ph = Z(C(410)), Z(C(76))
