@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 RAW = 'assets-raw/'; D = 'wff/watchface/src/main/res/drawable/'
 W, C, RD, KS = 2048, 1024, 370, 1.4
+DIAL_DY = 10
 HEXA = [(1024, 846.5), (1170, 989), (1170, 1086.5), (1024, 1221.5), (876.5, 1086.5), (876.5, 989)]
 BIG = [(C + (x - C) * KS, C + (y - C) * KS) for x, y in HEXA]
 rng = np.random.default_rng(7)
@@ -40,6 +41,28 @@ def build(src, dst):
         ba[..., ch] = np.where(glass, np.clip(g + ch * 1.2, 6, 30), ba[..., ch])
         ba[..., ch] = np.where(div, 58, ba[..., ch])
     out = Image.fromarray(ba.astype('uint8'))
+    # wordmark nudged left so it clears the lowered BATT dial
+    x0, y0, x1, y1, sx = 628, 1698, 830, 1788, 30
+    arr = np.array(out).astype(float); reg = arr[y0:y1, x0:x1].copy()
+    lum = reg[..., :3].mean(-1); red = (reg[..., 0] - reg[..., 1]) > 40
+    txt = (lum > 55) | red
+    txt = np.array(Image.fromarray((txt * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3))) > 0
+    bg = reg.copy()
+    for yy in range(reg.shape[0]):
+        ok = ~txt[yy]
+        if ok.any(): bg[yy][~ok] = np.median(reg[yy][ok], 0)
+    arr[y0:y1, x0:x1] = bg
+    tm = np.zeros(txt.shape); tm[txt] = 1
+    arr[y0:y1, x0 - sx:x1 - sx] = np.where(tm[..., None] > 0, reg, arr[y0:y1, x0 - sx:x1 - sx])
+    out = Image.fromarray(arr.astype('uint8'))
+    # BATT dial moved down so it clears the larger mataf (DIAL_DY watch px)
+    dy = round(DIAL_DY * W / 450); dcx, dcy, dr = 1024, 1594, 226
+    dm = Image.new('L', (W, W)); ImageDraw.Draw(dm).ellipse([dcx - dr, dcy - dr, dcx + dr, dcy + dr], fill=255)
+    dial = out.copy(); dial.putalpha(dm.filter(ImageFilter.GaussianBlur(1.5)))
+    ring = np.array(out)[dcy - 270:dcy + 270, dcx - 270:dcx + 270, :3].reshape(-1, 3)
+    fill = tuple(int(v) for v in np.median(ring, 0)) + (255,)
+    plate = Image.new('RGBA', (W, W), fill); out.paste(plate, (0, 0), dm.filter(ImageFilter.GaussianBlur(3)))
+    out.alpha_composite(dial, (0, dy))
     # marble disc (hole for the enlarged Kaaba)
     m = Image.new('L', (W, W)); d = ImageDraw.Draw(m)
     d.ellipse([C - RD, C - RD, C + RD, C + RD], fill=255); d.polygon(BIG, fill=0)

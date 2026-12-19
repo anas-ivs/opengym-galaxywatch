@@ -144,7 +144,7 @@ for dx, dy in BOLD:
 #    goal needle (step percent over the 96-144 degree scale) and battery needle
 w(rotor('goal_needle', '96 + 0.48 * clamp([STEP_PERCENT], 0, 100)', image('needle_goal')))
 nb = 100   # needle_batt.png is 100 x 100, pivot at its centre
-w(rotor('batt_needle', '135 - 2.7 * [BATTERY_PERCENT]', image('needle_batt', 0, 0, nb, nb), x=P(966) - nb / 2, y=P(1470) - nb / 2, wd=nb, ht=nb))
+w(rotor('batt_needle', '135 - 2.7 * [BATTERY_PERCENT]', image('needle_batt', 0, 0, nb, nb), x=P(966) - nb / 2, y=P(1470) - nb / 2 + 10, wd=nb, ht=nb))
 
 #    complication slots for our own data app (later): Hijri date on the LCD's second row, next prayer in the red window
 def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_template=None, empty_params=(), empty_xml=None):
