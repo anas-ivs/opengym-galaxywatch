@@ -181,6 +181,19 @@ w(f'<ComplicationSlot {a(slotId=4, name="prayer_dial", displayName="prayer_dial"
   f'<BoundingBox {a(x=8, y=8, width=nb - 16, height=nb - 16)}/>'
   f'<Complication type="RANGED_VALUE">{dial}</Complication><Complication type="EMPTY"/></ComplicationSlot>')
 
+# Hajj pill under the HR window (pill drawn in the overlay: x 338..400, y 189..213, glass centre (369, 201)).
+# SHORT_TEXT from the data app, e.g. "148D"; refreshed hourly so it changes once a day after midnight.
+HJ_CX, HJ_CY = 369, 201
+HJ_X0 = round(HJ_CX - (12 + 3 + 4 * 0.816 * 10 - 0.99) / 2)   # icon 12 + gap 3 + '148D' ink
+w(f'<ComplicationSlot {a(slotId=6, name="hajj_days", displayName="hajj_days", supportedTypes="SHORT_TEXT EMPTY", x=338, y=189, width=62, height=24, isCustomizable="TRUE")}>'
+  f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.HajjCountdownService", primaryProviderType="SHORT_TEXT")}/>'
+  f'<BoundingBox {a(x=0, y=0, width=62, height=24)}/>'
+  f'<Complication type="SHORT_TEXT">'
+  f'<PartImage {a(x=HJ_X0 - 338, y=HJ_CY - 6 - 189, width=12, height=12)}><Image {a(resource="kaaba_small")}/></PartImage>'
+  f'<PartText {a(x=HJ_X0 - 338 + 15, y=0, width=40, height=24)}><Text {a(align="START")}>'
+  f'<Font {a(family="dseg14", size=10, color="#D9A441")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font></Text></PartText>'
+  f'</Complication><Complication type="EMPTY"/></ComplicationSlot>')
+
 QB_X, QB_Y = 222, 39   # bearing text box (measured so the icon + "293°" row is centred in the void)
 # Qibla marker: gold triangle on the minute track at the qibla bearing (degrees clockwise from true north),
 # from the data app as RANGED_VALUE 0..360. Hold the watch with 12 o'clock pointing north to read it.
@@ -216,7 +229,10 @@ def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_
 
 
 # LCD second row: today's date (DD.MM.YYYY) until a Hijri-date provider is set for this slot
-w(short_text_slot(0, 'hijri_date', HIJRI_CX - 54, HIJRI_CY - 13, 108, 26, 'dseg14', 12.5, '#C9CCD1', 'CENTER',
+# unlit segments behind the Hijri row ("~" lights all 14 segments in DSEG14) (same box, font and alignment as the slot text)
+w(f'<PartText {a(x=HIJRI_CX - 54, y=HIJRI_CY - 13, width=108, height=26)}><Text {a(align="CENTER")}>'
+  f'<Font {a(family="dseg14", size=11.5, color="#1E2023")}>~~ ~~~ ~~~~</Font></Text></PartText>')
+w(short_text_slot(0, 'hijri_date', HIJRI_CX - 54, HIJRI_CY - 13, 108, 26, 'dseg14', 11.5, '#C9CCD1', 'CENTER',
                   empty_template='%s.%s.%s', empty_params=('[DAY_Z]', '[MONTH_Z]', '[YEAR]')))
 # Red window: next prayer from our data app later; until then (empty slot) it shows heart rate
 pw, ph = Z(C(410)), Z(C(76))

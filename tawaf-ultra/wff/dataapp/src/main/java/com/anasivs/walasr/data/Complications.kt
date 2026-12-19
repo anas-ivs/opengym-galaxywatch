@@ -38,7 +38,7 @@ class HijriDateService : SuspendingComplicationDataSourceService() {
         if (request.complicationType == ComplicationType.SHORT_TEXT) shortText(WalAsrData.hijriShort(), "Hijri date") else null
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? =
-        if (type == ComplicationType.SHORT_TEXT) shortText("9 REJ 1448", "Hijri date") else null
+        if (type == ComplicationType.SHORT_TEXT) shortText("09 REJ 1448", "Hijri date") else null
 }
 
 /**

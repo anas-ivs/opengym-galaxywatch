@@ -61,10 +61,10 @@ object WalAsrData {
         return "${c.get(IslamicCalendar.DAY_OF_MONTH)} ${MONTHS[c.get(IslamicCalendar.MONTH)]} ${c.get(IslamicCalendar.YEAR)}"
     }
 
-    /** Compact form for the complication, e.g. "9 REJ 1448" */
+    /** Compact form for the complication, fixed width so it sits on the LCD's unlit "88 888 8888", e.g. "09 REJ 1448" */
     fun hijriShort(date: LocalDate = today()): String {
         val c = hijri(date)
-        return "${c.get(IslamicCalendar.DAY_OF_MONTH)} ${SHORT[c.get(IslamicCalendar.MONTH)]} ${c.get(IslamicCalendar.YEAR)}"
+        return "%02d %s %d".format(c.get(IslamicCalendar.DAY_OF_MONTH), SHORT[c.get(IslamicCalendar.MONTH)], c.get(IslamicCalendar.YEAR))
     }
 
     /** Days until the next 9 Dhul Hijjah (Day of Arafah), Umm al-Qura; 0 on the day itself. */
