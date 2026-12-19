@@ -1,6 +1,7 @@
 """Marble mataf edition: white-marble hub, Kaaba x1.4, mataf x1.05, black LCD glass,
 dark pilgrim rings, darker hand edges. Writes the 450 px watch-face drawables.
-Run from tawaf-ultra/:  python3 wff/tools/make_marble.py"""
+Run from tawaf-ultra/:  python3 wff/tools/make_marble.py
+Rings and hands are processed in place: restore them from git (commit ae073ef) before re-running."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 RAW = 'assets-raw/'; D = 'wff/watchface/src/main/res/drawable/'
@@ -40,7 +41,7 @@ def build(src, dst):
     for ch in range(3):
         ba[..., ch] = np.where(glass, np.clip(g + ch * 1.2, 6, 30), ba[..., ch])
         ba[..., ch] = np.where(div, 58, ba[..., ch])
-    out = Image.fromarray(ba.astype('uint8'))
+    out = Image.fromarray(ba.astype('uint8')); lcd_src = out.copy()
     # wordmark nudged left so it clears the lowered BATT dial
     x0, y0, x1, y1, sx = 628, 1698, 830, 1788, 30
     arr = np.array(out).astype(float); reg = arr[y0:y1, x0:x1].copy()
@@ -86,7 +87,13 @@ def build(src, dst):
     bd.ellipse([C - RD - 9, C - RD - 9, C + RD + 9, C + RD + 9], outline=(70, 72, 76, 255), width=10)
     bd.ellipse([C - RD - 4, C - RD - 4, C + RD + 4, C + RD + 4], outline=(150, 152, 156, 255), width=3)
     out.alpha_composite(bev)
-    out.convert('RGB').resize((450, 450), Image.LANCZOS).save(D + dst)
+    small = out.convert('RGB').resize((450, 450), Image.LANCZOS); small.save(D + dst)
+    if dst == 'base_ccw.png':
+        # LCD panel as its own layer, drawn above the mataf and pilgrim rings (same art in both bases)
+        pm = Image.new('L', (W, W)); ImageDraw.Draw(pm).rounded_rectangle([560, 1103, 832, 1508], radius=48, fill=255)
+        pm.paste(255, (560, 1103, 700, 1508))
+        pm = pm.resize((450, 450), Image.LANCZOS)
+        panel = lcd_src.convert('RGB').resize((450, 450), Image.LANCZOS).convert('RGBA'); panel.putalpha(pm); panel.save(D + 'lcd_panel.png')
 
 build('base_plate_ccw_thin.png', 'base_ccw.png')
 build('base_plate_cw_thin.png', 'base_cw.png')

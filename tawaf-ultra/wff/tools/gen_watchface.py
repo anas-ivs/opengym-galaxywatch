@@ -125,6 +125,16 @@ w(text_box('month', P(390) - Z(20), P(862) - Z(10), Z(40), Z(20), 'chakra_bold',
 #    steps (7-segment, right aligned over the printed unlit 88888)
 w(text_box('steps', P(1290) - Z(140), P(420) - Z(24.5), Z(140), Z(30), 'dseg7', Z(23.3), '#F1F2F4', '[STEP_COUNT]', 'END'))
 
+#    battery: 3 lit bars and percentage
+for i, limit in enumerate((0, 33, 66)):
+    w(f'<Group {a(name=f"batt_bar_{i}", x=0, y=0, width=N, height=N)}>'
+      f'<Transform {a(target="alpha", value=f"[BATTERY_PERCENT] > {limit} ? 255 : 0")}/>'
+      f'<Variant {a(mode="AMBIENT", target="alpha", value=0)}/>{image(f"batt_bar_{i}", x=10)}</Group>')
+w(text_box('battery', P(1330) - Z(60) + 30, P(578) - Z(23), Z(60), Z(28), 'dseg7', Z(22.4), '#F1F2F4', '[BATTERY_PERCENT]', 'END'))
+
+#    LCD panel drawn again above the mataf and pilgrim rings
+w(image('lcd_panel'))
+
 #    LCD: AM/PM label and 12-hour time
 w(text_box('ampm', P(450) - Z(20), P(1020) - Z(12.5), Z(40), Z(16), 'chakra_bold', Z(10.7), '#9A9DA3', '[AMPM_STRING]'))
 lcd_left = N / 2 + (60 - N / 2) * S
@@ -144,7 +154,22 @@ for dx, dy in BOLD:
 #    goal needle (step percent over the 96-144 degree scale) and battery needle
 w(rotor('goal_needle', '96 + 0.48 * clamp([STEP_PERCENT], 0, 100)', image('needle_goal')))
 nb = 100   # needle_batt.png is 100 x 100, pivot at its centre
-w(rotor('batt_needle', '135 - 2.7 * [BATTERY_PERCENT]', image('needle_batt', 0, 0, nb, nb), x=P(966) - nb / 2, y=P(1470) - nb / 2 + 10, wd=nb, ht=nb))
+# Prayer-timer dial (old battery dial): RANGED_VALUE from the data app.
+# MIN/MAX = previous/next prayer as minutes after local midnight (MAX may pass 1440 overnight);
+# the needle sweeps counter-clockwise from the previous prayer (0) to the next (full), computed live here.
+dx0, dy0 = P(966) - nb / 2, P(1470) - nb / 2 + 10
+now_m = '([HOUR_0_23] * 60 + [MINUTE] + [SECOND] / 60)'
+mn, mx = '[COMPLICATION.RANGED_VALUE_MIN]', '[COMPLICATION.RANGED_VALUE_MAX]'
+frac = f'clamp((({now_m} < {mn} ? {now_m} + 1440 : {now_m}) - {mn}) / ({mx} - {mn}), 0, 1)'
+dial = (rotor('prayer_needle', f'135 - 270 * {frac}', image('needle_batt', 0, 0, nb, nb), wd=nb, ht=nb)
+        + f'<PartText {a(x=12, y=23, width=nb - 24, height=14)}><Text {a(align="CENTER")}>'
+        f'<Font {a(family="dseg14", size=9, color="#F1F2F4")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font></Text></PartText>'
+        f'<PartText {a(x=20, y=72, width=nb - 40, height=14)}><Text {a(align="CENTER")}>'
+        f'<Font {a(family="dseg14", size=8, color=RED)}><Template>%s<Parameter {a(expression="[COMPLICATION.TITLE]")}/></Template></Font></Text></PartText>')
+w(f'<ComplicationSlot {a(slotId=4, name="prayer_dial", displayName="prayer_dial", supportedTypes="RANGED_VALUE EMPTY", x=dx0, y=dy0, width=nb, height=nb, isCustomizable="TRUE")}>'
+  f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.NextPrayerService", primaryProviderType="RANGED_VALUE")}/>'
+  f'<BoundingBox {a(x=8, y=8, width=nb - 16, height=nb - 16)}/>'
+  f'<Complication type="RANGED_VALUE">{dial}</Complication><Complication type="EMPTY"/></ComplicationSlot>')
 
 #    complication slots for our own data app (later): Hijri date on the LCD's second row, next prayer in the red window
 def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_template=None, empty_params=(), empty_xml=None):
@@ -166,50 +191,17 @@ def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_
 
 
 # LCD second row: today's date (DD.MM.YYYY) until a Hijri-date provider is set for this slot
-w(short_text_slot(0, 'hijri_date', lcd_left - lcd_shift, P(1334) - Z(17.5) + 3, lcd_w, Z(19), 'dseg14', 12.5, '#C9CCD1', 'END',
+w(short_text_slot(0, 'hijri_date', lcd_left - lcd_shift, P(1334) - Z(17.5), lcd_w, Z(19) + 6, 'dseg14', 12.5, '#C9CCD1', 'END',
                   empty_template='%s.%s.%s', empty_params=('[DAY_Z]', '[MONTH_Z]', '[YEAR]')))
 # Red window: next prayer from our data app later; until then (empty slot) it shows heart rate
 pw, ph = Z(C(410)), Z(C(76))
 rx, ry = P(1240), P(678)
 # Red window: heart rate, fixed (prayer times live in the info area above)
 w(f'<Group {a(name="hr", x=rx, y=ry, width=pw, height=ph)}>'
-  + image('heart_icon', Z(7), (ph - Z(15)) / 2, Z(15), Z(15))
+  + image('heart_icon', Z(28), (ph - Z(15)) / 2, Z(15), Z(15))
   + f'<PartText {a(x=Z(26), y=0, width=pw - Z(34), height=ph)}><Text {a(align="END")}>'
   f'<Font {a(family="dseg7", size=Z(16), color=RED)}><Template>%s<Parameter {a(expression="round([HEART_RATE])")}/></Template></Font></Text></PartText></Group>')
 
-# Info area (old battery row): customisable. Default = next prayer.
-#  SHORT_TEXT: TEXT and TITLE alternate every 4 s with a fade (TEXT only if there is no TITLE).
-#  LONG_TEXT : straight scrolling marquee, one DSEG14 character per slot, sliding left.
-IX, IY, IW, IH = 210, 104, 168, 26
-t8 = '([SECOND_MILLISECOND] % 8)'
-has_title = 'textLength([COMPLICATION.TITLE]) > 0'
-def line(expr, alpha):
-    return (f'<Group {a(name="ln", x=0, y=0, width=IW, height=IH)}><Transform {a(target="alpha", value=alpha)}/>'
-            f'<PartText {a(x=0, y=0, width=IW, height=IH)}><Text {a(align="CENTER")}>'
-            f'<Font {a(family="dseg14", size=17, color="#F1F2F4")}><Template>%s<Parameter {a(expression=expr)}/></Template></Font>'
-            f'</Text></PartText></Group>')
-short_xml = (line('[COMPLICATION.TEXT]', f'{has_title} ? 255 * clamp((2 - abs({t8} - 2)) / 0.4, 0, 1) : 255')
-             + line('[COMPLICATION.TITLE]', f'{has_title} ? 255 * clamp((2 - abs({t8} - 6)) / 0.4, 0, 1) : 0'))
-MQ_SIZE, MQ_SPEED = 15, 3.0
-MQ_PITCH = MQ_SIZE * 0.816
-MQ_SLOTS = int(IW / MQ_PITCH) + 2
-mpos = f'(([MINUTE] * 60 + [SECOND_MILLISECOND]) * {MQ_SPEED})'
-long_xml = ''
-for k in range(MQ_SLOTS):
-    xk = f'(({k} - fract({mpos})) * {MQ_PITCH:.3f})'
-    idx = f'((floor({mpos}) + {k}) % textLength([COMPLICATION.TEXT]))'
-    long_xml += (f'<Group {a(name=f"mq{k}", x=0, y=0, width=round(MQ_PITCH) + 2, height=IH)}>'
-                 f'<Transform {a(target="x", value=xk)}/>'
-                 f'<Transform {a(target="alpha", value=f"255 * clamp(({(IW - MQ_PITCH) / 2:.3f} - abs({xk} - {(IW - MQ_PITCH) / 2:.3f})) / 12, 0, 1)")}/>'
-                 f'<PartText {a(x=0, y=0, width=round(MQ_PITCH) + 2, height=IH)}><Text {a(align="CENTER")}>'
-                 f'<Font {a(family="dseg14", size=MQ_SIZE, color="#F1F2F4")}><Template>%s<Parameter {a(expression=f"subText([COMPLICATION.TEXT], {idx}, {idx} + 1)")}/></Template></Font>'
-                 f'</Text></PartText></Group>')
-w(f'<ComplicationSlot {a(slotId=3, name="info", displayName="info", supportedTypes="SHORT_TEXT LONG_TEXT EMPTY", x=IX, y=IY, width=IW, height=IH, isCustomizable="TRUE")}>'
-  f'<DefaultProviderPolicy {a(defaultSystemProvider="WATCH_BATTERY", defaultSystemProviderType="SHORT_TEXT", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.NextPrayerService", primaryProviderType="SHORT_TEXT")}/>'
-  f'<BoundingBox {a(x=0, y=0, width=IW, height=IH)}/>'
-  f'<Complication type="SHORT_TEXT">{short_xml}</Complication>'
-  f'<Complication type="LONG_TEXT">{long_xml}</Complication>'
-  f'<Complication type="EMPTY"/></ComplicationSlot>')
 
 # Hajj ticker: scrolling marquee on the curved strip above the steps, centred on 12 o'clock.
 # The data app's LONG_TEXT is one looping string; each slot shows one character (subText) at an angle
