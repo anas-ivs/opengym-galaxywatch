@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build:
-    name: Validate and build watch face APK
+    name: Validate and build watch face + data app APKs
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -46,13 +46,15 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Assemble debug APK
-        run: ./gradlew --no-daemon :watchface:assembleDebug
+      - name: Assemble debug APKs
+        run: ./gradlew --no-daemon :watchface:assembleDebug :dataapp:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: wal-asr-watchface-debug
-          path: tawaf-ultra/wff/watchface/build/outputs/apk/debug/watchface-debug.apk
+          path: |
+            tawaf-ultra/wff/watchface/build/outputs/apk/debug/watchface-debug.apk
+            tawaf-ultra/wff/dataapp/build/outputs/apk/debug/dataapp-debug.apk
           if-no-files-found: error
 
       - name: Publish APK as a pre-release (direct download link)
@@ -61,7 +63,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp watchface/build/outputs/apk/debug/watchface-debug.apk Wal-Asr-watchface.apk
-          gh release create "walasr-build-${{ github.run_number }}" Wal-Asr-watchface.apk \
+          cp dataapp/build/outputs/apk/debug/dataapp-debug.apk Wal-Asr-data.apk
+          gh release create "walasr-build-${{ github.run_number }}" Wal-Asr-watchface.apk Wal-Asr-data.apk \
             --target "${{ github.sha }}" --prerelease \
             --title "Wal-Asr watch face build ${{ github.run_number }}" \
-            --notes "Debug APK built from ${{ github.sha }}. Install on the watch with ADB (see tawaf-ultra/wff/README.md)."
+            --notes "Debug APKs (watch face + data app) built from ${{ github.sha }}. Install on the watch with ADB (see tawaf-ultra/wff/README.md)."

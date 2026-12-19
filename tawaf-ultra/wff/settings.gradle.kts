@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "wal-asr-watchface"
 include(":watchface")
+include(":dataapp")

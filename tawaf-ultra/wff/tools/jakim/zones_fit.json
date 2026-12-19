@@ -1,0 +1,1622 @@
+{
+ "JHR01": {
+  "lat": 2.543,
+  "lon": 104.519,
+  "offsets": {
+   "fajr": 1.25,
+   "syuruk": 0.25,
+   "dhuhr": 2.5,
+   "asr": 1.25,
+   "maghrib": 1.25,
+   "isha": 1.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 90.6,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   104.519,
+   2.453
+  ]
+ },
+ "JHR02": {
+  "lat": 1.676,
+  "lon": 103.837,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": 0.75,
+   "dhuhr": 2.75,
+   "asr": 1.75,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 91.1,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   103.837,
+   1.976
+  ]
+ },
+ "JHR03": {
+  "lat": 1.622,
+  "lon": 103.408,
+  "offsets": {
+   "fajr": 1.25,
+   "syuruk": 0.25,
+   "dhuhr": 2.5,
+   "asr": 1.25,
+   "maghrib": 1.25,
+   "isha": 1.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 90.7,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   103.408,
+   1.822
+  ]
+ },
+ "JHR04": {
+  "lat": 2.242,
+  "lon": 102.952,
+  "offsets": {
+   "fajr": 2.25,
+   "syuruk": 1.25,
+   "dhuhr": 3.25,
+   "asr": 2.25,
+   "maghrib": 2.25,
+   "isha": 2.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 90.4,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   102.952,
+   2.232
+  ]
+ },
+ "KDH01": {
+  "lat": 6.185,
+  "lon": 100.356,
+  "offsets": {
+   "fajr": 1.25,
+   "syuruk": -1.75,
+   "dhuhr": 2.25,
+   "asr": 1.25,
+   "maghrib": 1.25,
+   "isha": 1.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 86.6,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   100.356,
+   6.255
+  ]
+ },
+ "KDH02": {
+  "lat": 5.718,
+  "lon": 100.484,
+  "offsets": {
+   "fajr": 1.5,
+   "syuruk": -1.5,
+   "dhuhr": 1.75,
+   "asr": 1.5,
+   "maghrib": 1.25,
+   "isha": 1.25
+  },
+  "max_err_min": {
+   "fajr": 2,
+   "syuruk": 1,
+   "dhuhr": 2,
+   "asr": 3,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 69.9,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   100.484,
+   5.828
+  ]
+ },
+ "KDH03": {
+  "lat": 6.191,
+  "lon": 100.884,
+  "offsets": {
+   "fajr": 2.25,
+   "syuruk": -1.75,
+   "dhuhr": 3.25,
+   "asr": 2.25,
+   "maghrib": 2.25,
+   "isha": 2.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 2,
+   "dhuhr": 2,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 83.0,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   100.884,
+   6.101
+  ]
+ },
+ "KDH04": {
+  "lat": 5.623,
+  "lon": 100.934,
+  "offsets": {
+   "fajr": 2.0,
+   "syuruk": -1.25,
+   "dhuhr": 2.5,
+   "asr": 2.25,
+   "maghrib": 2.0,
+   "isha": 2.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 2,
+   "dhuhr": 2,
+   "asr": 3,
+   "maghrib": 2,
+   "isha": 1
+  },
+  "exact_pct": 66.5,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   100.934,
+   5.723
+  ]
+ },
+ "KDH05": {
+  "lat": 5.162,
+  "lon": 100.673,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": -1.5,
+   "dhuhr": 2.5,
+   "asr": 1.75,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 2,
+   "dhuhr": 2,
+   "asr": 4,
+   "maghrib": 2,
+   "isha": 1
+  },
+  "exact_pct": 67.0,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   100.673,
+   5.322
+  ]
+ },
+ "KDH06": {
+  "lat": 6.406,
+  "lon": 99.775,
+  "offsets": {
+   "fajr": 1.0,
+   "syuruk": -1.0,
+   "dhuhr": 2.0,
+   "asr": 1.0,
+   "maghrib": 1.25,
+   "isha": 1.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 2,
+   "asr": 2,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 68.8,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   99.775,
+   6.366
+  ]
+ },
+ "KDH07": {
+  "lat": 4.5,
+  "lon": 101.7,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": 0.25,
+   "dhuhr": 6.5,
+   "asr": 6.0,
+   "maghrib": 9.5,
+   "isha": 9.75
+  },
+  "max_err_min": {
+   "fajr": 4,
+   "syuruk": 3,
+   "dhuhr": 2,
+   "asr": 5,
+   "maghrib": 4,
+   "isha": 4
+  },
+  "exact_pct": 34.9,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.7,
+   3.0
+  ]
+ },
+ "KTN01": {
+  "lat": 5.998,
+  "lon": 102.274,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": 0.75,
+   "dhuhr": 2.75,
+   "asr": 1.75,
+   "maghrib": 1.75,
+   "isha": -2.5
+  },
+  "max_err_min": {
+   "fajr": 10,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 91.9,
+  "days": 607,
+  "dropped_rows": 2,
+  "centroid": [
+   102.274,
+   5.708
+  ]
+ },
+ "KTN02": {
+  "lat": 4.981,
+  "lon": 101.776,
+  "offsets": {
+   "fajr": 1.5,
+   "syuruk": 0.5,
+   "dhuhr": 2.75,
+   "asr": 1.5,
+   "maghrib": 1.75,
+   "isha": -2.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 88.6,
+  "days": 487,
+  "dropped_rows": 0,
+  "centroid": [
+   101.776,
+   5.181
+  ]
+ },
+ "KTN03": {
+  "lat": 5.021,
+  "lon": 101.776,
+  "offsets": {
+   "fajr": 1.5,
+   "syuruk": 0.5,
+   "dhuhr": 2.75,
+   "asr": 1.5,
+   "maghrib": 1.75,
+   "isha": -2.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 89.9,
+  "days": 240,
+  "dropped_rows": 3,
+  "centroid": [
+   101.776,
+   5.181
+  ]
+ },
+ "MLK01": {
+  "lat": 2.379,
+  "lon": 102.292,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": 0.75,
+   "dhuhr": 2.75,
+   "asr": 1.75,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 96.7,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   102.292,
+   2.299
+  ]
+ },
+ "NGS01": {
+  "lat": 2.654,
+  "lon": 102.535,
+  "offsets": {
+   "fajr": 2.0,
+   "syuruk": -1.25,
+   "dhuhr": 3.0,
+   "asr": 2.0,
+   "maghrib": 2.0,
+   "isha": 2.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 2,
+   "dhuhr": 1,
+   "asr": 2,
+   "maghrib": 2,
+   "isha": 1
+  },
+  "exact_pct": 78.2,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   102.535,
+   2.774
+  ]
+ },
+ "NGS02": {
+  "lat": 2.785,
+  "lon": 102.146,
+  "offsets": {
+   "fajr": 1.5,
+   "syuruk": -1.5,
+   "dhuhr": 2.5,
+   "asr": 1.5,
+   "maghrib": 1.5,
+   "isha": 1.5
+  },
+  "max_err_min": {
+   "fajr": 2,
+   "syuruk": 3,
+   "dhuhr": 2,
+   "asr": 2,
+   "maghrib": 2,
+   "isha": 2
+  },
+  "exact_pct": 79.1,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   102.146,
+   2.855
+  ]
+ },
+ "NGS03": {
+  "lat": 2.641,
+  "lon": 101.895,
+  "offsets": {
+   "fajr": 1.25,
+   "syuruk": -1.25,
+   "dhuhr": 2.25,
+   "asr": 1.25,
+   "maghrib": 1.25,
+   "isha": 1.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 85.6,
+  "days": 425,
+  "dropped_rows": 0,
+  "centroid": [
+   101.895,
+   2.681
+  ]
+ },
+ "PHG01": {
+  "lat": 2.757,
+  "lon": 104.173,
+  "offsets": {
+   "fajr": 0.5,
+   "syuruk": -0.5,
+   "dhuhr": 1.75,
+   "asr": 0.5,
+   "maghrib": 0.5,
+   "isha": 0.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 89.7,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   104.173,
+   2.807
+  ]
+ },
+ "PHG02": {
+  "lat": 3.015,
+  "lon": 103.072,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": 0.75,
+   "dhuhr": 2.75,
+   "asr": 1.75,
+   "maghrib": 1.5,
+   "isha": 1.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 89.8,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   103.072,
+   3.325
+  ]
+ },
+ "PHG03": {
+  "lat": 3.475,
+  "lon": 102.413,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": 0.75,
+   "dhuhr": 2.75,
+   "asr": 1.75,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 89.4,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   102.413,
+   3.795
+  ]
+ },
+ "PHG04": {
+  "lat": 3.951,
+  "lon": 101.786,
+  "offsets": {
+   "fajr": 0.75,
+   "syuruk": -0.25,
+   "dhuhr": 1.75,
+   "asr": 0.75,
+   "maghrib": 0.75,
+   "isha": 0.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 90.4,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.786,
+   3.951
+  ]
+ },
+ "PHG05": {
+  "lat": 3.36,
+  "lon": 101.7,
+  "offsets": {
+   "fajr": -0.0,
+   "syuruk": -4.75,
+   "dhuhr": 1.0,
+   "asr": -0.0,
+   "maghrib": 3.75,
+   "isha": -0.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 88.6,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.7,
+   3.0
+  ]
+ },
+ "PHG06": {
+  "lat": 4.427,
+  "lon": 101.473,
+  "offsets": {
+   "fajr": 0.75,
+   "syuruk": -6.0,
+   "dhuhr": 2.0,
+   "asr": 0.75,
+   "maghrib": 6.5,
+   "isha": 0.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 85.4,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.473,
+   4.467
+  ]
+ },
+ "PLS01": {
+  "lat": 6.406,
+  "lon": 100.264,
+  "offsets": {
+   "fajr": 0.75,
+   "syuruk": 0.0,
+   "dhuhr": 2.0,
+   "asr": 1.0,
+   "maghrib": 1.0,
+   "isha": 1.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 6,
+   "dhuhr": 9,
+   "asr": 9,
+   "maghrib": 10,
+   "isha": 8
+  },
+  "exact_pct": 88.9,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   100.264,
+   6.496
+  ]
+ },
+ "PNG01": {
+  "lat": 5.351,
+  "lon": 100.454,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": -1.0,
+   "dhuhr": 2.75,
+   "asr": 1.75,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 88.4,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   100.454,
+   5.361
+  ]
+ },
+ "PRK01": {
+  "lat": 4.161,
+  "lon": 101.263,
+  "offsets": {
+   "fajr": 1.25,
+   "syuruk": -2.0,
+   "dhuhr": 2.25,
+   "asr": 1.25,
+   "maghrib": 1.25,
+   "isha": 1.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 83.5,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.263,
+   4.231
+  ]
+ },
+ "PRK02": {
+  "lat": 4.757,
+  "lon": 101.108,
+  "offsets": {
+   "fajr": 2.0,
+   "syuruk": -2.0,
+   "dhuhr": 3.25,
+   "asr": 2.0,
+   "maghrib": 2.0,
+   "isha": 2.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 82.1,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.108,
+   4.797
+  ]
+ },
+ "PRK03": {
+  "lat": 5.131,
+  "lon": 101.009,
+  "offsets": {
+   "fajr": 1.25,
+   "syuruk": -2.25,
+   "dhuhr": 2.0,
+   "asr": 1.25,
+   "maghrib": 1.25,
+   "isha": 1.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 81.7,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.009,
+   5.371
+  ]
+ },
+ "PRK04": {
+  "lat": 5.418,
+  "lon": 101.486,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": -1.75,
+   "dhuhr": 2.75,
+   "asr": 1.5,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 2,
+   "asr": 3,
+   "maghrib": 2,
+   "isha": 2
+  },
+  "exact_pct": 82.2,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.486,
+   5.488
+  ]
+ },
+ "PRK05": {
+  "lat": 4.068,
+  "lon": 100.88,
+  "offsets": {
+   "fajr": 2.0,
+   "syuruk": -2.25,
+   "dhuhr": 3.0,
+   "asr": 2.0,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 2,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 82.6,
+  "days": 608,
+  "dropped_rows": 1,
+  "centroid": [
+   100.88,
+   4.138
+  ]
+ },
+ "PRK06": {
+  "lat": 5.068,
+  "lon": 100.804,
+  "offsets": {
+   "fajr": 2.25,
+   "syuruk": -1.0,
+   "dhuhr": 3.25,
+   "asr": 2.25,
+   "maghrib": 2.25,
+   "isha": 2.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 88.9,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   100.804,
+   4.978
+  ]
+ },
+ "PRK07": {
+  "lat": 4.5,
+  "lon": 101.7,
+  "offsets": {
+   "fajr": 4.25,
+   "syuruk": -1.5,
+   "dhuhr": 5.25,
+   "asr": 4.25,
+   "maghrib": 8.5,
+   "isha": 4.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 2,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 73.6,
+  "days": 606,
+  "dropped_rows": 3,
+  "centroid": [
+   101.7,
+   3.0
+  ]
+ },
+ "SBH01": {
+  "lat": 5.242,
+  "lon": 117.76,
+  "offsets": {
+   "fajr": 1.5,
+   "syuruk": 0.5,
+   "dhuhr": 2.5,
+   "asr": 1.5,
+   "maghrib": 1.5,
+   "isha": 1.5
+  },
+  "max_err_min": {
+   "fajr": 2,
+   "syuruk": 2,
+   "dhuhr": 2,
+   "asr": 2,
+   "maghrib": 2,
+   "isha": 2
+  },
+  "exact_pct": 75.9,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   117.76,
+   5.782
+  ]
+ },
+ "SBH02": {
+  "lat": 5.115,
+  "lon": 117.394,
+  "offsets": {
+   "fajr": 4.0,
+   "syuruk": 3.0,
+   "dhuhr": 5.0,
+   "asr": 4.0,
+   "maghrib": 4.0,
+   "isha": 4.0
+  },
+  "max_err_min": {
+   "fajr": 2,
+   "syuruk": 2,
+   "dhuhr": 2,
+   "asr": 2,
+   "maghrib": 2,
+   "isha": 2
+  },
+  "exact_pct": 77.4,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   117.394,
+   5.555
+  ]
+ },
+ "SBH03": {
+  "lat": 5.01,
+  "lon": 117.85,
+  "offsets": {
+   "fajr": -1.0,
+   "syuruk": -2.0,
+   "dhuhr": 0.0,
+   "asr": -1.0,
+   "maghrib": -1.0,
+   "isha": -1.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 87.7,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   117.85,
+   4.92
+  ]
+ },
+ "SBH04": {
+  "lat": 4.255,
+  "lon": 117.642,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": 0.75,
+   "dhuhr": 2.75,
+   "asr": 1.75,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 81.4,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   117.642,
+   4.485
+  ]
+ },
+ "SBH05": {
+  "lat": 6.517,
+  "lon": 117.072,
+  "offsets": {
+   "fajr": 2.75,
+   "syuruk": 1.75,
+   "dhuhr": 3.75,
+   "asr": 2.75,
+   "maghrib": 2.75,
+   "isha": 2.75
+  },
+  "max_err_min": {
+   "fajr": 2,
+   "syuruk": 2,
+   "dhuhr": 2,
+   "asr": 2,
+   "maghrib": 2,
+   "isha": 2
+  },
+  "exact_pct": 82.4,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   117.072,
+   6.617
+  ]
+ },
+ "SBH06": {
+  "lat": 4.5,
+  "lon": 101.7,
+  "offsets": {
+   "fajr": -57.75,
+   "syuruk": -58.75,
+   "dhuhr": -57.0,
+   "asr": -58.25,
+   "maghrib": -58.75,
+   "isha": -58.5
+  },
+  "max_err_min": {
+   "fajr": 4,
+   "syuruk": 3,
+   "dhuhr": 1,
+   "asr": 4,
+   "maghrib": 4,
+   "isha": 4
+  },
+  "exact_pct": 29.2,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.7,
+   3.0
+  ]
+ },
+ "SBH07": {
+  "lat": 5.445,
+  "lon": 116.774,
+  "offsets": {
+   "fajr": 5.25,
+   "syuruk": 4.25,
+   "dhuhr": 6.25,
+   "asr": 5.25,
+   "maghrib": 5.25,
+   "isha": 5.25
+  },
+  "max_err_min": {
+   "fajr": 2,
+   "syuruk": 2,
+   "dhuhr": 2,
+   "asr": 2,
+   "maghrib": 2,
+   "isha": 2
+  },
+  "exact_pct": 77.9,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   116.774,
+   6.015
+  ]
+ },
+ "SBH08": {
+  "lat": 5.187,
+  "lon": 116.261,
+  "offsets": {
+   "fajr": 1.0,
+   "syuruk": 0.0,
+   "dhuhr": 2.25,
+   "asr": 1.0,
+   "maghrib": 1.0,
+   "isha": 1.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 89.1,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   116.261,
+   5.097
+  ]
+ },
+ "SBH09": {
+  "lat": 5.056,
+  "lon": 115.847,
+  "offsets": {
+   "fajr": 2.5,
+   "syuruk": 1.5,
+   "dhuhr": 3.5,
+   "asr": 2.5,
+   "maghrib": 2.5,
+   "isha": 2.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 82.8,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   115.847,
+   4.866
+  ]
+ },
+ "SGR01": {
+  "lat": 3.481,
+  "lon": 101.877,
+  "offsets": {
+   "fajr": 2.75,
+   "syuruk": -0.75,
+   "dhuhr": 3.5,
+   "asr": 2.5,
+   "maghrib": 2.5,
+   "isha": 2.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 77.0,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.877,
+   3.201
+  ]
+ },
+ "SGR02": {
+  "lat": 3.781,
+  "lon": 101.259,
+  "offsets": {
+   "fajr": 2.25,
+   "syuruk": -1.75,
+   "dhuhr": 3.5,
+   "asr": 2.25,
+   "maghrib": 2.25,
+   "isha": 2.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 2,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 85.3,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.259,
+   3.521
+  ]
+ },
+ "SGR03": {
+  "lat": 2.961,
+  "lon": 101.497,
+  "offsets": {
+   "fajr": 1.75,
+   "syuruk": -1.25,
+   "dhuhr": 2.5,
+   "asr": 1.5,
+   "maghrib": 1.5,
+   "isha": 1.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 83.0,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.497,
+   2.921
+  ]
+ },
+ "SWK01": {
+  "lat": 4.809,
+  "lon": 115.442,
+  "offsets": {
+   "fajr": 3.0,
+   "syuruk": 2.0,
+   "dhuhr": 4.0,
+   "asr": 3.0,
+   "maghrib": 3.0,
+   "isha": 3.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 94.6,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   115.442,
+   4.399
+  ]
+ },
+ "SWK02": {
+  "lat": 3.88,
+  "lon": 114.531,
+  "offsets": {
+   "fajr": 3.75,
+   "syuruk": 2.75,
+   "dhuhr": 4.75,
+   "asr": 3.75,
+   "maghrib": 3.75,
+   "isha": 3.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 97.8,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   114.531,
+   3.64
+  ]
+ },
+ "SWK03": {
+  "lat": 2.838,
+  "lon": 114.396,
+  "offsets": {
+   "fajr": 6.5,
+   "syuruk": 5.5,
+   "dhuhr": 7.75,
+   "asr": 6.75,
+   "maghrib": 6.5,
+   "isha": 6.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 89.9,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   114.396,
+   2.468
+  ]
+ },
+ "SWK04": {
+  "lat": 2.824,
+  "lon": 112.246,
+  "offsets": {
+   "fajr": 2.75,
+   "syuruk": 1.75,
+   "dhuhr": 3.75,
+   "asr": 2.75,
+   "maghrib": 2.75,
+   "isha": 2.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 94.7,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   112.246,
+   2.254
+  ]
+ },
+ "SWK05": {
+  "lat": 2.216,
+  "lon": 111.449,
+  "offsets": {
+   "fajr": 1.5,
+   "syuruk": 0.5,
+   "dhuhr": 2.5,
+   "asr": 1.5,
+   "maghrib": 1.5,
+   "isha": 1.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 93.8,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   111.449,
+   2.206
+  ]
+ },
+ "SWK06": {
+  "lat": 1.793,
+  "lon": 111.485,
+  "offsets": {
+   "fajr": 2.0,
+   "syuruk": 1.0,
+   "dhuhr": 3.0,
+   "asr": 2.0,
+   "maghrib": 2.0,
+   "isha": 2.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 96.7,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   111.485,
+   1.513
+  ]
+ },
+ "SWK07": {
+  "lat": 1.414,
+  "lon": 110.762,
+  "offsets": {
+   "fajr": 1.5,
+   "syuruk": 0.75,
+   "dhuhr": 2.75,
+   "asr": 1.5,
+   "maghrib": 1.5,
+   "isha": 1.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 90.1,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   110.762,
+   1.234
+  ]
+ },
+ "SWK08": {
+  "lat": 1.816,
+  "lon": 109.962,
+  "offsets": {
+   "fajr": 1.25,
+   "syuruk": 0.25,
+   "dhuhr": 2.25,
+   "asr": 1.25,
+   "maghrib": 1.25,
+   "isha": 1.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 96.4,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   109.962,
+   1.566
+  ]
+ },
+ "SWK09": {
+  "lat": 4.5,
+  "lon": 101.7,
+  "offsets": {
+   "fajr": -54.5,
+   "syuruk": -55.5,
+   "dhuhr": -53.5,
+   "asr": -54.75,
+   "maghrib": -54.75,
+   "isha": -54.75
+  },
+  "max_err_min": {
+   "fajr": 2,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 2,
+   "maghrib": 1,
+   "isha": 2
+  },
+  "exact_pct": 61.5,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.7,
+   3.0
+  ]
+ },
+ "TRG01": {
+  "lat": 5.275,
+  "lon": 103.142,
+  "offsets": {
+   "fajr": 1.25,
+   "syuruk": 0.25,
+   "dhuhr": 2.25,
+   "asr": 1.25,
+   "maghrib": 1.25,
+   "isha": 1.25
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 93.8,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   103.142,
+   5.175
+  ]
+ },
+ "TRG02": {
+  "lat": 5.409,
+  "lon": 102.684,
+  "offsets": {
+   "fajr": 1.5,
+   "syuruk": 0.5,
+   "dhuhr": 2.5,
+   "asr": 1.5,
+   "maghrib": 1.5,
+   "isha": 1.5
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 93.5,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   102.684,
+   5.519
+  ]
+ },
+ "TRG03": {
+  "lat": 5.046,
+  "lon": 102.815,
+  "offsets": {
+   "fajr": 1.5,
+   "syuruk": 0.5,
+   "dhuhr": 2.75,
+   "asr": 1.5,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 89.9,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   102.815,
+   5.076
+  ]
+ },
+ "TRG04": {
+  "lat": 4.509,
+  "lon": 103.235,
+  "offsets": {
+   "fajr": 2.0,
+   "syuruk": 1.0,
+   "dhuhr": 3.0,
+   "asr": 2.0,
+   "maghrib": 2.0,
+   "isha": 2.0
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 95.5,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   103.235,
+   4.419
+  ]
+ },
+ "WLY01": {
+  "lat": 3.473,
+  "lon": 101.681,
+  "offsets": {
+   "fajr": 2.0,
+   "syuruk": -1.0,
+   "dhuhr": 2.75,
+   "asr": 1.75,
+   "maghrib": 1.75,
+   "isha": 1.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 80.8,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   101.681,
+   3.143
+  ]
+ },
+ "WLY02": {
+  "lat": 5.242,
+  "lon": 115.219,
+  "offsets": {
+   "fajr": 0.75,
+   "syuruk": -1.0,
+   "dhuhr": 1.75,
+   "asr": 0.75,
+   "maghrib": 0.75,
+   "isha": 0.75
+  },
+  "max_err_min": {
+   "fajr": 1,
+   "syuruk": 1,
+   "dhuhr": 1,
+   "asr": 1,
+   "maghrib": 1,
+   "isha": 1
+  },
+  "exact_pct": 93.9,
+  "days": 609,
+  "dropped_rows": 0,
+  "centroid": [
+   115.219,
+   5.312
+  ]
+ }
+}
