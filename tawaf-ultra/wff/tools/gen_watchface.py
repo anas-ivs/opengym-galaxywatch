@@ -130,16 +130,25 @@ bx, by = C(966) - 47, C(1470) - 47
 w(rotor('batt_needle', '135 - 2.7 * [BATTERY_PERCENT]', image('needle_batt', 0, 0, 94, 94), x=bx, y=by, wd=94, ht=94))
 
 #    complication slots for our own data app (later): Hijri date on the LCD's second row, next prayer in the red window
-def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align):
+def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_template=None, empty_params=()):
+    # The EMPTY state can show fallback content until a provider is chosen.
+    if empty_template:
+        params = ''.join(f'<Parameter {a(expression=e)}/>' for e in empty_params)
+        empty = (f'<Complication type="EMPTY"><PartText {a(x=0, y=0, width=wd, height=ht)}><Text {a(align=align)}>'
+                 f'<Font {a(family=family, size=size, color=color)}><Template>{empty_template}{params}</Template></Font></Text></PartText></Complication>')
+    else:
+        empty = '<Complication type="EMPTY"/>'
     return (f'<ComplicationSlot {a(slotId=slot, name=name, displayName=name, supportedTypes="SHORT_TEXT EMPTY", x=x, y=y, width=wd, height=ht, isCustomizable="TRUE")}>'
             f'<BoundingBox {a(x=0, y=0, width=wd, height=ht)}/>'
             f'<Complication type="SHORT_TEXT">'
             f'<PartText {a(x=0, y=0, width=wd, height=ht)}><Text {a(align=align)}><Font {a(family=family, size=size, color=color)}>'
             f'<Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font></Text></PartText>'
-            f'</Complication><Complication type="EMPTY"/></ComplicationSlot>')
+            f'</Complication>{empty}</ComplicationSlot>')
 
 
-w(short_text_slot(0, 'hijri_date', 60, round(C(1334) - 15, 1), round(C(728) - 60, 1), 16, 'dseg14', 9.5, '#141516', 'END'))
+# LCD second row: today's date (DD.MM.YYYY) until a Hijri-date provider is set for this slot
+w(short_text_slot(0, 'hijri_date', 60, round(C(1334) - 15, 1), round(C(728) - 60, 1), 16, 'dseg14', 9.5, '#141516', 'END',
+                  empty_template='%s.%s.%s', empty_params=('[DAY_Z]', '[MONTH_Z]', '[YEAR]')))
 w(short_text_slot(1, 'next_prayer', C(1240), C(678), C(410), C(76), 'dseg14', 12, RED, 'CENTER'))
 
 # 5. hands: counter-clockwise on the mirrored base, clockwise on the standard base
