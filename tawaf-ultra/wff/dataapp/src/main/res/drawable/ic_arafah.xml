@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mount Arafah (Jabal al-Rahmah): rocky hill with the white pillar on its summit. Monochrome, tinted by the watch face. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1,21 L7.5,12.5 L10,14.5 L13.2,9.5 L14.8,9.5 L23,21 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M13.3,9.5 L13.5,3.2 L14,2.4 L14.5,3.2 L14.7,9.5 Z" />
+</vector>

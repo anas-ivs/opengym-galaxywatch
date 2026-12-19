@@ -181,18 +181,19 @@ w(f'<ComplicationSlot {a(slotId=4, name="prayer_dial", displayName="prayer_dial"
   f'<BoundingBox {a(x=8, y=8, width=nb - 16, height=nb - 16)}/>'
   f'<Complication type="RANGED_VALUE">{dial}</Complication><Complication type="EMPTY"/></ComplicationSlot>')
 
-# Hajj pill under the HR window (pill drawn in the overlay: x 338..400, y 189..213, glass centre (369, 201)).
-# SHORT_TEXT from the data app, e.g. "148D"; refreshed hourly so it changes once a day after midnight.
-HJ_CX, HJ_CY = 369, 201
-HJ_X0 = round(HJ_CX - (12 + 3 + 4 * 0.816 * 10 - 0.99) / 2)   # icon 12 + gap 3 + '148D' ink
-w(f'<ComplicationSlot {a(slotId=6, name="hajj_days", displayName="hajj_days", supportedTypes="SHORT_TEXT EMPTY", x=338, y=189, width=62, height=24, isCustomizable="TRUE")}>'
+# Info pill under the HR window (drawn in the overlay: x 312..400, y 189..213; glass x 314.5..397.5).
+# Any SHORT_TEXT provider: its monochrome icon (tinted gold), then its text 4 px after it; the pair is centred for a 4-char value.
+# Default: Wal-Asr Data -> Days to Hajj ("148D" with the Mount Arafah icon), refreshed hourly.
+PX0, PY0, PW, PH = 312, 189, 88, 24
+w(f'<ComplicationSlot {a(slotId=6, name="info_pill", displayName="info_pill", supportedTypes="SHORT_TEXT EMPTY", x=PX0, y=PY0, width=PW, height=PH, isCustomizable="TRUE")}>'
   f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.HajjCountdownService", primaryProviderType="SHORT_TEXT")}/>'
-  f'<BoundingBox {a(x=0, y=0, width=62, height=24)}/>'
+  f'<BoundingBox {a(x=0, y=0, width=PW, height=PH)}/>'
   f'<Complication type="SHORT_TEXT">'
-  f'<PartImage {a(x=HJ_X0 - 338, y=HJ_CY - 6 - 189, width=12, height=12)}><Image {a(resource="kaaba_small")}/></PartImage>'
-  f'<PartText {a(x=HJ_X0 - 338 + 15, y=0, width=40, height=24)}><Text {a(align="START")}>'
+  f'<PartImage {a(x=18, y=4, width=16, height=16, tintColor="#D9A441")}><Image {a(resource="[COMPLICATION.MONOCHROMATIC_IMAGE]")}/></PartImage>'
+  f'<PartText {a(x=37, y=0, width=PW - 40, height=PH)}><Text {a(align="START")}>'
   f'<Font {a(family="dseg14", size=10, color="#D9A441")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font></Text></PartText>'
   f'</Complication><Complication type="EMPTY"/></ComplicationSlot>')
+
 
 QB_X, QB_Y = 222, 39   # bearing text box (measured so the icon + "293°" row is centred in the void)
 # Qibla marker: gold triangle on the minute track at the qibla bearing (degrees clockwise from true north),

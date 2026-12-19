@@ -6,6 +6,8 @@ import androidx.wear.watchface.complications.data.CountDownTimeReference
 import androidx.wear.watchface.complications.data.TimeDifferenceComplicationText
 import androidx.wear.watchface.complications.data.TimeDifferenceStyle
 import androidx.wear.watchface.complications.data.LongTextComplicationData
+import androidx.wear.watchface.complications.data.MonochromaticImage
+import android.graphics.drawable.Icon
 import androidx.wear.watchface.complications.data.PlainComplicationText
 import androidx.wear.watchface.complications.data.RangedValueComplicationData
 import androidx.wear.watchface.complications.data.ShortTextComplicationData
@@ -107,17 +109,23 @@ class NextPrayerService : SuspendingTimelineComplicationDataSourceService() {
 class HajjCountdownService : SuspendingComplicationDataSourceService() {
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? =
         when (request.complicationType) {
-            ComplicationType.SHORT_TEXT -> shortText("${WalAsrData.daysToHajj()}D", "Days to Hajj")
+            ComplicationType.SHORT_TEXT -> hajjDays(WalAsrData.daysToHajj())
             ComplicationType.LONG_TEXT -> ticker(WalAsrData.daysToHajj(), WalAsrData.hajjYear())
             else -> null
         }
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? =
         when (type) {
-            ComplicationType.SHORT_TEXT -> shortText("148D", "Days to Hajj")
+            ComplicationType.SHORT_TEXT -> hajjDays(148)
             ComplicationType.LONG_TEXT -> ticker(148, 1448)
             else -> null
         }
+
+    // "148D" with the Mount Arafah icon (monochrome; the watch face tints it)
+    private fun hajjDays(days: Int): ShortTextComplicationData =
+        ShortTextComplicationData.Builder(text("${days}D"), text("$days days to Hajj"))
+            .setMonochromaticImage(MonochromaticImage.Builder(Icon.createWithResource(this, R.drawable.ic_arafah)).build())
+            .build()
 
     // Watch-face marquee: one looping string, e.g. "147 HARI LAGI  -  9 ZULHIJJAH 1448  -  "
     private fun ticker(days: Int, year: Int): LongTextComplicationData =
