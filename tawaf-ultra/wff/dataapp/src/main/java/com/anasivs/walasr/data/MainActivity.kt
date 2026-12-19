@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -62,6 +63,24 @@ class MainActivity : Activity() {
         body.addView(status)
         body.addView(button("Detect my zone") { detect() })
         body.addView(button("Choose zone") { chooseZone() })
+        body.addView(button("Countdowns") { chooseCountdowns() })
+    }
+
+    /** Tick the key dates the watch face's pill rotates through (one per minute). */
+    private fun chooseCountdowns() {
+        body.removeAllViews()
+        body.addView(label("Countdowns", 15f, bold = true))
+        body.addView(label("The pill shows one per minute", 11f, Color.GRAY))
+        for (k in KeyDates.ALL) {
+            body.addView(CheckBox(this).apply {
+                text = "${k.name} · ${KeyDates.daysTo(k)}d"; setTextColor(Color.WHITE)
+                setCompoundDrawablesRelativeWithIntrinsicBounds(getDrawable(k.icon)?.mutate()?.apply { setTint(Color.rgb(217, 164, 65)) }, null, null, null)
+                compoundDrawablePadding = 8
+                isChecked = KeyDates.isSelected(this@MainActivity, k)
+                setOnCheckedChangeListener { _, _ -> KeyDates.toggle(this@MainActivity, k) }
+            })
+        }
+        body.addView(button("Done") { render() })
     }
 
     private fun detect() {

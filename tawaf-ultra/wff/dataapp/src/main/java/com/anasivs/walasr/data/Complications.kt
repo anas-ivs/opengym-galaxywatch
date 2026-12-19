@@ -106,25 +106,44 @@ class NextPrayerService : SuspendingTimelineComplicationDataSourceService() {
 }
 
 /** "148D" — days to the next Day of Arafah (9 Dhul Hijjah, Umm al-Qura). */
-class HajjCountdownService : SuspendingComplicationDataSourceService() {
-    override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? =
-        when (request.complicationType) {
-            ComplicationType.SHORT_TEXT -> hajjDays(WalAsrData.daysToHajj())
-            ComplicationType.LONG_TEXT -> ticker(WalAsrData.daysToHajj(), WalAsrData.hajjYear())
-            else -> null
+/**
+ * Key-date countdown pill (class name kept so existing face assignments still point here).
+ * SHORT_TEXT: "148D" with the date's icon; when several dates are selected in the app,
+ * a timeline switches to the next one every minute. LONG_TEXT: the old Hajj marquee.
+ */
+class HajjCountdownService : SuspendingTimelineComplicationDataSourceService() {
+    override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationDataTimeline? {
+        if (request.complicationType == ComplicationType.LONG_TEXT)
+            return ComplicationDataTimeline(ticker(WalAsrData.daysToHajj(), WalAsrData.hajjYear()), emptyList())
+        if (request.complicationType != ComplicationType.SHORT_TEXT) return null
+        val dates = KeyDates.selected(this)
+        val now = Instant.now()
+        val minute0 = now.epochSecond / 60
+        fun entryFor(minute: Long): ComplicationData {
+            val k = dates[(minute % dates.size).toInt()]
+            val day = Instant.ofEpochSecond(minute * 60).atZone(WalAsrData.MALAYSIA).toLocalDate()
+            return countdown(k, KeyDates.daysTo(k, day))
         }
+        if (dates.size == 1) return ComplicationDataTimeline(entryFor(minute0), emptyList())
+        // next 90 minutes, one entry per minute (the service is asked again every hour)
+        val entries = (1L..90L).map { m ->
+            val start = (minute0 + m) * 60
+            TimelineEntry(TimeInterval(Instant.ofEpochSecond(start), Instant.ofEpochSecond(start + 60)), entryFor(minute0 + m))
+        }
+        return ComplicationDataTimeline(entryFor(minute0), entries)
+    }
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? =
         when (type) {
-            ComplicationType.SHORT_TEXT -> hajjDays(148)
+            ComplicationType.SHORT_TEXT -> countdown(KeyDates.ALL.first { it.id == "arafah" }, 148)
             ComplicationType.LONG_TEXT -> ticker(148, 1448)
             else -> null
         }
 
-    // "148D" with the Mount Arafah icon (monochrome; the watch face tints it)
-    private fun hajjDays(days: Int): ShortTextComplicationData =
-        ShortTextComplicationData.Builder(text("${days}D"), text("$days days to Hajj"))
-            .setMonochromaticImage(MonochromaticImage.Builder(Icon.createWithResource(this, R.drawable.ic_arafah)).build())
+    // "148D" with the date's icon (monochrome; the watch face tints it)
+    private fun countdown(k: KeyDates.KeyDate, days: Int): ShortTextComplicationData =
+        ShortTextComplicationData.Builder(text("${days}D"), text("$days days to ${k.name}"))
+            .setMonochromaticImage(MonochromaticImage.Builder(Icon.createWithResource(this, k.icon)).build())
             .build()
 
     // Watch-face marquee: one looping string, e.g. "147 HARI LAGI  -  9 ZULHIJJAH 1448  -  "

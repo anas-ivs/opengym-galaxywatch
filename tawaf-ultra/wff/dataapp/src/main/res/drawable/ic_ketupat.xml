@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hari Raya Aidilfitri: ketupat (woven diamond, 2x2 weave cut out). Monochrome, tinted by the watch face. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M12,2.5 L20.5,11 L12,19.5 L3.5,11 Z M12,4.9 L14.1,7.0 L12,9.1 L9.9,7.0 Z M16.0,8.9 L18.1,11 L16.0,13.1 L13.9,11 Z M12,12.9 L14.1,15.0 L12,17.1 L9.9,15.0 Z M8.0,8.9 L10.1,11 L8.0,13.1 L5.9,11 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M11.3,19.2 L12.7,19.2 L13.4,22.5 L10.6,22.5 Z" />
+</vector>

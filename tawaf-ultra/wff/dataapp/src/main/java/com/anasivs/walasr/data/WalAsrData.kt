@@ -86,6 +86,8 @@ object WalAsrData {
         return hijri(from.plusDays(maxOf(d, 0).toLong())).get(IslamicCalendar.YEAR)
     }
 
+    fun hijriOf(date: LocalDate): IslamicCalendar = hijri(date)
+
     fun hhmm(minutes: Int): String = "%02d:%02d".format((minutes / 60) % 24, minutes % 60)
 
     /** Ask the system to re-read every Wal-Asr complication (after the zone or location changes). */

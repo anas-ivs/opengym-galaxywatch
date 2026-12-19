@@ -183,16 +183,18 @@ w(f'<ComplicationSlot {a(slotId=4, name="prayer_dial", displayName="prayer_dial"
 
 # Info pill under the HR window (drawn in the overlay: x 314..402, y 191..215). Right edge = HR window's right edge (402);
 # gap above = the gap between the battery plate and the HR window (8 px).
-# Any SHORT_TEXT provider: its monochrome icon (tinted gold), then its text 4 px after it; the pair is centred for a 4-char value.
+# Any SHORT_TEXT provider: its monochrome icon (tinted gold), then its text 4 px after it; the pair stays centred for any length.
 # Default: Wal-Asr Data -> Days to Hajj ("148D" with the Mount Arafah icon), refreshed hourly.
 PX0, PY0, PW, PH = 314, 191, 88, 24
 w(f'<ComplicationSlot {a(slotId=6, name="info_pill", displayName="info_pill", supportedTypes="SHORT_TEXT EMPTY", x=PX0, y=PY0, width=PW, height=PH, isCustomizable="TRUE")}>'
   f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.HajjCountdownService", primaryProviderType="SHORT_TEXT")}/>'
   f'<BoundingBox {a(x=0, y=0, width=PW, height=PH)}/>'
   f'<Complication type="SHORT_TEXT">'
+  # the icon + text pair is laid out for a 4-char value; shift it by half a character per missing/extra char so it stays centred
+  f'<Group {a(name="pill_row", x=0, y=0, width=PW, height=PH)}><Transform {a(target="x", value="(4 - textLength([COMPLICATION.TEXT])) * 4.9")}/>'
   f'<PartImage {a(x=15, y=4, width=16, height=16, tintColor="#D9A441")}><Image {a(resource="[COMPLICATION.MONOCHROMATIC_IMAGE]")}/></PartImage>'
   f'<PartText {a(x=34, y=0, width=PW - 36, height=PH)}><Text {a(align="START")}>'
-  f'<Font {a(family="dseg14", size=12, color="#D9A441")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font></Text></PartText>'
+  f'<Font {a(family="dseg14", size=12, color="#D9A441")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font></Text></PartText></Group>'
   f'</Complication><Complication type="EMPTY"/></ComplicationSlot>')
 
 

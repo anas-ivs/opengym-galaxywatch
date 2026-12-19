@@ -3,6 +3,6 @@
     <string name="app_name">Wal-Asr Data</string>
     <string name="hijri_label">Hijri date</string>
     <string name="prayer_label">Next prayer (JAKIM)</string>
-    <string name="hajj_label">Days to Hajj</string>
+    <string name="hajj_label">Key date countdown</string>
     <string name="qibla_label">Qibla bearing</string>
 </resources>
