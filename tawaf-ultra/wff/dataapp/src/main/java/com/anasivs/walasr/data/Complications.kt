@@ -2,6 +2,9 @@ package com.anasivs.walasr.data
 
 import androidx.wear.watchface.complications.data.ComplicationData
 import androidx.wear.watchface.complications.data.ComplicationType
+import androidx.wear.watchface.complications.data.CountDownTimeReference
+import androidx.wear.watchface.complications.data.TimeDifferenceComplicationText
+import androidx.wear.watchface.complications.data.TimeDifferenceStyle
 import androidx.wear.watchface.complications.data.LongTextComplicationData
 import androidx.wear.watchface.complications.data.PlainComplicationText
 import androidx.wear.watchface.complications.data.ShortTextComplicationData
@@ -50,16 +53,24 @@ class NextPrayerService : SuspendingTimelineComplicationDataSourceService() {
         }
         val now = Instant.now()
         val upcoming = events.filter { it.first.isAfter(now) }
-        val default = shortText(upcoming.first().second, "Next prayer")
+        val default = prayerText(upcoming.first().second, upcoming.first().first)
         // entry i is shown from the previous prayer until prayer i
         val entries = upcoming.zipWithNext().map { (prev, next) ->
-            TimelineEntry(TimeInterval(prev.first, next.first), shortText(next.second, "Next prayer"))
+            TimelineEntry(TimeInterval(prev.first, next.first), prayerText(next.second, next.first))
         }
         return ComplicationDataTimeline(default, entries)
     }
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? =
-        if (type == ComplicationType.SHORT_TEXT) shortText("ASR 15:35", "Next prayer") else null
+        if (type == ComplicationType.SHORT_TEXT) prayerText("ASR 16:36", Instant.now().plusSeconds(4320)) else null
+
+    // TEXT "ASR 16:36"; TITLE is a live countdown "IN 1h 12m" (the watch face alternates the two)
+    private fun prayerText(label: String, at: Instant): ShortTextComplicationData =
+        ShortTextComplicationData.Builder(text(label), text("Next prayer $label"))
+            .setTitle(
+                TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.SHORT_DUAL_UNIT, CountDownTimeReference(at))
+                    .setText("IN ^1").setDisplayAsNow(true).build()
+            ).build()
 }
 
 /** "148D" — days to the next Day of Arafah (9 Dhul Hijjah, Umm al-Qura). */

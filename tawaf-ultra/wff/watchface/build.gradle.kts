@@ -13,8 +13,8 @@ android {
         // WFF v2 needs Wear OS 5 (API 34); the manifest declares format version 2.
         minSdk = 34
         targetSdk = 36
-        versionCode = 8
-        versionName = "0.2.5"
+        versionCode = 9
+        versionName = "0.2.6"
     }
 
     buildTypes {
