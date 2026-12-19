@@ -66,21 +66,80 @@ class MainActivity : Activity() {
         body.addView(button("Countdowns") { chooseCountdowns() })
     }
 
-    /** Tick the key dates the watch face's pill rotates through (one per minute). */
+    private fun tinted(res: Int) = getDrawable(res)?.mutate()?.apply { setTint(Color.rgb(217, 164, 65)) }
+
+    /** Tick the countdowns the watch face's pill rotates through (one per minute). */
     private fun chooseCountdowns() {
         body.removeAllViews()
         body.addView(label("Countdowns", 15f, bold = true))
-        body.addView(label("The pill shows one per minute", 11f, Color.GRAY))
+        body.addView(label("The pill shows one per minute. - before, + after.", 11f, Color.GRAY))
         for (k in KeyDates.ALL) {
             body.addView(CheckBox(this).apply {
-                text = "${k.name} · ${KeyDates.daysTo(k)}d"; setTextColor(Color.WHITE)
-                setCompoundDrawablesRelativeWithIntrinsicBounds(getDrawable(k.icon)?.mutate()?.apply { setTint(Color.rgb(217, 164, 65)) }, null, null, null)
-                compoundDrawablePadding = 8
-                isChecked = KeyDates.isSelected(this@MainActivity, k)
-                setOnCheckedChangeListener { _, _ -> KeyDates.toggle(this@MainActivity, k) }
+                text = "${k.name}  ${KeyDates.label(KeyDates.signedDays(k))}"; setTextColor(Color.WHITE)
+                setCompoundDrawablesRelativeWithIntrinsicBounds(tinted(k.icon), null, null, null); compoundDrawablePadding = 8
+                isChecked = KeyDates.isSelected(this@MainActivity, k.id)
+                setOnCheckedChangeListener { _, _ -> KeyDates.toggle(this@MainActivity, k.id) }
             })
         }
+        val e = KeyDates.custom(this)
+        if (e != null) {
+            val days = java.time.temporal.ChronoUnit.DAYS.between(e.date, WalAsrData.today()).toInt()
+            body.addView(CheckBox(this).apply {
+                text = "${e.name}  ${KeyDates.label(days)}"; setTextColor(Color.WHITE)
+                setCompoundDrawablesRelativeWithIntrinsicBounds(tinted(e.icon), null, null, null); compoundDrawablePadding = 8
+                isChecked = KeyDates.isSelected(this@MainActivity, KeyDates.CUSTOM_ID)
+                setOnCheckedChangeListener { _, _ -> KeyDates.toggle(this@MainActivity, KeyDates.CUSTOM_ID) }
+            })
+        }
+        body.addView(button(if (e == null) "Add custom event" else "Edit custom event") { editCustom() })
         body.addView(button("Done") { render() })
+    }
+
+    /** Custom event: name, date (day / month / year pickers) and one of six icons. */
+    private fun editCustom() {
+        body.removeAllViews()
+        val cur = KeyDates.custom(this) ?: KeyDates.Custom("Flight", WalAsrData.today().plusDays(30), "flight")
+        body.addView(label("Custom event", 15f, bold = true))
+        val name = android.widget.EditText(this).apply {
+            setText(cur.name); setTextColor(Color.WHITE); setSingleLine(); gravity = Gravity.CENTER
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+        }
+        body.addView(name)
+        fun picker(min: Int, max: Int, v: Int) = android.widget.NumberPicker(this).apply {
+            minValue = min; maxValue = max; value = v; wrapSelectorWheel = true
+        }
+        val year0 = WalAsrData.today().year
+        val d = picker(1, 31, cur.date.dayOfMonth)
+        val m = picker(1, 12, cur.date.monthValue).apply {
+            displayedValues = arrayOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+        }
+        val y = picker(year0 - 1, year0 + 5, cur.date.year.coerceIn(year0 - 1, year0 + 5)).apply { wrapSelectorWheel = false }
+        body.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER
+            addView(d); addView(m); addView(y)
+        })
+        var iconKey = cur.iconKey
+        val icons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
+        fun drawIcons() {
+            icons.removeAllViews()
+            for ((key, res) in KeyDates.CUSTOM_ICONS) {
+                icons.addView(android.widget.ImageView(this).apply {
+                    setImageDrawable(getDrawable(res)?.mutate()?.apply {
+                        setTint(if (key == iconKey) Color.rgb(217, 164, 65) else Color.rgb(90, 92, 96))
+                    })
+                    val sz = (resources.displayMetrics.density * 26).roundToInt()
+                    layoutParams = LinearLayout.LayoutParams(sz, sz).apply { setMargins(4, 8, 4, 8) }
+                    setOnClickListener { iconKey = key; drawIcons() }
+                })
+            }
+        }
+        drawIcons(); body.addView(icons)
+        body.addView(button("Save") {
+            val date = java.time.LocalDate.of(y.value, m.value, 1).let { it.withDayOfMonth(d.value.coerceAtMost(it.lengthOfMonth())) }
+            KeyDates.setCustom(this, KeyDates.Custom(name.text.toString().ifBlank { "Event" }, date, iconKey))
+            chooseCountdowns()
+        })
+        body.addView(button("Cancel") { chooseCountdowns() })
     }
 
     private fun detect() {

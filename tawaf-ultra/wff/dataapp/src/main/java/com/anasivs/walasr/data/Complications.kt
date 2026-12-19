@@ -122,7 +122,7 @@ class HajjCountdownService : SuspendingTimelineComplicationDataSourceService() {
         fun entryFor(minute: Long): ComplicationData {
             val k = dates[(minute % dates.size).toInt()]
             val day = Instant.ofEpochSecond(minute * 60).atZone(WalAsrData.MALAYSIA).toLocalDate()
-            return countdown(k, KeyDates.daysTo(k, day))
+            return countdown(k.name, k.icon, k.days(day))
         }
         if (dates.size == 1) return ComplicationDataTimeline(entryFor(minute0), emptyList())
         // next 90 minutes, one entry per minute (the service is asked again every hour)
@@ -135,15 +135,16 @@ class HajjCountdownService : SuspendingTimelineComplicationDataSourceService() {
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? =
         when (type) {
-            ComplicationType.SHORT_TEXT -> countdown(KeyDates.ALL.first { it.id == "arafah" }, 148)
+            ComplicationType.SHORT_TEXT -> countdown("Hari Arafah", R.drawable.ic_arafah, -148)
             ComplicationType.LONG_TEXT -> ticker(148, 1448)
             else -> null
         }
 
-    // "148D" with the date's icon (monochrome; the watch face tints it)
-    private fun countdown(k: KeyDates.KeyDate, days: Int): ShortTextComplicationData =
-        ShortTextComplicationData.Builder(text("${days}D"), text("$days days to ${k.name}"))
-            .setMonochromaticImage(MonochromaticImage.Builder(Icon.createWithResource(this, k.icon)).build())
+    // "-148D" / "0D" / "+3D" with the countdown's icon (monochrome; the watch face tints it)
+    private fun countdown(name: String, icon: Int, days: Int): ShortTextComplicationData =
+        ShortTextComplicationData.Builder(text(KeyDates.label(days)),
+            text(if (days < 0) "${-days} days to $name" else if (days > 0) "$days days since $name" else "$name today"))
+            .setMonochromaticImage(MonochromaticImage.Builder(Icon.createWithResource(this, icon)).build())
             .build()
 
     // Watch-face marquee: one looping string, e.g. "147 HARI LAGI  -  9 ZULHIJJAH 1448  -  "
