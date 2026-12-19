@@ -24,13 +24,13 @@ import kotlin.math.roundToInt
 
 private fun text(s: String) = PlainComplicationText.Builder(s).build()
 
-/** Tapping any Wal-Asr complication opens the Wal-Asr Data app. */
+/** Tapping the qibla complication opens the Wal-Asr Data app (other complications ignore taps). */
 private fun Context.openApp(): PendingIntent =
     PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
 private fun Context.shortText(value: String, description: String): ShortTextComplicationData =
-    ShortTextComplicationData.Builder(text(value), text(description)).setTapAction(openApp()).build()
+    ShortTextComplicationData.Builder(text(value), text(description)).build()
 
 /** "9 RAJAB 1448" — refreshed hourly so it rolls over shortly after midnight. */
 class HijriDateService : SuspendingComplicationDataSourceService() {
@@ -91,7 +91,7 @@ class NextPrayerService : SuspendingTimelineComplicationDataSourceService() {
     // TEXT "ASR 16:36"; TITLE is a live countdown "IN 1h 12m"
     private fun prayerText(label: String, at: Instant): ShortTextComplicationData =
         ShortTextComplicationData.Builder(text(label), text("Next prayer $label"))
-            .setTitle(countdown(at, "IN ^1")).setTapAction(openApp()).build()
+            .setTitle(countdown(at, "IN ^1")).build()
 
     // Prayer-timer dial: MIN/MAX = previous/next prayer as minutes after local midnight
     // (MAX gets +1440 when the interval crosses midnight); the watch face computes the needle live.
@@ -99,7 +99,7 @@ class NextPrayerService : SuspendingTimelineComplicationDataSourceService() {
         val min = prev.minuteOfDay.toFloat()
         val max = (if (next.minuteOfDay > prev.minuteOfDay) next.minuteOfDay else next.minuteOfDay + 1440).toFloat()
         return RangedValueComplicationData.Builder(min, min, max, text("Next prayer ${next.label}"))
-            .setText(text(next.label)).setTitle(countdown(next.at, "^1")).setTapAction(openApp()).build()
+            .setText(text(next.label)).setTitle(countdown(next.at, "^1")).build()
     }
 }
 
@@ -122,7 +122,7 @@ class HajjCountdownService : SuspendingComplicationDataSourceService() {
     // Watch-face marquee: one looping string, e.g. "147 HARI LAGI  -  9 ZULHIJJAH 1448  -  "
     private fun ticker(days: Int, year: Int): LongTextComplicationData =
         LongTextComplicationData.Builder(text("$days HARI LAGI  -  9 ZULHIJJAH $year  -  "), text("$days days to Hajj"))
-            .setTitle(text("9 ZULHIJJAH $year")).setTapAction(openApp()).build()
+            .setTitle(text("9 ZULHIJJAH $year")).build()
 }
 
 /** "293°" — qibla bearing from the last detected position (true north). */
