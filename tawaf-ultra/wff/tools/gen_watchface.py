@@ -109,7 +109,7 @@ w('</Condition>')
 
 #    moon phase in the lamp socket (MOON_PHASE_TYPE 0-7)
 ms = 26
-mx, my = P(765) - ms / 2, P(470) - ms / 2
+mx, my = P(765) - ms / 2, P(470) - ms / 2 + 1.5   # lamp centre measured at (175.3, 103.3)
 w('<Condition><Expressions>')
 for t in range(8):
     w(f'<Expression name="moon{t}"><![CDATA[[MOON_PHASE_TYPE] == {t}]]></Expression>')
@@ -119,24 +119,25 @@ for t in range(8):
 w('</Condition>')
 
 #    date and month bubbles
-w(text_box('date', P(565) - Z(20), P(682) - Z(11), Z(40), Z(22), 'chakra_bold', Z(17), '#F4F5F6', '[DAY]'))
+w(text_box('date', P(565) - Z(20), P(682) - Z(11) - 2, Z(40), Z(22), 'chakra_bold', Z(17), '#F4F5F6', '[DAY]'))
 w(text_box('month', P(390) - Z(20), P(862) - Z(10), Z(40), Z(20), 'chakra_bold', Z(15), '#F4F5F6', '[MONTH]'))
 
 #    steps (7-segment, right aligned over the printed unlit 88888)
-w(text_box('steps', P(1290) - Z(140), P(420) - Z(24.5) - 3, Z(140), Z(30), 'dseg7', Z(23.3), '#F1F2F4', '[STEP_COUNT]', 'END'))
+w(text_box('steps', P(1290) - Z(140) + 5, P(420) - Z(24.5) - 2, Z(140), Z(30), 'dseg7', Z(23.3), '#F1F2F4', '[STEP_COUNT]', 'END'))
 
 #    battery: 3 lit bars and percentage
 for i, limit in enumerate((0, 33, 66)):
     w(f'<Group {a(name=f"batt_bar_{i}", x=0, y=0, width=N, height=N)}>'
       f'<Transform {a(target="alpha", value=f"[BATTERY_PERCENT] > {limit} ? 255 : 0")}/>'
-      f'<Variant {a(mode="AMBIENT", target="alpha", value=0)}/>{image(f"batt_bar_{i}", x=10)}</Group>')
-w(text_box('battery', P(1330) - Z(60) + 30, P(578) - Z(23) - 2, Z(60), Z(28), 'dseg7', Z(22.4), '#F1F2F4', '[BATTERY_PERCENT]', 'END'))
+      f'<Variant {a(mode="AMBIENT", target="alpha", value=0)}/>{image(f"batt_bar_{i}", x=11, y=-1)}</Group>')
+w(text_box('battery', P(1330) - Z(60) + 26, P(578) - Z(23) - 1, Z(60), Z(28), 'dseg7', Z(22.4), '#F1F2F4', '[BATTERY_PERCENT]', 'END'))
 
 #    LCD panel drawn again above the mataf and pilgrim rings
 w(image('lcd_panel'))
 
 #    LCD: AM/PM label and 12-hour time
-w(text_box('ampm', P(450) - Z(20), P(1020) - Z(12.5), Z(40), Z(16), 'chakra_bold', Z(10.7), '#9A9DA3', '[AMPM_STRING]'))
+w(text_box('ampm', 82.3 - Z(20), P(1020) - Z(12.5),   # same column as M / 12 (bubble centre x 82.3)
+           Z(40), Z(16), 'chakra_bold', Z(10.7), '#9A9DA3', '[AMPM_STRING]'))
 lcd_left = N / 2 + (60 - N / 2) * S
 lcd_w = P(720) - lcd_left
 # time 10% larger than the mockup and 5 px further left; unlit 88:88 drawn here (same box) so it lines up
@@ -221,10 +222,14 @@ w(short_text_slot(0, 'hijri_date', HIJRI_CX - 54, HIJRI_CY - 13, 108, 26, 'dseg1
 pw, ph = Z(C(410)), Z(C(76))
 rx, ry = P(1240), P(678)
 # Red window: heart rate, fixed (prayer times live in the info area above)
-w(f'<Group {a(name="hr", x=rx, y=ry, width=pw, height=ph)}>'
-  + image('heart_icon', Z(28), (ph - Z(15)) / 2, Z(15), Z(15))
-  + f'<PartText {a(x=Z(26), y=0, width=pw - Z(34), height=ph)}><Text {a(align="END")}>'
-  f'<Font {a(family="dseg7", size=Z(16), color=RED)}><Template>%s<Parameter {a(expression="round([HEART_RATE])")}/></Template></Font></Text></PartText></Group>')
+# HR window interior measured x 281..398, y 143..177 (centre 339.5, 160): heart + unlit 888 + live digits centred as one group
+HR_SIZE = Z(16)
+hr_box_r, hr_cy = 371, 160
+w(image('heart_icon', 310, hr_cy - 8, 16, 16))
+w(f'<PartText {a(x=hr_box_r - 60, y=hr_cy - 10, width=60, height=20)}><Text {a(align="END")}>'
+  f'<Font {a(family="dseg7", size=HR_SIZE, color="#3A1414")}>888</Font></Text></PartText>')
+w(f'<PartText {a(x=hr_box_r - 60, y=hr_cy - 10, width=60, height=20)}><Text {a(align="END")}>'
+  f'<Font {a(family="dseg7", size=HR_SIZE, color=RED)}><Template>%s<Parameter {a(expression="round([HEART_RATE])")}/></Template></Font></Text></PartText>')
 
 
 

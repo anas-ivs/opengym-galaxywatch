@@ -42,6 +42,16 @@ def build(src, dst):
         ba[..., ch] = np.where(glass, np.clip(g + ch * 1.2, 6, 30), ba[..., ch])
         ba[..., ch] = np.where(div, 58, ba[..., ch])
     out = Image.fromarray(ba.astype('uint8')); lcd_src = out.copy()
+    # D/M labels removed from the art (redrawn in the overlay, centred above their bubbles): inpaint the glyph pixels
+    import cv2
+    arr = np.array(out.convert('RGB'))
+    mask = np.zeros(arr.shape[:2], np.uint8)
+    for x0, y0, x1, y1 in ((428, 547, 474, 600), (460, 774, 510, 823)):
+        reg = arr[y0:y1, x0:x1].mean(-1)
+        mask[y0:y1, x0:x1] = (reg > np.percentile(reg, 50) + 25).astype(np.uint8) * 255
+    mask = cv2.dilate(mask, np.ones((7, 7), np.uint8))
+    arr = cv2.inpaint(arr, mask, 9, cv2.INPAINT_TELEA)
+    out = Image.fromarray(arr).convert('RGBA')
     # wordmark nudged left so it clears the lowered BATT dial
     x0, y0, x1, y1, sx = 628, 1698, 830, 1788, 30
     arr = np.array(out).astype(float); reg = arr[y0:y1, x0:x1].copy()
