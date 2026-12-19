@@ -78,9 +78,9 @@ class HajjCountdownService : SuspendingComplicationDataSourceService() {
             else -> null
         }
 
-    // Watch-face ticker: TEXT and TITLE alternate, e.g. "147 HARI LAGI" / "9 ZULHIJJAH 1448"
+    // Watch-face marquee: one looping string, e.g. "147 HARI LAGI  -  9 ZULHIJJAH 1448  -  "
     private fun ticker(days: Int, year: Int): LongTextComplicationData =
-        LongTextComplicationData.Builder(text("$days HARI LAGI"), text("$days days to Hajj"))
+        LongTextComplicationData.Builder(text("$days HARI LAGI  -  9 ZULHIJJAH $year  -  "), text("$days days to Hajj"))
             .setTitle(text("9 ZULHIJJAH $year")).build()
 }
 
