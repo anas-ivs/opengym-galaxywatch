@@ -146,9 +146,11 @@ nb = 100   # needle_batt.png is 100 x 100, pivot at its centre
 w(rotor('batt_needle', '135 - 2.7 * [BATTERY_PERCENT]', image('needle_batt', 0, 0, nb, nb), x=P(966) - nb / 2, y=P(1470) - nb / 2, wd=nb, ht=nb))
 
 #    complication slots for our own data app (later): Hijri date on the LCD's second row, next prayer in the red window
-def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_template=None, empty_params=()):
+def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_template=None, empty_params=(), empty_xml=None):
     # The EMPTY state can show fallback content until a provider is chosen.
-    if empty_template:
+    if empty_xml:
+        empty = f'<Complication type="EMPTY">{empty_xml}</Complication>'
+    elif empty_template:
         params = ''.join(f'<Parameter {a(expression=e)}/>' for e in empty_params)
         empty = (f'<Complication type="EMPTY"><PartText {a(x=0, y=0, width=wd, height=ht)}><Text {a(align=align)}>'
                  f'<Font {a(family=family, size=size, color=color)}><Template>{empty_template}{params}</Template></Font></Text></PartText></Complication>')
@@ -163,11 +165,15 @@ def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_
 
 
 # LCD second row: today's date (DD.MM.YYYY) until a Hijri-date provider is set for this slot
-w(short_text_slot(0, 'hijri_date', lcd_left, P(1334) - Z(15), P(728) - lcd_left, Z(16), 'dseg14', Z(9.5), '#141516', 'END',
+w(short_text_slot(0, 'hijri_date', lcd_left, P(1334) - Z(17.5), P(728) - lcd_left, Z(19), 'dseg14', Z(12.5), '#141516', 'END',
                   empty_template='%s.%s.%s', empty_params=('[DAY_Z]', '[MONTH_Z]', '[YEAR]')))
 # Red window: next prayer from our data app later; until then (empty slot) it shows heart rate
-w(short_text_slot(1, 'next_prayer', P(1240), P(678), Z(C(410)), Z(C(76)), 'dseg14', Z(12), RED, 'CENTER',
-                  empty_template='HR %s', empty_params=('round([HEART_RATE])',)))
+pw, ph = Z(C(410)), Z(C(76))
+hr_xml = (f'<PartText {a(x=Z(5), y=0, width=Z(22), height=ph)}><Text {a(align="START")}>'
+          f'<Font {a(family="chakra_bold", size=Z(11), color=RED)}>HR</Font></Text></PartText>'
+          f'<PartText {a(x=Z(26), y=0, width=pw - Z(34), height=ph)}><Text {a(align="END")}>'
+          f'<Font {a(family="dseg7", size=Z(16), color=RED)}><Template>%s<Parameter {a(expression="round([HEART_RATE])")}/></Template></Font></Text></PartText>')
+w(short_text_slot(1, 'next_prayer', P(1240), P(678), pw, ph, 'dseg14', Z(15), RED, 'CENTER', empty_xml=hr_xml))
 
 # 5. hands: counter-clockwise on the mirrored base, clockwise on the standard base
 w('<ListConfiguration id="direction">')
