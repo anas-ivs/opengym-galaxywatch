@@ -189,9 +189,9 @@ w(f'<ComplicationSlot {a(slotId=6, name="info_pill", displayName="info_pill", su
   f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.HajjCountdownService", primaryProviderType="SHORT_TEXT")}/>'
   f'<BoundingBox {a(x=0, y=0, width=PW, height=PH)}/>'
   f'<Complication type="SHORT_TEXT">'
-  f'<PartImage {a(x=18, y=4, width=16, height=16, tintColor="#D9A441")}><Image {a(resource="[COMPLICATION.MONOCHROMATIC_IMAGE]")}/></PartImage>'
-  f'<PartText {a(x=37, y=0, width=PW - 40, height=PH)}><Text {a(align="START")}>'
-  f'<Font {a(family="dseg14", size=10, color="#D9A441")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font></Text></PartText>'
+  f'<PartImage {a(x=15, y=4, width=16, height=16, tintColor="#D9A441")}><Image {a(resource="[COMPLICATION.MONOCHROMATIC_IMAGE]")}/></PartImage>'
+  f'<PartText {a(x=34, y=0, width=PW - 36, height=PH)}><Text {a(align="START")}>'
+  f'<Font {a(family="dseg14", size=12, color="#D9A441")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font></Text></PartText>'
   f'</Complication><Complication type="EMPTY"/></ComplicationSlot>')
 
 
@@ -205,7 +205,7 @@ w(f'<ComplicationSlot {a(slotId=5, name="qibla", displayName="qibla", supportedT
   # void above the steps panel (y 39..55): Kaaba icon then the bearing, one straight row centred on x 225
   + image('kaaba_icon')
   + f'<PartText {a(x=QB_X, y=QB_Y, width=40, height=16)}><Text {a(align="START")}>'
-  f'<Font {a(family="chakra_bold", size=11, color="#D9A441")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font>'
+  f'<Font {a(family="chakra_bold", size=12, color="#D9A441")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font>'
   f'</Text></PartText>'
   f'</Complication>'
   f'<Complication type="EMPTY"/></ComplicationSlot>')
