@@ -123,14 +123,14 @@ w(text_box('date', P(565) - Z(20), P(682) - Z(11), Z(40), Z(22), 'chakra_bold', 
 w(text_box('month', P(390) - Z(20), P(862) - Z(10), Z(40), Z(20), 'chakra_bold', Z(15), '#F4F5F6', '[MONTH]'))
 
 #    steps (7-segment, right aligned over the printed unlit 88888)
-w(text_box('steps', P(1290) - Z(140), P(420) - Z(24.5), Z(140), Z(30), 'dseg7', Z(23.3), '#F1F2F4', '[STEP_COUNT]', 'END'))
+w(text_box('steps', P(1290) - Z(140), P(420) - Z(24.5) - 3, Z(140), Z(30), 'dseg7', Z(23.3), '#F1F2F4', '[STEP_COUNT]', 'END'))
 
 #    battery: 3 lit bars and percentage
 for i, limit in enumerate((0, 33, 66)):
     w(f'<Group {a(name=f"batt_bar_{i}", x=0, y=0, width=N, height=N)}>'
       f'<Transform {a(target="alpha", value=f"[BATTERY_PERCENT] > {limit} ? 255 : 0")}/>'
       f'<Variant {a(mode="AMBIENT", target="alpha", value=0)}/>{image(f"batt_bar_{i}", x=10)}</Group>')
-w(text_box('battery', P(1330) - Z(60) + 30, P(578) - Z(23), Z(60), Z(28), 'dseg7', Z(22.4), '#F1F2F4', '[BATTERY_PERCENT]', 'END'))
+w(text_box('battery', P(1330) - Z(60) + 30, P(578) - Z(23) - 2, Z(60), Z(28), 'dseg7', Z(22.4), '#F1F2F4', '[BATTERY_PERCENT]', 'END'))
 
 #    LCD panel drawn again above the mataf and pilgrim rings
 w(image('lcd_panel'))
@@ -141,14 +141,20 @@ lcd_left = N / 2 + (60 - N / 2) * S
 lcd_w = P(720) - lcd_left
 # time 10% larger than the mockup and 5 px further left; unlit 88:88 drawn here (same box) so it lines up
 lcd_size, lcd_h, lcd_shift = Z(26.1) * 1.1, Z(34) * 1.1, 5
-lcd_y = P(1232) - Z(27.5) + Z(17) - lcd_h / 2
+# LCD glass (measured on the base): x 50..174, time row centre y 277, Hijri row centre y 312
+# measured row by row on the raw base (the glass's left edge slants with the dial curve):
+# time row glass x 48.4..174.2 (centre 111.3), y 252.9..300.8; date row glass x 62.6..174.1 (centre 118.3), y 301.5..323.2
+TIME_CX, TIME_CY, HIJRI_CX, HIJRI_CY = 111.3, 276.9, 118.3, 312.3
+GLASS_W = 124
+GLASS_X = TIME_CX - GLASS_W / 2
+lcd_y = TIME_CY - lcd_h / 2
 BOLD = [(0, 0), (1, 0), (0, 1), (1, 1)]   # DSEG7 Bold is the heaviest cut; layering adds ~1 px stroke
 for dx, dy in BOLD:
-    w(f'<PartText {a(x=lcd_left - lcd_shift - 1 + dx, y=lcd_y + dy, width=lcd_w, height=lcd_h)}><Text {a(align="END")}>'
+    w(f'<PartText {a(x=GLASS_X - 1 + dx, y=lcd_y + dy, width=GLASS_W, height=lcd_h)}><Text {a(align="CENTER")}>'
       f'<Font {a(family="dseg7", size=lcd_size, color="#1E2023")}>88:88</Font></Text></PartText>')
 for dx, dy in BOLD:
-    w(f'<DigitalClock {a(x=lcd_left - lcd_shift - 1 + dx, y=lcd_y + dy, width=lcd_w, height=lcd_h)}>'
-      f'<TimeText {a(x=0, y=0, width=lcd_w, height=lcd_h, format="hh:mm", hourFormat="12", align="END")}>'
+    w(f'<DigitalClock {a(x=GLASS_X - 1 + dx, y=lcd_y + dy, width=GLASS_W, height=lcd_h)}>'
+      f'<TimeText {a(x=0, y=0, width=GLASS_W, height=lcd_h, format="hh:mm", hourFormat="12", align="CENTER")}>'
       f'<Font {a(family="dseg7", size=lcd_size, color="#F4F5F6")}/></TimeText></DigitalClock>')
 
 #    goal needle (step percent over the 96-144 degree scale) and battery needle
@@ -161,15 +167,33 @@ dx0, dy0 = P(966) - nb / 2, P(1470) - nb / 2 + 10
 now_m = '([HOUR_0_23] * 60 + [MINUTE] + [SECOND] / 60)'
 mn, mx = '[COMPLICATION.RANGED_VALUE_MIN]', '[COMPLICATION.RANGED_VALUE_MAX]'
 frac = f'clamp((({now_m} < {mn} ? {now_m} + 1440 : {now_m}) - {mn}) / ({mx} - {mn}), 0, 1)'
-dial = (rotor('prayer_needle', f'135 - 270 * {frac}', image('needle_batt', 0, 0, nb, nb), wd=nb, ht=nb)
-        + f'<PartText {a(x=12, y=23, width=nb - 24, height=14)}><Text {a(align="CENTER")}>'
-        f'<Font {a(family="dseg14", size=9, color="#F1F2F4")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font></Text></PartText>'
-        f'<PartText {a(x=20, y=72, width=nb - 40, height=14)}><Text {a(align="CENTER")}>'
-        f'<Font {a(family="dseg14", size=8, color=RED)}><Template>%s<Parameter {a(expression="[COMPLICATION.TITLE]")}/></Template></Font></Text></PartText>')
+dial = (rotor('prayer_needle', f'360 * {frac}', image('needle_tip', 0, 0, nb, nb), wd=nb, ht=nb)
+        # TEXT is "ASR 16:36": prayer name (chars 0-2) on row 1, time (chars 4-8) on row 2
+        + f'<PartText {a(x=22, y=29, width=nb - 44, height=14)}><Text {a(align="CENTER")}>'
+        f'<Font {a(family="chakra_bold", size=11, color="#9A9DA3")}><Template>%s<Parameter {a(expression="subText([COMPLICATION.TEXT], 0, 3)")}/></Template></Font></Text></PartText>'
+        f'<PartText {a(x=22, y=41, width=nb - 44, height=18)}><Text {a(align="CENTER")}>'
+        f'<Font {a(family="chakra_bold", size=15, color="#F1F2F4")}><Template>%s<Parameter {a(expression="subText([COMPLICATION.TEXT], 4, 9)")}/></Template></Font></Text></PartText>'
+        f'<PartText {a(x=22, y=59, width=nb - 44, height=12)}><Text {a(align="CENTER")}>'
+        f'<Font {a(family="chakra_bold", size=9, color=RED)}><Template>%s<Parameter {a(expression="[COMPLICATION.TITLE]")}/></Template></Font></Text></PartText>')
 w(f'<ComplicationSlot {a(slotId=4, name="prayer_dial", displayName="prayer_dial", supportedTypes="RANGED_VALUE EMPTY", x=dx0, y=dy0, width=nb, height=nb, isCustomizable="TRUE")}>'
   f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.NextPrayerService", primaryProviderType="RANGED_VALUE")}/>'
   f'<BoundingBox {a(x=8, y=8, width=nb - 16, height=nb - 16)}/>'
   f'<Complication type="RANGED_VALUE">{dial}</Complication><Complication type="EMPTY"/></ComplicationSlot>')
+
+QB_X, QB_Y = 222, 39   # bearing text box (measured so the icon + "293°" row is centred in the void)
+# Qibla marker: gold triangle on the minute track at the qibla bearing (degrees clockwise from true north),
+# from the data app as RANGED_VALUE 0..360. Hold the watch with 12 o'clock pointing north to read it.
+w(f'<ComplicationSlot {a(slotId=5, name="qibla", displayName="qibla", supportedTypes="RANGED_VALUE EMPTY", x=0, y=0, width=N, height=N, isCustomizable="TRUE")}>'
+  f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.QiblaService", primaryProviderType="RANGED_VALUE")}/>'
+  f'<BoundingBox {a(x=195, y=34, width=60, height=18)}/>'
+  f'<Complication type="RANGED_VALUE">{rotor("qibla_marker", "[COMPLICATION.RANGED_VALUE_VALUE]", image("qibla_marker"))}'
+  # void above the steps panel (y 39..55): Kaaba icon then the bearing, one straight row centred on x 225
+  + image('kaaba_icon')
+  + f'<PartText {a(x=QB_X, y=QB_Y, width=40, height=16)}><Text {a(align="START")}>'
+  f'<Font {a(family="chakra_bold", size=11, color="#D9A441")}><Template>%s<Parameter {a(expression="[COMPLICATION.TEXT]")}/></Template></Font>'
+  f'</Text></PartText>'
+  f'</Complication>'
+  f'<Complication type="EMPTY"/></ComplicationSlot>')
 
 #    complication slots for our own data app (later): Hijri date on the LCD's second row, next prayer in the red window
 def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_template=None, empty_params=(), empty_xml=None):
@@ -191,7 +215,7 @@ def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_
 
 
 # LCD second row: today's date (DD.MM.YYYY) until a Hijri-date provider is set for this slot
-w(short_text_slot(0, 'hijri_date', lcd_left - lcd_shift, P(1334) - Z(17.5), lcd_w, Z(19) + 6, 'dseg14', 12.5, '#C9CCD1', 'END',
+w(short_text_slot(0, 'hijri_date', HIJRI_CX - 54, HIJRI_CY - 13, 108, 26, 'dseg14', 12.5, '#C9CCD1', 'CENTER',
                   empty_template='%s.%s.%s', empty_params=('[DAY_Z]', '[MONTH_Z]', '[YEAR]')))
 # Red window: next prayer from our data app later; until then (empty slot) it shows heart rate
 pw, ph = Z(C(410)), Z(C(76))
@@ -203,30 +227,6 @@ w(f'<Group {a(name="hr", x=rx, y=ry, width=pw, height=ph)}>'
   f'<Font {a(family="dseg7", size=Z(16), color=RED)}><Template>%s<Parameter {a(expression="round([HEART_RATE])")}/></Template></Font></Text></PartText></Group>')
 
 
-# Hajj ticker: scrolling marquee on the curved strip above the steps, centred on 12 o'clock.
-# The data app's LONG_TEXT is one looping string; each slot shows one character (subText) at an angle
-# that slides counter-clockwise, and fades out at the window edges.
-TK_HALF, TK_PITCH, TK_SPEED, TK_R = 15, 2.4, 2.5, 185    # window +/-15 deg, deg per char, chars/s, circle radius
-TK_SLOTS = int(2 * TK_HALF / TK_PITCH) + 2
-pos = f'(([MINUTE] * 60 + [SECOND_MILLISECOND]) * {TK_SPEED})'
-txt = '[COMPLICATION.TEXT]'
-ticker = ''
-for k in range(TK_SLOTS):
-    c = f'({-TK_HALF - TK_PITCH / 2} + ({k} - fract({pos})) * {TK_PITCH})'
-    idx = f'((floor({pos}) + {k}) % textLength({txt}))'
-    ticker += (f'<Group {a(name=f"tk{k}", x=0, y=0, width=N, height=N)}>'
-               f'<Transform {a(target="alpha", value=f"255 * clamp(({TK_HALF} - abs({c})) / 3, 0, 1)")}/>'
-               f'<PartText {a(x=0, y=0, width=N, height=N)}>'
-               f'<TextCircular {a(centerX=N / 2, centerY=N / 2, width=2 * TK_R, height=2 * TK_R, startAngle=0, endAngle=4, direction="CLOCKWISE", align="CENTER")}>'
-               f'<Transform {a(target="startAngle", value=f"{c} - 2")}/><Transform {a(target="endAngle", value=f"{c} + 2")}/>'
-               f'<Font {a(family="dseg14", size=9, color=RED)}><Template>%s<Parameter {a(expression=f"subText({txt}, {idx}, {idx} + 1)")}/></Template></Font>'
-               f'</TextCircular></PartText></Group>')
-w(f'<ComplicationSlot {a(slotId=2, name="hajj_ticker", displayName="hajj_ticker", supportedTypes="LONG_TEXT EMPTY", x=0, y=0, width=N, height=N, isCustomizable="TRUE")}>'
-  f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.HajjCountdownService", primaryProviderType="LONG_TEXT")}/>'
-  f'<BoundingBox {a(x=175, y=30, width=100, height=26)}/>'
-  f'<Complication type="LONG_TEXT"><Group {a(name="ticker", x=0, y=0, width=N, height=N)}>'
-  f'<Variant {a(mode="AMBIENT", target="alpha", value=0)}/>{ticker}</Group></Complication>'
-  f'<Complication type="EMPTY"/></ComplicationSlot>')
 
 # 5. hands: counter-clockwise on the mirrored base, clockwise on the standard base
 w('<ListConfiguration id="direction">')

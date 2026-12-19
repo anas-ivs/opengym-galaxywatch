@@ -15,14 +15,22 @@ import androidx.wear.watchface.complications.datasource.ComplicationRequest
 import androidx.wear.watchface.complications.datasource.SuspendingComplicationDataSourceService
 import androidx.wear.watchface.complications.datasource.SuspendingTimelineComplicationDataSourceService
 import androidx.wear.watchface.complications.datasource.TimelineEntry
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
 import java.time.Instant
 import java.time.LocalDate
 import kotlin.math.roundToInt
 
 private fun text(s: String) = PlainComplicationText.Builder(s).build()
 
-private fun shortText(value: String, description: String): ShortTextComplicationData =
-    ShortTextComplicationData.Builder(text(value), text(description)).build()
+/** Tapping any Wal-Asr complication opens the Wal-Asr Data app. */
+private fun Context.openApp(): PendingIntent =
+    PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+private fun Context.shortText(value: String, description: String): ShortTextComplicationData =
+    ShortTextComplicationData.Builder(text(value), text(description)).setTapAction(openApp()).build()
 
 /** "9 RAJAB 1448" — refreshed hourly so it rolls over shortly after midnight. */
 class HijriDateService : SuspendingComplicationDataSourceService() {
@@ -83,7 +91,7 @@ class NextPrayerService : SuspendingTimelineComplicationDataSourceService() {
     // TEXT "ASR 16:36"; TITLE is a live countdown "IN 1h 12m"
     private fun prayerText(label: String, at: Instant): ShortTextComplicationData =
         ShortTextComplicationData.Builder(text(label), text("Next prayer $label"))
-            .setTitle(countdown(at, "IN ^1")).build()
+            .setTitle(countdown(at, "IN ^1")).setTapAction(openApp()).build()
 
     // Prayer-timer dial: MIN/MAX = previous/next prayer as minutes after local midnight
     // (MAX gets +1440 when the interval crosses midnight); the watch face computes the needle live.
@@ -91,7 +99,7 @@ class NextPrayerService : SuspendingTimelineComplicationDataSourceService() {
         val min = prev.minuteOfDay.toFloat()
         val max = (if (next.minuteOfDay > prev.minuteOfDay) next.minuteOfDay else next.minuteOfDay + 1440).toFloat()
         return RangedValueComplicationData.Builder(min, min, max, text("Next prayer ${next.label}"))
-            .setText(text(next.label)).setTitle(countdown(next.at, "^1")).build()
+            .setText(text(next.label)).setTitle(countdown(next.at, "^1")).setTapAction(openApp()).build()
     }
 }
 
@@ -114,17 +122,26 @@ class HajjCountdownService : SuspendingComplicationDataSourceService() {
     // Watch-face marquee: one looping string, e.g. "147 HARI LAGI  -  9 ZULHIJJAH 1448  -  "
     private fun ticker(days: Int, year: Int): LongTextComplicationData =
         LongTextComplicationData.Builder(text("$days HARI LAGI  -  9 ZULHIJJAH $year  -  "), text("$days days to Hajj"))
-            .setTitle(text("9 ZULHIJJAH $year")).build()
+            .setTitle(text("9 ZULHIJJAH $year")).setTapAction(openApp()).build()
 }
 
 /** "293°" — qibla bearing from the last detected position (true north). */
 class QiblaService : SuspendingComplicationDataSourceService() {
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? {
-        if (request.complicationType != ComplicationType.SHORT_TEXT) return null
         val (lat, lon) = WalAsrData.position(this)
-        return shortText("${PrayerCalc.qiblaBearing(lat, lon).roundToInt()}°", "Qibla bearing")
+        return qibla(request.complicationType, PrayerCalc.qiblaBearing(lat, lon).toFloat())
     }
 
-    override fun getPreviewData(type: ComplicationType): ComplicationData? =
-        if (type == ComplicationType.SHORT_TEXT) shortText("293°", "Qibla bearing") else null
+    override fun getPreviewData(type: ComplicationType): ComplicationData? = qibla(type, 293f)
+
+    // SHORT_TEXT "293°"; RANGED_VALUE 0..360 drives the face's qibla marker (degrees clockwise from true north)
+    private fun qibla(type: ComplicationType, bearing: Float): ComplicationData? {
+        val label = "${bearing.roundToInt()}°"
+        return when (type) {
+            ComplicationType.SHORT_TEXT -> shortText(label, "Qibla bearing")
+            ComplicationType.RANGED_VALUE -> RangedValueComplicationData.Builder(bearing, 0f, 360f, text("Qibla bearing $label"))
+                .setText(text(label)).setTapAction(openApp()).build()
+            else -> null
+        }
+    }
 }
