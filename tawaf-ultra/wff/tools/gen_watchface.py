@@ -12,8 +12,21 @@ N = 450
 K = N / 1932
 
 
-def C(v):  # composite px -> watch-face units
+# The base plates were rebuilt with a thinner numeral ring (tools/make_thin_ring.py): the inner dial
+# grew by S about the centre, so every overlay position and size is scaled by the same S.
+S = 960 / 900
+
+
+def C(v):  # composite px -> watch-face units (unscaled)
     return round(v * K, 1)
+
+
+def P(v):  # composite px position -> watch-face units on the rebuilt base (scaled about the centre)
+    return round(N / 2 + (v * K - N / 2) * S, 2)
+
+
+def Z(v):  # size in watch-face units -> scaled size
+    return round(v * S, 2)
 
 
 GEOM = {'x', 'y', 'width', 'height'}
@@ -95,39 +108,42 @@ for k in range(7):
 w('</Condition>')
 
 #    moon phase in the lamp socket (MOON_PHASE_TYPE 0-7)
-mx, my = C(765) - 12, C(470) - 12
+ms = 26
+mx, my = P(765) - ms / 2, P(470) - ms / 2
 w('<Condition><Expressions>')
 for t in range(8):
     w(f'<Expression name="moon{t}"><![CDATA[[MOON_PHASE_TYPE] == {t}]]></Expression>')
 w('</Expressions>')
 for t in range(8):
-    w(f'<Compare expression="moon{t}">{image(f"moon_{t}", mx, my, 24, 24)}</Compare>')
+    w(f'<Compare expression="moon{t}">{image(f"moon_{t}", mx, my, ms, ms)}</Compare>')
 w('</Condition>')
 
 #    date and month bubbles
-w(text_box('date', C(565) - 20, C(682) - 11, 40, 22, 'chakra_bold', 17, '#F4F5F6', '[DAY]'))
-w(text_box('month', C(390) - 20, C(862) - 10, 40, 20, 'chakra_bold', 15, '#F4F5F6', '[MONTH]'))
+w(text_box('date', P(565) - Z(20), P(682) - Z(11), Z(40), Z(22), 'chakra_bold', Z(17), '#F4F5F6', '[DAY]'))
+w(text_box('month', P(390) - Z(20), P(862) - Z(10), Z(40), Z(20), 'chakra_bold', Z(15), '#F4F5F6', '[MONTH]'))
 
 #    steps (7-segment, right aligned over the printed unlit 88888)
-w(text_box('steps', C(1290) - 140, C(420) - 24.5, 140, 30, 'dseg7', 23.3, '#F1F2F4', '[STEP_COUNT]', 'END'))
+w(text_box('steps', P(1290) - Z(140), P(420) - Z(24.5), Z(140), Z(30), 'dseg7', Z(23.3), '#F1F2F4', '[STEP_COUNT]', 'END'))
 
 #    battery: 3 lit bars and percentage
 for i, limit in enumerate((0, 33, 66)):
     w(f'<Group {a(name=f"batt_bar_{i}", x=0, y=0, width=N, height=N)}>'
       f'<Transform {a(target="alpha", value=f"[BATTERY_PERCENT] > {limit} ? 255 : 0")}/>'
       f'<Variant {a(mode="AMBIENT", target="alpha", value=0)}/>{image(f"batt_bar_{i}")}</Group>')
-w(text_box('battery', C(1330) - 60, C(578) - 23, 60, 28, 'dseg7', 22.4, '#F1F2F4', '[BATTERY_PERCENT]', 'END'))
+w(text_box('battery', P(1330) - Z(60), P(578) - Z(23), Z(60), Z(28), 'dseg7', Z(22.4), '#F1F2F4', '[BATTERY_PERCENT]', 'END'))
 
 #    LCD: AM/PM label and 12-hour time
-w(text_box('ampm', C(450) - 20, C(1020) - 12.5, 40, 16, 'chakra_bold', 10.7, '#9A9DA3', '[AMPM_STRING]'))
-w(f'<DigitalClock {a(x=60, y=round(C(1232) - 27.5, 1), width=round(C(720) - 60, 1), height=34)}>'
-  f'<TimeText {a(x=0, y=0, width=round(C(720) - 60, 1), height=34, format="hh:mm", hourFormat="12", align="END")}>'
-  f'<Font {a(family="dseg7", size=26.1, color="#111214")}/></TimeText></DigitalClock>')
+w(text_box('ampm', P(450) - Z(20), P(1020) - Z(12.5), Z(40), Z(16), 'chakra_bold', Z(10.7), '#9A9DA3', '[AMPM_STRING]'))
+lcd_left = N / 2 + (60 - N / 2) * S
+lcd_w = P(720) - lcd_left
+w(f'<DigitalClock {a(x=lcd_left, y=P(1232) - Z(27.5), width=lcd_w, height=Z(34))}>'
+  f'<TimeText {a(x=0, y=0, width=lcd_w, height=Z(34), format="hh:mm", hourFormat="12", align="END")}>'
+  f'<Font {a(family="dseg7", size=Z(26.1), color="#111214")}/></TimeText></DigitalClock>')
 
 #    goal needle (step percent over the 96-144 degree scale) and battery needle
 w(rotor('goal_needle', '96 + 0.48 * clamp([STEP_PERCENT], 0, 100)', image('needle_goal')))
-bx, by = C(966) - 47, C(1470) - 47
-w(rotor('batt_needle', '135 - 2.7 * [BATTERY_PERCENT]', image('needle_batt', 0, 0, 94, 94), x=bx, y=by, wd=94, ht=94))
+nb = 100   # needle_batt.png is 100 x 100, pivot at its centre
+w(rotor('batt_needle', '135 - 2.7 * [BATTERY_PERCENT]', image('needle_batt', 0, 0, nb, nb), x=P(966) - nb / 2, y=P(1470) - nb / 2, wd=nb, ht=nb))
 
 #    complication slots for our own data app (later): Hijri date on the LCD's second row, next prayer in the red window
 def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_template=None, empty_params=()):
@@ -147,9 +163,9 @@ def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_
 
 
 # LCD second row: today's date (DD.MM.YYYY) until a Hijri-date provider is set for this slot
-w(short_text_slot(0, 'hijri_date', 60, round(C(1334) - 15, 1), round(C(728) - 60, 1), 16, 'dseg14', 9.5, '#141516', 'END',
+w(short_text_slot(0, 'hijri_date', lcd_left, P(1334) - Z(15), P(728) - lcd_left, Z(16), 'dseg14', Z(9.5), '#141516', 'END',
                   empty_template='%s.%s.%s', empty_params=('[DAY_Z]', '[MONTH_Z]', '[YEAR]')))
-w(short_text_slot(1, 'next_prayer', C(1240), C(678), C(410), C(76), 'dseg14', 12, RED, 'CENTER'))
+w(short_text_slot(1, 'next_prayer', P(1240), P(678), Z(C(410)), Z(C(76)), 'dseg14', Z(12), RED, 'CENTER'))
 
 # 5. hands: counter-clockwise on the mirrored base, clockwise on the standard base
 w('<ListConfiguration id="direction">')
