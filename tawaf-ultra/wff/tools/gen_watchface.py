@@ -165,12 +165,11 @@ def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_
 
 
 # LCD second row: today's date (DD.MM.YYYY) until a Hijri-date provider is set for this slot
-w(short_text_slot(0, 'hijri_date', lcd_left, P(1334) - Z(17.5), P(728) - lcd_left, Z(19), 'dseg14', Z(12.5), '#141516', 'END',
+w(short_text_slot(0, 'hijri_date', lcd_left, P(1334) - Z(17.5), P(728) - lcd_left, Z(19), 'dseg14', 12.5, '#141516', 'END',
                   empty_template='%s.%s.%s', empty_params=('[DAY_Z]', '[MONTH_Z]', '[YEAR]')))
 # Red window: next prayer from our data app later; until then (empty slot) it shows heart rate
 pw, ph = Z(C(410)), Z(C(76))
-hr_xml = (f'<PartText {a(x=Z(5), y=0, width=Z(22), height=ph)}><Text {a(align="START")}>'
-          f'<Font {a(family="chakra_bold", size=Z(11), color=RED)}>HR</Font></Text></PartText>'
+hr_xml = (image('heart_icon', Z(7), (ph - Z(15)) / 2, Z(15), Z(15)) +
           f'<PartText {a(x=Z(26), y=0, width=pw - Z(34), height=ph)}><Text {a(align="END")}>'
           f'<Font {a(family="dseg7", size=Z(16), color=RED)}><Template>%s<Parameter {a(expression="round([HEART_RATE])")}/></Template></Font></Text></PartText>')
 w(short_text_slot(1, 'next_prayer', P(1240), P(678), pw, ph, 'dseg14', Z(15), RED, 'CENTER', empty_xml=hr_xml))

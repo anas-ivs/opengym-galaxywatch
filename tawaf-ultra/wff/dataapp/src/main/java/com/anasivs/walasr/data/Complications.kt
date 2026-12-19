@@ -22,10 +22,10 @@ private fun shortText(value: String, description: String): ShortTextComplication
 /** "9 RAJAB 1448" — refreshed hourly so it rolls over shortly after midnight. */
 class HijriDateService : SuspendingComplicationDataSourceService() {
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? =
-        if (request.complicationType == ComplicationType.SHORT_TEXT) shortText(WalAsrData.hijriText(), "Hijri date") else null
+        if (request.complicationType == ComplicationType.SHORT_TEXT) shortText(WalAsrData.hijriShort(), "Hijri date") else null
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? =
-        if (type == ComplicationType.SHORT_TEXT) shortText("9 RAJAB 1448", "Hijri date") else null
+        if (type == ComplicationType.SHORT_TEXT) shortText("9 REJ 1448", "Hijri date") else null
 }
 
 /**

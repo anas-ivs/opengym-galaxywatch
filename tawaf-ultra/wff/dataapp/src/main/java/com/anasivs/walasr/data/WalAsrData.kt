@@ -52,10 +52,19 @@ object WalAsrData {
         return cal
     }
 
-    /** e.g. "9 RAJAB 1448" */
+    // Short Malay month codes so the watch-face slot fits (max "29 ZHJ 1448" = 11 chars)
+    private val SHORT = arrayOf("MUH", "SAF", "RAW", "RAK", "JAW", "JAK", "REJ", "SYA", "RAM", "SYW", "ZKE", "ZHJ")
+
+    /** Full form for the app screen, e.g. "9 RAJAB 1448" */
     fun hijriText(date: LocalDate = today()): String {
         val c = hijri(date)
         return "${c.get(IslamicCalendar.DAY_OF_MONTH)} ${MONTHS[c.get(IslamicCalendar.MONTH)]} ${c.get(IslamicCalendar.YEAR)}"
+    }
+
+    /** Compact form for the complication, e.g. "9 REJ 1448" */
+    fun hijriShort(date: LocalDate = today()): String {
+        val c = hijri(date)
+        return "${c.get(IslamicCalendar.DAY_OF_MONTH)} ${SHORT[c.get(IslamicCalendar.MONTH)]} ${c.get(IslamicCalendar.YEAR)}"
     }
 
     /** Days until the next 9 Dhul Hijjah (Day of Arafah), Umm al-Qura; 0 on the day itself. */
