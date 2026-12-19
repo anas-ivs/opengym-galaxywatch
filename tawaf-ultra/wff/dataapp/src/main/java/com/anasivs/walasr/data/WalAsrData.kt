@@ -80,6 +80,12 @@ object WalAsrData {
         return -1
     }
 
+    /** Hijri year of the next 9 Dhul Hijjah, e.g. 1448 */
+    fun hajjYear(from: LocalDate = today()): Int {
+        val d = daysToHajj(from)
+        return hijri(from.plusDays(maxOf(d, 0).toLong())).get(IslamicCalendar.YEAR)
+    }
+
     fun hhmm(minutes: Int): String = "%02d:%02d".format((minutes / 60) % 24, minutes % 60)
 
     /** Ask the system to re-read every Wal-Asr complication (after the zone or location changes). */

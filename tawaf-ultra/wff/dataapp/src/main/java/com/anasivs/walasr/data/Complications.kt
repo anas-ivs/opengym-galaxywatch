@@ -2,6 +2,7 @@ package com.anasivs.walasr.data
 
 import androidx.wear.watchface.complications.data.ComplicationData
 import androidx.wear.watchface.complications.data.ComplicationType
+import androidx.wear.watchface.complications.data.LongTextComplicationData
 import androidx.wear.watchface.complications.data.PlainComplicationText
 import androidx.wear.watchface.complications.data.ShortTextComplicationData
 import androidx.wear.watchface.complications.datasource.TimeInterval
@@ -64,10 +65,23 @@ class NextPrayerService : SuspendingTimelineComplicationDataSourceService() {
 /** "148D" — days to the next Day of Arafah (9 Dhul Hijjah, Umm al-Qura). */
 class HajjCountdownService : SuspendingComplicationDataSourceService() {
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? =
-        if (request.complicationType == ComplicationType.SHORT_TEXT) shortText("${WalAsrData.daysToHajj()}D", "Days to Hajj") else null
+        when (request.complicationType) {
+            ComplicationType.SHORT_TEXT -> shortText("${WalAsrData.daysToHajj()}D", "Days to Hajj")
+            ComplicationType.LONG_TEXT -> ticker(WalAsrData.daysToHajj(), WalAsrData.hajjYear())
+            else -> null
+        }
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? =
-        if (type == ComplicationType.SHORT_TEXT) shortText("148D", "Days to Hajj") else null
+        when (type) {
+            ComplicationType.SHORT_TEXT -> shortText("148D", "Days to Hajj")
+            ComplicationType.LONG_TEXT -> ticker(148, 1448)
+            else -> null
+        }
+
+    // Watch-face ticker: TEXT and TITLE alternate, e.g. "147 HARI LAGI" / "9 ZULHIJJAH 1448"
+    private fun ticker(days: Int, year: Int): LongTextComplicationData =
+        LongTextComplicationData.Builder(text("$days HARI LAGI"), text("$days days to Hajj"))
+            .setTitle(text("9 ZULHIJJAH $year")).build()
 }
 
 /** "293°" — qibla bearing from the last detected position (true north). */

@@ -136,9 +136,14 @@ w(text_box('battery', P(1330) - Z(60), P(578) - Z(23), Z(60), Z(28), 'dseg7', Z(
 w(text_box('ampm', P(450) - Z(20), P(1020) - Z(12.5), Z(40), Z(16), 'chakra_bold', Z(10.7), '#9A9DA3', '[AMPM_STRING]'))
 lcd_left = N / 2 + (60 - N / 2) * S
 lcd_w = P(720) - lcd_left
-w(f'<DigitalClock {a(x=lcd_left, y=P(1232) - Z(27.5), width=lcd_w, height=Z(34))}>'
-  f'<TimeText {a(x=0, y=0, width=lcd_w, height=Z(34), format="hh:mm", hourFormat="12", align="END")}>'
-  f'<Font {a(family="dseg7", size=Z(26.1), color="#111214")}/></TimeText></DigitalClock>')
+# time 10% larger than the mockup and 5 px further left; unlit 88:88 drawn here (same box) so it lines up
+lcd_size, lcd_h, lcd_shift = Z(26.1) * 1.1, Z(34) * 1.1, 5
+lcd_y = P(1232) - Z(27.5) + Z(17) - lcd_h / 2
+w(f'<PartText {a(x=lcd_left - lcd_shift, y=lcd_y, width=lcd_w, height=lcd_h)}><Text {a(align="END")}>'
+  f'<Font {a(family="dseg7", size=lcd_size, color="#C9CCC6")}>88:88</Font></Text></PartText>')
+w(f'<DigitalClock {a(x=lcd_left - lcd_shift, y=lcd_y, width=lcd_w, height=lcd_h)}>'
+  f'<TimeText {a(x=0, y=0, width=lcd_w, height=lcd_h, format="hh:mm", hourFormat="12", align="END")}>'
+  f'<Font {a(family="dseg7", size=lcd_size, color="#111214")}/></TimeText></DigitalClock>')
 
 #    goal needle (step percent over the 96-144 degree scale) and battery needle
 w(rotor('goal_needle', '96 + 0.48 * clamp([STEP_PERCENT], 0, 100)', image('needle_goal')))
@@ -173,6 +178,23 @@ hr_xml = (image('heart_icon', Z(7), (ph - Z(15)) / 2, Z(15), Z(15)) +
           f'<PartText {a(x=Z(26), y=0, width=pw - Z(34), height=ph)}><Text {a(align="END")}>'
           f'<Font {a(family="dseg7", size=Z(16), color=RED)}><Template>%s<Parameter {a(expression="round([HEART_RATE])")}/></Template></Font></Text></PartText>')
 w(short_text_slot(1, 'next_prayer', P(1240), P(678), pw, ph, 'dseg14', Z(15), RED, 'CENTER', empty_xml=hr_xml))
+
+# Hajj ticker on the curved strip above the steps: data app's LONG_TEXT, TEXT and TITLE alternate every 4 s with a fade
+def arc_text(expr, color, alpha):
+    return (f'<Group {a(name="t", x=0, y=0, width=N, height=N)}><Transform {a(target="alpha", value=alpha)}/>'
+            f'<PartText {a(x=0, y=0, width=N, height=N)}>'
+            f'<TextCircular {a(centerX=N / 2, centerY=N / 2, width=348, height=348, startAngle=348, endAngle=44, direction="CLOCKWISE", align="CENTER")}>'
+            f'<Font {a(family="chakra_bold", size=10, color=color)}><Template>%s<Parameter {a(expression=expr)}/></Template></Font>'
+            f'</TextCircular></PartText></Group>')
+t8 = '([SECOND_MILLISECOND] % 8)'
+w(f'<ComplicationSlot {a(slotId=2, name="hajj_ticker", displayName="hajj_ticker", supportedTypes="LONG_TEXT EMPTY", x=0, y=0, width=N, height=N, isCustomizable="TRUE")}>'
+  f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.HajjCountdownService", primaryProviderType="LONG_TEXT")}/>'
+  f'<BoundingBox {a(x=205, y=30, width=135, height=30)}/>'
+  f'<Complication type="LONG_TEXT"><Group {a(name="ticker", x=0, y=0, width=N, height=N)}>'
+  f'<Variant {a(mode="AMBIENT", target="alpha", value=0)}/>'
+  + arc_text('[COMPLICATION.TEXT]', RED, f'255 * clamp((2 - abs({t8} - 2)) / 0.4, 0, 1)')
+  + arc_text('[COMPLICATION.TITLE]', '#C9CCD1', f'255 * clamp((2 - abs({t8} - 6)) / 0.4, 0, 1)')
+  + '</Group></Complication><Complication type="EMPTY"/></ComplicationSlot>')
 
 # 5. hands: counter-clockwise on the mirrored base, clockwise on the standard base
 w('<ListConfiguration id="direction">')
