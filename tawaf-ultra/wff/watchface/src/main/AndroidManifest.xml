@@ -3,6 +3,10 @@
 
     <uses-feature android:name="android.hardware.type.watch" />
 
+    <!-- Heart rate for the [HEART_RATE] source: READ_HEART_RATE on Wear OS 6+, BODY_SENSORS before that. -->
+    <uses-permission android:name="android.permission.BODY_SENSORS" android:maxSdkVersion="35" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+
     <application
         android:label="@string/watch_face_name"
         android:hasCode="false">

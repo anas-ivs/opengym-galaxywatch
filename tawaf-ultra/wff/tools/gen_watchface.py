@@ -165,7 +165,9 @@ def short_text_slot(slot, name, x, y, wd, ht, family, size, color, align, empty_
 # LCD second row: today's date (DD.MM.YYYY) until a Hijri-date provider is set for this slot
 w(short_text_slot(0, 'hijri_date', lcd_left, P(1334) - Z(15), P(728) - lcd_left, Z(16), 'dseg14', Z(9.5), '#141516', 'END',
                   empty_template='%s.%s.%s', empty_params=('[DAY_Z]', '[MONTH_Z]', '[YEAR]')))
-w(short_text_slot(1, 'next_prayer', P(1240), P(678), Z(C(410)), Z(C(76)), 'dseg14', Z(12), RED, 'CENTER'))
+# Red window: next prayer from our data app later; until then (empty slot) it shows heart rate
+w(short_text_slot(1, 'next_prayer', P(1240), P(678), Z(C(410)), Z(C(76)), 'dseg14', Z(12), RED, 'CENTER',
+                  empty_template='HR %s', empty_params=('round([HEART_RATE])',)))
 
 # 5. hands: counter-clockwise on the mirrored base, clockwise on the standard base
 w('<ListConfiguration id="direction">')
