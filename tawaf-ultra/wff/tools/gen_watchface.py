@@ -181,10 +181,11 @@ w(f'<ComplicationSlot {a(slotId=4, name="prayer_dial", displayName="prayer_dial"
   f'<BoundingBox {a(x=8, y=8, width=nb - 16, height=nb - 16)}/>'
   f'<Complication type="RANGED_VALUE">{dial}</Complication><Complication type="EMPTY"/></ComplicationSlot>')
 
-# Info pill under the HR window (drawn in the overlay: x 312..400, y 189..213; glass x 314.5..397.5).
+# Info pill under the HR window (drawn in the overlay: x 314..402, y 191..215). Right edge = HR window's right edge (402);
+# gap above = the gap between the battery plate and the HR window (8 px).
 # Any SHORT_TEXT provider: its monochrome icon (tinted gold), then its text 4 px after it; the pair is centred for a 4-char value.
 # Default: Wal-Asr Data -> Days to Hajj ("148D" with the Mount Arafah icon), refreshed hourly.
-PX0, PY0, PW, PH = 312, 189, 88, 24
+PX0, PY0, PW, PH = 314, 191, 88, 24
 w(f'<ComplicationSlot {a(slotId=6, name="info_pill", displayName="info_pill", supportedTypes="SHORT_TEXT EMPTY", x=PX0, y=PY0, width=PW, height=PH, isCustomizable="TRUE")}>'
   f'<DefaultProviderPolicy {a(defaultSystemProvider="EMPTY", defaultSystemProviderType="EMPTY", primaryProvider="com.anasivs.walasr.data/com.anasivs.walasr.data.HajjCountdownService", primaryProviderType="SHORT_TEXT")}/>'
   f'<BoundingBox {a(x=0, y=0, width=PW, height=PH)}/>'
