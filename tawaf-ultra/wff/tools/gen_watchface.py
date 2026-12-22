@@ -123,7 +123,7 @@ w(text_box('date', P(565) - Z(20), P(682) - Z(11) - 2, Z(40), Z(22), 'chakra_bol
 w(text_box('month', P(390) - Z(20), P(862) - Z(10), Z(40), Z(20), 'chakra_bold', Z(15), '#F4F5F6', '[MONTH]'))
 
 #    steps (7-segment, right aligned over the printed unlit 88888)
-w(text_box('steps', P(1290) - Z(140) + 5, P(420) - Z(24.5) - 2, Z(140), Z(30), 'dseg7', Z(23.3), '#F1F2F4', '[STEP_COUNT]', 'END'))
+w(text_box('steps', P(1290) - Z(140) + 7, P(420) - Z(24.5), Z(140), Z(30), 'dseg7', Z(23.3), '#F1F2F4', '[STEP_COUNT]', 'END'))
 
 #    battery: 3 lit bars and percentage
 for i, limit in enumerate((0, 33, 66)):
@@ -133,7 +133,11 @@ for i, limit in enumerate((0, 33, 66)):
 w(text_box('battery', P(1330) - Z(60) + 26, P(578) - Z(23) - 1, Z(60), Z(28), 'dseg7', Z(22.4), '#F1F2F4', '[BATTERY_PERCENT]', 'END'))
 
 #    LCD panel drawn again above the mataf and pilgrim rings
-w(image('lcd_panel'))
+# (clockwise base only: its LCD panel is drawn again above the mataf; the CCW touch-up art already layers it)
+w('<ListConfiguration id="direction">')
+w(f'<ListOption id="ccw"><Group {a(name="no_panel", x=0, y=0, width=N, height=N)}/></ListOption>')
+w(f'<ListOption id="cw">{image("lcd_panel")}</ListOption>')
+w('</ListConfiguration>')
 
 #    LCD: AM/PM label and 12-hour time
 w(text_box('ampm', 82.3 - Z(20), P(1020) - Z(12.5),   # same column as M / 12 (bubble centre x 82.3)
@@ -145,7 +149,8 @@ lcd_size, lcd_h, lcd_shift = Z(26.1) * 1.1, Z(34) * 1.1, 5
 # LCD glass (measured on the base): x 50..174, time row centre y 277, Hijri row centre y 312
 # measured row by row on the raw base (the glass's left edge slants with the dial curve):
 # time row glass x 48.4..174.2 (centre 111.3), y 252.9..300.8; date row glass x 62.6..174.1 (centre 118.3), y 301.5..323.2
-TIME_CX, TIME_CY, HIJRI_CX, HIJRI_CY = 111.3, 276.9, 118.3, 312.3
+# touch-up art: time row glass x 47.7..173.1 at its middle, date row glass x 62.2..173.1
+TIME_CX, TIME_CY, HIJRI_CX, HIJRI_CY = 110.4, 276.9, 117.6, 312.3
 GLASS_W = 124
 GLASS_X = TIME_CX - GLASS_W / 2
 lcd_y = TIME_CY - lcd_h / 2
@@ -242,10 +247,10 @@ w(short_text_slot(0, 'hijri_date', HIJRI_CX - 54, HIJRI_CY - 13, 108, 26, 'dseg1
 pw, ph = Z(C(410)), Z(C(76))
 rx, ry = P(1240), P(678)
 # Red window: heart rate, fixed (prayer times live in the info area above)
-# HR window interior measured x 281..398, y 143..177 (centre 339.5, 160): heart + unlit 888 + live digits centred as one group
+# HR window glass in the touch-up art x 289.8..398.5, y 148.7..176.2 (centre 344.2, 162.4): heart + unlit 888 + live digits centred as one group
 HR_SIZE = Z(16)
-hr_box_r, hr_cy = 371, 160
-w(image('heart_icon', 310, hr_cy - 8, 16, 16))
+hr_box_r, hr_cy = 376, 162
+w(image('heart_icon', 315, hr_cy - 8, 16, 16))
 w(f'<PartText {a(x=hr_box_r - 60, y=hr_cy - 10, width=60, height=20)}><Text {a(align="END")}>'
   f'<Font {a(family="dseg7", size=HR_SIZE, color="#3A1414")}>888</Font></Text></PartText>')
 w(f'<PartText {a(x=hr_box_r - 60, y=hr_cy - 10, width=60, height=20)}><Text {a(align="END")}>'
