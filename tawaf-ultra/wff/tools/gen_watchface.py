@@ -145,12 +145,13 @@ w(text_box('ampm', 82.3 - Z(20), P(1020) - Z(12.5),   # same column as M / 12 (b
 lcd_left = N / 2 + (60 - N / 2) * S
 lcd_w = P(720) - lcd_left
 # time 10% larger than the mockup and 5 px further left; unlit 88:88 drawn here (same box) so it lines up
-lcd_size, lcd_h, lcd_shift = Z(26.1) * 1.1, Z(34) * 1.1, 5
+lcd_size, lcd_h, lcd_shift = Z(26.1) * 1.1 * 0.85, Z(34) * 1.1, 5   # 85%, shifted left: keeps the digits well clear of the mataf ring beside the LCD
 # LCD glass (measured on the base): x 50..174, time row centre y 277, Hijri row centre y 312
 # measured row by row on the raw base (the glass's left edge slants with the dial curve):
 # time row glass x 48.4..174.2 (centre 111.3), y 252.9..300.8; date row glass x 62.6..174.1 (centre 118.3), y 301.5..323.2
-# touch-up art: time row glass x 47.7..173.1 at its middle, date row glass x 62.2..173.1
-TIME_CX, TIME_CY, HIJRI_CX, HIJRI_CY = 110.4, 276.9, 117.6, 312.3
+# touch-up art: time-row glass x ~44 (top) / ~52 (bottom) .. 173; the mataf ring sits just past its top-right corner.
+# Time is placed left of centre (ink x 58..143) so it stays clear of the ring. Date row glass x 62.2..173.1.
+TIME_CX, TIME_CY, HIJRI_CX, HIJRI_CY = 101.5, 276.9, 117.6, 312.3
 GLASS_W = 124
 GLASS_X = TIME_CX - GLASS_W / 2
 lcd_y = TIME_CY - lcd_h / 2
